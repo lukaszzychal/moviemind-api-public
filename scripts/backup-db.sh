@@ -74,7 +74,9 @@ fi
 # Upload before rotating: a failing upload must never cost us the older local copies.
 if [[ -n "${BACKUP_RCLONE_REMOTE:-}" ]]; then
   REMOTE_NAME="${BACKUP_RCLONE_REMOTE%%:*}"
-  if ! rclone config show "$REMOTE_NAME" 2>/dev/null | grep -qE '^type = crypt$'; then
+  # Captured first: with pipefail, `grep -q` closing the pipe early would fail a valid remote.
+  REMOTE_CONFIG="$(rclone config show "$REMOTE_NAME" 2>/dev/null || true)"
+  if ! grep -qE '^type = crypt$' <<<"$REMOTE_CONFIG"; then
     echo "Error: rclone remote '$REMOTE_NAME' is missing or not of type crypt; refusing to upload an unencrypted dump."
     exit 1
   fi
