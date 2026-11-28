@@ -27,6 +27,9 @@ jobs:
             context: .
             dockerfile: ./docker/php/Dockerfile
             target: production
+          - component: mcp
+            context: ./mcp-server
+            dockerfile: ./mcp-server/Dockerfile
 
     steps:
       - name: Checkout repository

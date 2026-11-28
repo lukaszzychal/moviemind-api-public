@@ -1,0 +1,135 @@
+# Production on a shared VPS: the reverse proxy (TLS) already runs on the host and reaches the
+# app over an external Docker network, so nothing here publishes a port.
+# Runbook: docs/deployment/VPS.md
+#
+#   export COMPOSE_ENV_FILES=api/.env
+#   docker compose -f compose.vps.yml up -d
+
+name: moviemind
+
+services:
+  php:
+    image: ghcr.io/lukaszzychal/moviemind-api-public-backend:${IMAGE_TAG:-staging}
+    env_file:
+      - ./api/.env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "0"
+      # Aliases instead of service names: other projects on the proxy network may use those names.
+      DB_HOST: moviemind-db
+      DB_PORT: "5432"
+      REDIS_HOST: moviemind-redis
+      REDIS_PORT: "6379"
+      # Clear values copied from Railway that would override the hosts above.
+      DATABASE_URL: ""
+      DB_URL: ""
+      REDIS_URL: ""
+      REDIS_USERNAME: ""
+      REDIS_PASSWORD: ""
+      PORT: "80"
+      HORIZON_MAX_PROCESSES: ${HORIZON_MAX_PROCESSES:-3}
+    volumes:
+      - app_storage:/var/www/html/storage/app
+    networks:
+      backend:
+        aliases:
+          - moviemind-api
+      proxy:
+        aliases:
+          - moviemind-api
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    # Let running Horizon jobs finish (AI requests may take up to two minutes).
+    stop_grace_period: 130s
+    mem_limit: 1536m
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  mcp:
+    image: ghcr.io/lukaszzychal/moviemind-api-public-mcp:${IMAGE_TAG:-staging}
+    environment:
+      TRANSPORT_TYPE: sse
+      PORT: "8080"
+      AUTH_TOKEN: ${MCP_AUTH_TOKEN:?set MCP_AUTH_TOKEN in api/.env}
+      LARAVEL_API_URL: ${MCP_LARAVEL_API_URL:-http://moviemind-api/api}
+      LARAVEL_API_KEY: ${MCP_LARAVEL_API_KEY:-}
+      LARAVEL_ADMIN_TOKEN: ${MCP_LARAVEL_ADMIN_TOKEN:-}
+      DB_HOST: moviemind-db
+      DB_PORT: "5432"
+      DB_USER: ${DB_USERNAME:?set DB_USERNAME in api/.env}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in api/.env}
+      DB_NAME: ${DB_DATABASE:?set DB_DATABASE in api/.env}
+    networks:
+      backend:
+      proxy:
+        aliases:
+          - moviemind-mcp
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(8080,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    mem_limit: 256m
+    logging: *logging
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      backend:
+        aliases:
+          - moviemind-db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    mem_limit: 512m
+    logging: *logging
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      backend:
+        aliases:
+          - moviemind-redis
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    mem_limit: 128m
+    logging: *logging
+
+networks:
+  backend:
+    internal: true
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:?set PROXY_NETWORK in api/.env to the reverse proxy network}
+
+volumes:
+  app_storage:
+  db_data:
+  redis_data:

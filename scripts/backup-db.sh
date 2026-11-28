@@ -6,6 +6,9 @@
 
 set -euo pipefail
 
+# Dumps contain user data: readable by the owner only.
+umask 077
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 COMPOSE_FILE="${1:-}"
@@ -21,6 +24,11 @@ if [[ -z "$COMPOSE_FILE" || -z "$BACKUP_DIR" ]]; then
 fi
 
 cd "$PROJECT_ROOT"
+
+# Compose files interpolate DB_* (and others) from api/.env; cron has no shell environment for them.
+if [[ -z "${COMPOSE_ENV_FILES:-}" && -f api/.env ]]; then
+  export COMPOSE_ENV_FILES=api/.env
+fi
 
 # Load DB_* from api/.env if not set
 if [[ -z "${DB_USERNAME:-}" ]] || [[ -z "${DB_DATABASE:-}" ]]; then
@@ -47,6 +55,7 @@ BACKUP_FILE="$BACKUP_DIR/backup-$TIMESTAMP.sql"
 
 echo "Backing up $DB_DATABASE to $BACKUP_FILE ..."
 if ! docker compose -f "$COMPOSE_PATH" exec -T db pg_dump -U "$DB_USERNAME" "$DB_DATABASE" > "$BACKUP_FILE"; then
+  rm -f "$BACKUP_FILE"
   echo "Error: pg_dump failed."
   exit 1
 fi
@@ -55,6 +64,7 @@ if [[ -s "$BACKUP_FILE" ]]; then
   gzip -f "$BACKUP_FILE"
   echo "Compressed to ${BACKUP_FILE}.gz"
 else
+  rm -f "$BACKUP_FILE"
   echo "Error: backup file is empty."
   exit 1
 fi

@@ -23,6 +23,11 @@ fi
 
 cd "$PROJECT_ROOT"
 
+# Compose files interpolate DB_* (and others) from api/.env; cron has no shell environment for them.
+if [[ -z "${COMPOSE_ENV_FILES:-}" && -f api/.env ]]; then
+  export COMPOSE_ENV_FILES=api/.env
+fi
+
 if [[ -z "${DB_USERNAME:-}" ]] || [[ -z "${DB_DATABASE:-}" ]]; then
   if [[ -f api/.env ]]; then
     export DB_USERNAME="${DB_USERNAME:-$(grep -E '^DB_USERNAME=' api/.env | cut -d= -f2- | tr -d '"' | tr -d "'")}"
