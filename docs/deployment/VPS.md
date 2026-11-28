@@ -29,7 +29,7 @@ Plik `api/.env` na serwerze (`chmod 600`), na podstawie `env/production.env.exam
 | `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` | `redis` |
 | `APP_NAME`, `REDIS_PREFIX`, `CACHE_PREFIX` | jak na Railway |
 | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | nowe, własne; hasło losowe, bez znaku `$` |
-| `PROXY_NETWORK` | sieć Dockera, w której jest Caddy |
+| `PROXY_NETWORK` | sieć Dockera, w której jest Caddy (u nas: `proxy`) |
 | `MCP_AUTH_TOKEN` | wartość `AUTH_TOKEN` usługi MCP |
 | `MCP_LARAVEL_API_KEY`, `MCP_LARAVEL_ADMIN_TOKEN` | jak w usłudze MCP |
 | `HORIZON_MAX_PROCESSES` | opcjonalnie, domyślnie `3` (limit RAM kontenera to 1,5 GB) |
@@ -97,12 +97,13 @@ przenieść z powrotem zapisy wykonane na VPS.
 Cron użytkownika z dostępem do Dockera:
 
 ```cron
-0 2 * * * cd /opt/moviemind && ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
+0 2 * * * cd /opt/moviemind && BACKUP_RCLONE_REMOTE=r2crypt: ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
 0 4 * * 0 cd /opt/moviemind && ./scripts/verify-restore-db.sh compose.vps.yml /var/backups/moviemind
 ```
 
-Kopia na tym samym serwerze nie chroni przed jego awarią. Przed anulowaniem Railway trzeba
-skonfigurować szyfrowaną wysyłkę poza serwer (miejsce docelowe do wyboru).
+Kopia na tym samym serwerze nie chroni przed jego awarią, dlatego zaszyfrowane kopie bazy trafiają też do
+**Cloudflare R2**. Konfiguracja i odzysk: [BACKUP.md](BACKUP.md#kopia-poza-serwerem-cloudflare-r2).
+Przed anulowaniem Railway wykonaj jedno pełne odtworzenie z R2.
 
 ## 7. Aktualizacja i wycofanie
 

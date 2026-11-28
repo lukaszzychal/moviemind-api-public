@@ -84,6 +84,43 @@ cd /ścieżka/do/moviemind-api-public
 
 Katalog na backupy zostanie utworzony, jeśli nie istnieje. Pliki mają postać `backup-YYYYMMDD-HHMMSS.sql.gz`.
 
+#### Kopia poza serwerem: Cloudflare R2
+
+Kopie **bazy PostgreSQL** (filmy, opisy AI, użytkownicy, klucze API) trafiają docelowo do prywatnego
+bucketu Cloudflare R2 `moviemind-backups`. Chronią przed utratą całego serwera. Pliki są szyfrowane
+na serwerze (`rclone crypt`), więc Cloudflare nie widzi ich treści ani nazw.
+
+> Stan: skrypt gotowy; bucket i token trzeba założyć raz według kroków poniżej.
+
+1. Cloudflare → R2 → utwórz **prywatny** bucket `moviemind-backups` (lokalizacja EU).
+2. Dodaj regułę lifecycle: usuwaj obiekty po 30 dniach. Skrypt niczego nie kasuje w R2.
+3. Dodaj bucket lock na 14 dni, aby przejęty serwer nie mógł skasować świeżych kopii.
+4. Utwórz token R2 **Object Read & Write** tylko dla tego bucketu.
+5. Na serwerze uruchom `rclone config` jako użytkownik crona i dodaj dwa remote:
+   - `r2`: typ `s3`, provider `Cloudflare`, klucze tokenu, endpoint
+     `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`, `no_check_bucket = true`.
+     Przy buckecie z jurysdykcją EU endpoint to `https://<ACCOUNT_ID>.eu.r2.cloudflarestorage.com`,
+   - `r2crypt`: typ `crypt`, remote `r2:moviemind-backups/db`, losowe hasło i sól.
+6. `chmod 600 ~/.config/rclone/rclone.conf`.
+7. Zapisz hasło i sól `crypt` w menedżerze haseł. **Bez nich kopii nie da się odczytać.**
+
+Cron z wysyłką:
+
+```cron
+0 2 * * * cd /opt/moviemind && BACKUP_RCLONE_REMOTE=r2crypt: ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
+```
+
+Odzysk z R2 (najpierw na bazie tymczasowej):
+
+```bash
+rclone lsl r2crypt:
+rclone copy r2crypt:backup-YYYYMMDD-HHMMSS.sql.gz /tmp/restore
+./scripts/verify-restore-db.sh compose.vps.yml /tmp/restore
+```
+
+Skrypt odmawia wysyłki, jeśli remote nie jest typu `crypt`. Nieudana wysyłka kończy się błędem i nie usuwa
+starszych kopii lokalnych. Alertów nie ma: raz w tygodniu sprawdź `rclone lsl r2crypt:`.
+
 #### Skrypt 2: Test odzysku — `scripts/verify-restore-db.sh`
 
 Przywraca ostatnią (lub wskazaną) kopię do tymczasowej bazy `moviemind_restore_verify`, weryfikuje ją (liczba tabel, zapytanie do `movies`) i usuwa tę bazę.

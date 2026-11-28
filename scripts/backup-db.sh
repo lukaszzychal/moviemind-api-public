@@ -2,6 +2,8 @@
 # Backup PostgreSQL database via Docker Compose.
 # Usage: backup-db.sh <compose-file> <backup-dir> [retention-days]
 # Example: ./scripts/backup-db.sh compose.production.yml /var/backups/moviemind 14
+# Optional: BACKUP_RCLONE_REMOTE=<rclone crypt remote> uploads the dump off the server
+# (see docs/deployment/BACKUP.md). Remote retention is a bucket lifecycle rule, not this script.
 # Requires: docker compose, api/.env with DB_USERNAME and DB_DATABASE (or set in environment).
 
 set -euo pipefail
@@ -67,6 +69,17 @@ else
   rm -f "$BACKUP_FILE"
   echo "Error: backup file is empty."
   exit 1
+fi
+
+# Upload before rotating: a failing upload must never cost us the older local copies.
+if [[ -n "${BACKUP_RCLONE_REMOTE:-}" ]]; then
+  REMOTE_NAME="${BACKUP_RCLONE_REMOTE%%:*}"
+  if ! rclone config show "$REMOTE_NAME" 2>/dev/null | grep -qE '^type = crypt$'; then
+    echo "Error: rclone remote '$REMOTE_NAME' is missing or not of type crypt; refusing to upload an unencrypted dump."
+    exit 1
+  fi
+  rclone copy "${BACKUP_FILE}.gz" "$BACKUP_RCLONE_REMOTE"
+  echo "Uploaded to $BACKUP_RCLONE_REMOTE"
 fi
 
 # Rotate: remove backups older than RETENTION_DAYS
