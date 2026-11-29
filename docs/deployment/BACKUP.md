@@ -90,19 +90,9 @@ Kopie **bazy PostgreSQL** (filmy, opisy AI, użytkownicy, klucze API) trafiają 
 bucketu Cloudflare R2 `moviemind-backups`. Chronią przed utratą całego serwera. Pliki są szyfrowane
 na serwerze (`rclone crypt`), więc Cloudflare nie widzi ich treści ani nazw.
 
-> Stan: skrypt gotowy; bucket i token trzeba założyć raz według kroków poniżej.
-
-1. Cloudflare → R2 → utwórz **prywatny** bucket `moviemind-backups` (lokalizacja EU).
-2. Dodaj regułę lifecycle: usuwaj obiekty po 30 dniach. Skrypt niczego nie kasuje w R2.
-3. Dodaj bucket lock na 14 dni, aby przejęty serwer nie mógł skasować świeżych kopii.
-4. Utwórz token R2 **Object Read & Write** tylko dla tego bucketu.
-5. Na serwerze uruchom `rclone config` jako użytkownik crona i dodaj dwa remote:
-   - `r2`: typ `s3`, provider `Cloudflare`, klucze tokenu, endpoint
-     `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`, `no_check_bucket = true`.
-     Przy buckecie z jurysdykcją EU endpoint to `https://<ACCOUNT_ID>.eu.r2.cloudflarestorage.com`,
-   - `r2crypt`: typ `crypt`, remote `r2:moviemind-backups/db`, losowe hasło i sól.
-6. `chmod 600 ~/.config/rclone/rclone.conf`.
-7. Zapisz hasło i sól `crypt` w menedżerze haseł. **Bez nich kopii nie da się odczytać.**
+Bucket ma jurysdykcję EU, usuwa obiekty po 30 dniach (skrypt niczego nie kasuje w R2), a przez 14 dni
+blokuje ich usunięcie. Konfiguracja krok po kroku (bucket, reguły, token, `rclone`) i jej stan:
+[R2_SETUP.md](R2_SETUP.md). Hasło i sól `crypt` są w menedżerze haseł. **Bez nich kopii nie da się odczytać.**
 
 Cron z wysyłką:
 
