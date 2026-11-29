@@ -107,7 +107,7 @@ na serwerze (`rclone crypt`), więc Cloudflare nie widzi ich treści ani nazw.
 Cron z wysyłką:
 
 ```cron
-0 2 * * * cd /opt/moviemind && BACKUP_RCLONE_REMOTE=r2crypt: ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
+0 2 * * * cd /srv/apps/moviemind && BACKUP_RCLONE_REMOTE=r2crypt: ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
 ```
 
 Odzysk z R2 (najpierw na bazie tymczasowej):

@@ -12,11 +12,11 @@ Stos: API (Nginx + PHP-FPM + Horizon + scheduler), serwer MCP, PostgreSQL 17, Re
 
 1. Architektura musi być `x86_64` (`uname -m`). CI buduje obrazy tylko na amd64.
 2. Docker Compose ≥ 2.24 (zmienna `COMPOSE_ENV_FILES`).
-3. Repozytorium w `/opt/moviemind` (potrzebne są `compose.vps.yml` i `scripts/`).
+3. Repozytorium w `/srv/apps/moviemind` (potrzebne są `compose.vps.yml` i `scripts/`).
 4. Nazwa sieci Dockera, do której należy Caddy: `docker network ls`.
-5. Zalecane 2 GB swapu, bo serwer dzielą inne aplikacje.
-6. Pakiet GHCR `moviemind-api-public-mcp` jest po pierwszej publikacji prywatny.
-   Ustaw go jako publiczny albo wykonaj `docker login ghcr.io` z tokenem `read:packages`.
+5. `rclone` oraz katalog kopii: `sudo install -d -m 700 -o deploy -g deploy /var/backups/moviemind`.
+6. Zalecane 2 GB swapu, bo serwer dzielą inne aplikacje.
+7. Pakiety GHCR są publiczne. Gdyby stały się prywatne, wykonaj `docker login ghcr.io` z tokenem `read:packages`.
 
 ## 2. Konfiguracja
 
@@ -41,14 +41,15 @@ są ignorowane: `compose.vps.yml` je nadpisuje. Wartości ze znakiem `$` weź w 
 ## 3. Uruchomienie
 
 ```bash
-cd /opt/moviemind
+cd /srv/apps/moviemind
 export COMPOSE_ENV_FILES=api/.env
-docker compose -f compose.vps.yml pull
+docker compose -f compose.vps.yml pull   # po zerwanym połączeniu z GHCR ponów
 docker compose -f compose.vps.yml up -d
 docker compose -f compose.vps.yml ps
 ```
 
-Caddy (dopisz do istniejącego Caddyfile, potem `caddy reload`):
+Caddy wczytuje pliki z `/srv/proxy/sites/*.caddy`. Utwórz `moviemind.caddy`, sprawdź `caddy validate`
+i dopiero potem wykonaj `caddy reload`:
 
 ```caddyfile
 moviemind-api.lukaszzychal.dev {
@@ -97,8 +98,8 @@ przenieść z powrotem zapisy wykonane na VPS.
 Cron użytkownika z dostępem do Dockera:
 
 ```cron
-0 2 * * * cd /opt/moviemind && BACKUP_RCLONE_REMOTE=r2crypt: ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
-0 4 * * 0 cd /opt/moviemind && ./scripts/verify-restore-db.sh compose.vps.yml /var/backups/moviemind
+0 2 * * * cd /srv/apps/moviemind && BACKUP_RCLONE_REMOTE=r2crypt: ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
+0 4 * * 0 cd /srv/apps/moviemind && ./scripts/verify-restore-db.sh compose.vps.yml /var/backups/moviemind
 ```
 
 Kopia na tym samym serwerze nie chroni przed jego awarią, dlatego zaszyfrowane kopie bazy trafiają też do
