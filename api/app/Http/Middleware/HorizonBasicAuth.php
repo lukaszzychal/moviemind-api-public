@@ -30,14 +30,21 @@ class HorizonBasicAuth
             return $next($request);
         }
 
-        // Production requires Basic Auth
-        $username = $request->getUser();
-        $password = $request->getPassword();
-
         $authorizedEmails = collect(config('horizon.auth.allowed_emails', []))
             ->map(fn ($email) => mb_strtolower(trim($email)))
             ->filter()
             ->all();
+
+        // An allowed admin already signed in to the panel needs no second password;
+        // the viewHorizon gate checks the same email list.
+        $email = $request->user()?->email;
+        if (is_string($email) && in_array(mb_strtolower($email), $authorizedEmails, true)) {
+            return $next($request);
+        }
+
+        // Otherwise production requires Basic Auth
+        $username = $request->getUser();
+        $password = $request->getPassword();
 
         $expectedPassword = config('horizon.auth.basic_auth_password');
 

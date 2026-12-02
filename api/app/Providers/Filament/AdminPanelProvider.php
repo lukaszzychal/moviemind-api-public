@@ -71,7 +71,7 @@ class AdminPanelProvider extends PanelProvider
                     ->group('System')
                     ->sort(3),
                 \Filament\Navigation\NavigationItem::make('API Docs')
-                    ->url('/docs', shouldOpenInNewTab: true)
+                    ->url('/api/doc', shouldOpenInNewTab: true)
                     ->icon('heroicon-o-book-open')
                     ->group('System')
                     ->sort(4),
