@@ -95,6 +95,8 @@
         "status_label": "Status",
         "entity_label": "Entity",
         "view_entity": "View",
+        "pending_hint": "Generating the description. This usually takes 10–30 seconds; the page updates by itself.",
+        "retry": "Try again",
         "status": {
             "DONE": "DONE",
             "PENDING": "PENDING",

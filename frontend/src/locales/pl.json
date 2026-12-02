@@ -95,6 +95,8 @@
         "status_label": "Status",
         "entity_label": "Typ obiektu",
         "view_entity": "Zobacz",
+        "pending_hint": "Trwa generowanie opisu. Zwykle zajmuje to 10–30 sekund; strona odświeży się sama.",
+        "retry": "Spróbuj ponownie",
         "status": {
             "DONE": "UKOŃCZONE",
             "PENDING": "OCZEKUJĄCE",
