@@ -210,7 +210,7 @@ Every entry follows this structure:
 ---
 
 #### `TASK-053` – Full-text / fuzzy search (stemming, typo tolerance)
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (document `docs/en/FULLTEXT_FUZZY_SEARCH.md` and `docs/pl/`; implementing FTS/pg_trgm is a separate decision)
 - **Priority:** 🟢 Low (Roadmap)
 - **Estimated time:** 8–16 h (depending on scope: movies / TV shows / people)
 - **Description:** Optional search enhancement: word variants (stemming) and typo tolerance (e.g. PostgreSQL trigrams).
@@ -253,7 +253,7 @@ Every entry follows this structure:
 ---
 
 #### `TASK-009` – Admin UI (roadmap)
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (Filament panel at `/admin`: movies, people, TV series and shows, flags, API keys, plans)
 - **Priority:** 🟢 Low
 - **Estimated time:** 15–20 h
 - **Start time:** --
@@ -272,7 +272,7 @@ Every entry follows this structure:
 ---
 
 #### `TASK-010` – Analytics / monitoring dashboards (roadmap)
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (Jobs Dashboard, Failed Jobs, jobs chart, Analytics Overview, Horizon)
 - **Priority:** 🟢 Low
 - **Estimated time:** 10–12 h
 - **Start time:** --
@@ -579,7 +579,7 @@ Every entry follows this structure:
 ---
 
 #### `TASK-041` – Add TV series and programs (DDD approach)
-- **Status:** ✅ COMPLETED
+- **Status:** ❌ CANCELLED (superseded by TASK-051: TV series and shows delivered with the simpler approach)
 - **Priority:** 🟡 Medium
 - **Estimated time:** 30-40 hours
 - **Start time:** --
@@ -616,7 +616,7 @@ Every entry follows this structure:
 ---
 
 #### `TASK-042` – Analysis of possible extensions (types and kinds)
-- **Status:** ✅ COMPLETED
+- **Status:** ✅ COMPLETED (`docs/knowledge/technical/CONTENT_TYPES_EXTENSION_ANALYSIS.md`)
 - **Priority:** 🟢 Low
 - **Estimated time:** 4-6 hours
 - **Start time:** 2025-01-27
@@ -708,7 +708,7 @@ Every entry follows this structure:
 ---
 
 #### `TASK-030` – Document the "three-line test" technique
-- **Status:** ✅ COMPLETED
+- **Status:** ✅ COMPLETED (`docs/knowledge/tutorials/THREE_LINE_TEST_TECHNIQUE.en.md` and `.pl.md`)
 - **Priority:** 🟢 Low
 - **Estimated time:** 1–2 h
 - **Start time:** 2025-01-07
