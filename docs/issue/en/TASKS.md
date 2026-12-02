@@ -189,7 +189,7 @@ Every entry follows this structure:
 - ~~`TASK-033` - Remove Actor~~ ✅ COMPLETED
 - ~~`TASK-028` - Issues sync~~ ✅ COMPLETED
 - ~~`TASK-029` - Test standardization~~ ✅ COMPLETED
-- ~~`TASK-018` - PhpstanFixer package~~ ✅ COMPLETED (with known issue - work suspended)
+- ~~`TASK-018` - PhpstanFixer package~~ ❌ CANCELLED (not needed)
 - `TASK-031` - Description versioning
 - ~~`TASK-040` - TOON vs JSON analysis~~ ✅ COMPLETED
 - ~~`TASK-041` - TV Series/Show (DDD)~~ ✅ COMPLETED
@@ -405,7 +405,7 @@ Every entry follows this structure:
 ---
 
 #### `TASK-018` – Extract PhpstanFixer as a Composer package
-- **Status:** ✅ COMPLETED (with known issue - work suspended)
+- **Status:** ❌ CANCELLED (not needed: only this project uses PhpstanFixer; the code stays in `app/Support/PhpstanFixer`)
 - **Priority:** 🟡 Medium
 - **Estimated time:** 3–4 h
 - **Start time:** --

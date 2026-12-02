@@ -10,15 +10,10 @@ on:
       - 'README.md'
       - 'CHANGELOG.md'
       - 'LICENSE'
+  # No paths-ignore here: the tests are required status checks on main, and a
+  # workflow skipped by path filters never reports them, which blocks docs-only PRs.
   pull_request:
     branches: [ main, develop ]
-    paths-ignore:
-      # Documentation files - don't trigger CI
-      - 'docs/**'
-      - '*.md'
-      - 'README.md'
-      - 'CHANGELOG.md'
-      - 'LICENSE'
 
 jobs:
   test:
