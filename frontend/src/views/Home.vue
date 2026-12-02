@@ -19,6 +19,13 @@ function goSearch () {
 
 <template>
   <div class="text-center max-w-2xl mx-auto">
+    <img
+      src="/favicon.svg"
+      alt=""
+      width="80"
+      height="80"
+      class="mx-auto mb-4 h-20 w-20 drop-shadow-md"
+    >
     <h1 class="text-4xl font-bold text-gray-900">
       MovieMind
     </h1>

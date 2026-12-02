@@ -27,8 +27,15 @@ watch(() => route.fullPath, () => {
           <div class="flex items-center gap-6">
             <RouterLink
               to="/"
-              class="text-lg font-semibold text-gray-900 hover:text-gray-600"
+              class="flex items-center gap-2 text-lg font-semibold text-gray-900 hover:text-gray-600"
             >
+              <img
+                src="/favicon.svg"
+                alt=""
+                width="28"
+                height="28"
+                class="h-7 w-7"
+              >
               MovieMind
             </RouterLink>
             <RouterLink
