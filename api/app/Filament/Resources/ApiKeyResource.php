@@ -16,6 +16,10 @@ class ApiKeyResource extends Resource
 {
     protected static ?string $model = ApiKey::class;
 
+    protected static ?string $modelLabel = 'API key';
+
+    protected static ?string $pluralModelLabel = 'API Keys';
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form

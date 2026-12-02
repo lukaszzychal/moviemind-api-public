@@ -20,6 +20,10 @@ class TvShowResource extends Resource
 {
     protected static ?string $model = TvShow::class;
 
+    protected static ?string $modelLabel = 'TV show';
+
+    protected static ?string $pluralModelLabel = 'TV Shows';
+
     protected static ?string $navigationIcon = 'heroicon-o-video-camera';
 
     protected static ?string $navigationGroup = 'Content';
