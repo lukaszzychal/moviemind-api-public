@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
@@ -154,5 +155,41 @@ class HorizonBasicAuthTest extends TestCase
             ->get('/test-horizon-auth');
 
         $response->assertStatus(401);
+    }
+
+    public function test_admin_logged_into_the_panel_opens_horizon_without_basic_auth(): void
+    {
+        $this->useProductionAuth();
+        $admin = User::factory()->create(['email' => 'Admin@Example.com']);
+
+        $response = $this->actingAs($admin)->get('/test-horizon-auth');
+
+        $response->assertOk()->assertJson(['message' => 'Authorized']);
+    }
+
+    public function test_logged_in_user_outside_the_allowed_list_still_needs_basic_auth(): void
+    {
+        $this->useProductionAuth();
+        $other = User::factory()->create(['email' => 'someone@example.com']);
+
+        $response = $this->actingAs($other)->get('/test-horizon-auth');
+
+        $response->assertStatus(401);
+    }
+
+    public function test_panel_admin_passes_the_horizon_gate(): void
+    {
+        $this->useProductionAuth();
+        $admin = User::factory()->create(['email' => 'admin@example.com']);
+
+        $this->assertTrue(\Illuminate\Support\Facades\Gate::forUser($admin)->allows('viewHorizon'));
+    }
+
+    private function useProductionAuth(): void
+    {
+        config(['app.env' => 'production']);
+        config(['horizon.auth.bypass_environments' => []]);
+        config(['horizon.auth.allowed_emails' => ['admin@example.com']]);
+        config(['horizon.auth.basic_auth_password' => 'test-password']);
     }
 }
