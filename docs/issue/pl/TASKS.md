@@ -376,7 +376,7 @@ Każde zadanie ma następującą strukturę:
 ---
 
 #### `TASK-053` - Wyszukiwanie pełnotekstowe / tolerancja literówek (full-text / fuzzy search)
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (dokument `docs/pl/FULLTEXT_FUZZY_SEARCH.md` i `docs/en/`; wdrożenie FTS/pg_trgm to osobna decyzja)
 - **Priorytet:** 🟢 Niski (Roadmap)
 - **Szacowany czas:** 8-16h (w zależności od zakresu: filmy / seriale / osoby)
 - **Opis:** Opcjonalne rozszerzenie wyszukiwania: warianty słów (stemming) i tolerancja literówek (np. trigramy w PostgreSQL).
@@ -445,7 +445,7 @@ Każde zadanie ma następującą strukturę:
 ---
 
 #### `TASK-009` - Admin UI (Roadmap)
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (panel Filament `/admin`: filmy, osoby, seriale, programy, flagi, klucze API, plany)
 - **Priorytet:** 🟢 Niski
 - **Szacowany czas:** 15-20 godzin
 - **Czas rozpoczęcia:** --
@@ -464,7 +464,7 @@ Każde zadanie ma następującą strukturę:
 ---
 
 #### `TASK-010` - Analytics/Monitoring Dashboards (Roadmap)
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (Jobs Dashboard, Failed Jobs, wykres zadań, Analytics Overview, Horizon)
 - **Priorytet:** 🟢 Niski
 - **Szacowany czas:** 10-12 godzin
 - **Czas rozpoczęcia:** --
@@ -910,7 +910,7 @@ Każde zadanie ma następującą strukturę:
 ---
 
 #### `TASK-041` - Dodanie seriali i programów telewizyjnych (DDD approach)
-- **Status:** ⏳ PENDING
+- **Status:** ❌ CANCELLED (zastąpione przez TASK-051: seriale i programy TV zrealizowane prostszym podejściem)
 - **Priorytet:** 🟢 Niski (Roadmap)
 - **Szacowany czas:** 30-40 godzin
 - **Czas rozpoczęcia:** --
@@ -951,7 +951,7 @@ Każde zadanie ma następującą strukturę:
 ---
 
 #### `TASK-042` - Analiza możliwych rozszerzeń typów i rodzajów
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (`docs/knowledge/technical/CONTENT_TYPES_EXTENSION_ANALYSIS.md`)
 - **Priorytet:** 🟢 Niski
 - **Szacowany czas:** 4-6 godzin
 - **Czas rozpoczęcia:** --
@@ -1168,7 +1168,7 @@ Każde zadanie ma następującą strukturę:
 ---
 
 #### `TASK-030` - Opracowanie dokumentu o technice testów „trzech linii”
-- **Status:** ⏳ PENDING
+- **Status:** ✅ COMPLETED (`docs/knowledge/tutorials/THREE_LINE_TEST_TECHNIQUE.pl.md` i `.en.md`)
 - **Priorytet:** 🟢 Niski
 - **Szacowany czas:** 1-2 godziny
 - **Czas rozpoczęcia:** --
