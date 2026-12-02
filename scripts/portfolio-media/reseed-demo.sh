@@ -3,7 +3,10 @@
 # It wipes the local database (migrate:fresh). Never point it at a shared or production database.
 # Usage: ADMIN_PASSWORD=... scripts/portfolio-media/reseed-demo.sh
 set -euo pipefail
-: "${ADMIN_PASSWORD:?set ADMIN_PASSWORD for the local admin user}"
+if [ -z "${ADMIN_PASSWORD:-}" ]; then
+  echo "usage: ADMIN_PASSWORD=<local admin password> reseed-demo.sh" >&2
+  exit 2
+fi
 cd "$(dirname "$0")/../.."
 
 if [ "$(docker compose exec -T php printenv APP_ENV)" != "local" ]; then
