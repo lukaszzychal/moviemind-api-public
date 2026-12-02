@@ -6,6 +6,7 @@ import Card from '@/components/ui/Card.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import { useI18n } from 'vue-i18n'
+import { jobErrorText, retryRoute } from '@/utils/jobError'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -56,6 +57,9 @@ watch(job, (j) => {
 
 onUnmounted(stopPolling)
 
+const errorText = computed(() => jobErrorText(job.value?.error))
+const retry = computed(() => (job.value?.status === 'FAILED' ? retryRoute(job.value) : null))
+
 const detailRoute = computed(() => {
   const j = job.value
   if (!j?.slug) return null
@@ -91,41 +95,67 @@ const detailRoute = computed(() => {
     >
       {{ error }}
     </div>
-      <Card
-        v-else-if="job"
-        padding-class="p-6"
-      >
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="font-medium text-gray-700">{{ t('job.status_label') }}</span>
-            <Badge
-              :variant="job.status === 'DONE' ? 'success' : job.status === 'PENDING' ? 'warning' : job.status === 'FAILED' ? 'danger' : 'default'"
-            >
-              {{ t('job.status.' + job.status) }}
-            </Badge>
-          </div>
-          <div v-if="job.entity" class="flex justify-between border-t border-gray-100 pt-3">
-            <span class="font-medium text-gray-700">{{ t('job.entity_label') }}</span>
-            <span class="text-gray-900 font-medium">{{ job.entity }} — {{ job.slug }}</span>
-          </div>
-          <div
-            v-if="job.error"
-            class="p-4 bg-red-50 border border-red-100 rounded-lg text-red-700 text-sm mt-4"
+    <Card
+      v-else-if="job"
+      padding-class="p-6"
+    >
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-medium text-gray-700">{{ t('job.status_label') }}</span>
+          <Badge
+            :variant="job.status === 'DONE' ? 'success' : job.status === 'PENDING' ? 'warning' : job.status === 'FAILED' ? 'danger' : 'default'"
           >
-            {{ typeof job.error === 'object' ? JSON.stringify(job.error) : job.error }}
-          </div>
-          <div
-            v-if="job.status === 'DONE' && detailRoute"
-            class="mt-6 pt-4 border-t border-gray-100 flex justify-end"
-          >
-            <Button
-              @click="router.push(detailRoute)"
-              variant="primary"
-            >
-              {{ t('job.view_entity') }} {{ job.entity }}
-            </Button>
-          </div>
+            {{ t('job.status.' + job.status) }}
+          </Badge>
         </div>
-      </Card>
+        <div
+          v-if="job.entity"
+          class="flex justify-between border-t border-gray-100 pt-3"
+        >
+          <span class="font-medium text-gray-700">{{ t('job.entity_label') }}</span>
+          <span class="text-gray-900 font-medium">{{ job.entity }} — {{ job.slug }}</span>
+        </div>
+        <p
+          v-if="job.status === 'PENDING'"
+          class="flex items-center gap-2 text-sm text-gray-600"
+          role="status"
+        >
+          <span
+            class="inline-block h-4 w-4 rounded-full border-2 border-gray-300 border-t-gray-700 motion-safe:animate-spin"
+            aria-hidden="true"
+          />
+          {{ t('job.pending_hint') }}
+        </p>
+        <div
+          v-if="errorText"
+          class="p-4 bg-red-50 border border-red-100 rounded-lg text-red-700 text-sm mt-4"
+          role="alert"
+        >
+          {{ errorText }}
+        </div>
+        <div
+          v-if="retry"
+          class="flex justify-end"
+        >
+          <Button
+            variant="primary"
+            @click="router.push(retry)"
+          >
+            {{ t('job.retry') }}
+          </Button>
+        </div>
+        <div
+          v-if="job.status === 'DONE' && detailRoute"
+          class="mt-6 pt-4 border-t border-gray-100 flex justify-end"
+        >
+          <Button
+            variant="primary"
+            @click="router.push(detailRoute)"
+          >
+            {{ t('job.view_entity') }} {{ job.entity }}
+          </Button>
+        </div>
+      </div>
+    </Card>
   </div>
 </template>

@@ -91,6 +91,20 @@ class OpenAiClientTest extends TestCase
         $this->assertStringContainsString('API returned status 401', $result['error']);
     }
 
+    public function test_api_error_message_includes_the_openai_error_code(): void
+    {
+        Http::fake([
+            'api.openai.com/*' => Http::response([
+                'error' => ['message' => 'You exceeded your current quota.', 'type' => 'insufficient_quota', 'code' => 'insufficient_quota'],
+            ], 429),
+        ]);
+
+        $result = $this->client->generateMovie('the-matrix');
+
+        $this->assertFalse($result['success']);
+        $this->assertSame('API returned status 429 (insufficient_quota)', $result['error']);
+    }
+
     public function test_generate_movie_handles_exception(): void
     {
         Http::fake(function () {

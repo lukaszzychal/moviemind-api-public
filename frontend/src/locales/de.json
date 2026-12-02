@@ -95,6 +95,8 @@
         "status_label": "Status",
         "entity_label": "Entität",
         "view_entity": "Anzeigen",
+        "pending_hint": "Die Beschreibung wird erstellt. Das dauert meist 10–30 Sekunden; die Seite aktualisiert sich selbst.",
+        "retry": "Erneut versuchen",
         "status": {
             "DONE": "ABGESCHLOSSEN",
             "PENDING": "AUSSTEHEND",

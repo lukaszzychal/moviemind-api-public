@@ -60,6 +60,7 @@ return [
         'did_you_mean' => 'This :entity does not exist. Did you mean one of these?',
         'not_found' => 'The requested :entity was not found',
         'ai_api_error' => 'AI API returned an error',
+        'ai_quota_exceeded' => 'AI provider quota exceeded',
         'validation_error' => 'AI data validation failed',
         'unknown_error' => 'An unexpected error occurred',
         'user_not_found' => 'This :entity does not exist in our database',
