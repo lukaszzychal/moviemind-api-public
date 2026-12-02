@@ -98,9 +98,14 @@ przenieść z powrotem zapisy wykonane na VPS.
 Cron użytkownika z dostępem do Dockera:
 
 ```cron
-0 2 * * * cd /srv/apps/moviemind && BACKUP_RCLONE_REMOTE=r2crypt: ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
-0 4 * * 0 cd /srv/apps/moviemind && ./scripts/verify-restore-db.sh compose.vps.yml /var/backups/moviemind
+0 2 * * * BACKUP_RCLONE_REMOTE=r2crypt: $HOME/bin/moviemind-cron backup ./scripts/backup-db.sh compose.vps.yml /var/backups/moviemind 14
+0 4 * * 0 $HOME/bin/moviemind-cron verify-restore ./scripts/verify-restore-db.sh compose.vps.yml /var/backups/moviemind
 ```
+
+`~/bin/moviemind-cron <nazwa> <polecenie…>` (tylko na serwerze) uruchamia polecenie w `/srv/apps/moviemind`,
+dopisuje wynik do `~/logs/moviemind-cron.log` i, gdy istnieje plik `~/.config/moviemind/<nazwa>.url`
+(adres pingu Healthchecks.io, uprawnienia 600), zgłasza start, wynik i kod wyjścia. Brak pingu o czasie
+oznacza alert e-mail z Healthchecks.
 
 Kopia na tym samym serwerze nie chroni przed jego awarią, dlatego zaszyfrowane kopie bazy trafiają też do
 **Cloudflare R2**. Konfiguracja i odzysk: [BACKUP.md](BACKUP.md#kopia-poza-serwerem-cloudflare-r2).
@@ -108,10 +113,40 @@ Przed anulowaniem Railway wykonaj jedno pełne odtworzenie z R2.
 
 ## 7. Aktualizacja i wycofanie
 
+### Automatycznie, po zatwierdzeniu (zwykła ścieżka)
+
+1. Merge do `main` buduje obrazy w GHCR (`.github/workflows/docker-publish.yml`, tagi `staging` i `sha-<commit>`).
+2. Zadanie `deploy-vps` czeka w środowisku GitHub **`vps-production`** na zatwierdzenie
+   (Actions → przebieg → *Review deployments* → *Approve*).
+3. Po zatwierdzeniu łączy się z serwerem kluczem, który może uruchomić tylko `~/bin/moviemind-deploy`
+   (kopia `scripts/deploy-vps.sh`). Skrypt:
+   - robi kopię bazy (`backup-db.sh`, lokalnie),
+   - ustawia kod repozytorium na wdrażany commit i `IMAGE_TAG=sha-<commit>` w `api/.env`,
+   - pobiera obrazy i restartuje `php` oraz `mcp` (migracje uruchamiają się przy starcie),
+   - czeka, aż oba kontenery są zdrowe, a `/api/v1/health` zgłasza `database: ok`,
+   - przy niepowodzeniu wraca do poprzedniego tagu i commita i kończy się błędem.
+
+Migracje bazy nie cofają się same; do ręcznego cofnięcia służy kopia zrobiona tuż przed wdrożeniem.
+
+#### Konfiguracja (jednorazowo)
+
+| Gdzie | Co |
+|---|---|
+| Serwer, `~/.ssh/authorized_keys` | `restrict,command="/home/deploy/bin/moviemind-deploy" ssh-ed25519 … github-actions moviemind deploy` |
+| Serwer, `~/bin/moviemind-deploy` | `install -m 755 scripts/deploy-vps.sh ~/bin/moviemind-deploy` (powtórz po zmianie skryptu) |
+| GitHub, środowisko `vps-production` | wymagany zatwierdzający, wdrożenia tylko z `main` |
+| Sekret środowiska `VPS_DEPLOY_KEY` | prywatna część klucza wdrożeniowego |
+| Zmienne środowiska `VPS_HOST`, `VPS_KNOWN_HOSTS` | adres serwera i jego klucz hosta (`ssh-keyscan -t ed25519 <host>`, sprawdzony z odciskiem znanym z wcześniejszych połączeń) |
+
+Klucz `restrict` nie daje powłoki, terminala ani tuneli: każde polecenie wysłane przez SSH staje się
+argumentem skryptu, który przyjmuje wyłącznie pełny 40-znakowy SHA commita. Wymiana klucza: nowy wpis
+w `authorized_keys`, nowy sekret, usunięcie starego wpisu.
+
+### Ręcznie
+
 ```bash
-export COMPOSE_ENV_FILES=api/.env
-docker compose -f compose.vps.yml pull && docker compose -f compose.vps.yml up -d
+~/bin/moviemind-deploy <pełny SHA commita>   # to samo co CI, z wycofaniem przy błędzie
 ```
 
-Wycofanie: ustaw `IMAGE_TAG=sha-<pełny commit>` w `api/.env` i powtórz `up -d`.
+Wycofanie do wybranej wersji: uruchom skrypt z SHA wcześniejszego commita z `main`.
 Migracje bazy nie cofają się same.
