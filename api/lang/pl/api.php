@@ -60,6 +60,7 @@ return [
         'did_you_mean' => 'Ten obiekt (:entity) nie istnieje. Czy miałeś na myśli jeden z poniższych?',
         'not_found' => 'Żądany obiekt (:entity) nie został znaleziony',
         'ai_api_error' => 'Interfejs AI zwrócił błąd',
+        'ai_quota_exceeded' => 'Wyczerpany limit u dostawcy AI',
         'validation_error' => 'Błąd walidacji danych AI',
         'unknown_error' => 'Wystąpił nieoczekiwany błąd',
         'user_not_found' => 'Ten obiekt (:entity) nie istnieje w naszej bazie danych',

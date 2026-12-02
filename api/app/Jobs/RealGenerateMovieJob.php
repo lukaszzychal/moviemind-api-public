@@ -165,6 +165,12 @@ class RealGenerateMovieJob implements ShouldQueue
             $errorData = $errorFormatter->formatError($e, $this->slug, 'MOVIE');
             $this->updateCache('FAILED', error: $errorData);
 
+            if (! $errorFormatter->isRetryable($e)) {
+                $this->fail($e);
+
+                return;
+            }
+
             throw $e; // Re-throw for retry mechanism
         } finally {
             $jobStatusService->releaseGenerationSlot('MOVIE', $this->slug, $this->locale, $this->contextTag);
@@ -406,7 +412,7 @@ class RealGenerateMovieJob implements ShouldQueue
             ));
         } elseif ($status === 'FAILED') {
             $errorMessage = $error['message'] ?? 'Unknown error';
-            $jobStatusService->markFailed($this->jobId, 'MOVIE', $errorMessage);
+            $jobStatusService->markFailed($this->jobId, 'MOVIE', $error ?? $errorMessage);
             event(new MovieGenerationFailed(
                 $this->jobId,
                 $this->slug,

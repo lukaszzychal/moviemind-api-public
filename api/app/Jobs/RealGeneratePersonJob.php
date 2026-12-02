@@ -144,6 +144,12 @@ class RealGeneratePersonJob implements ShouldQueue
             $errorData = $errorFormatter->formatError($e, $this->slug, 'PERSON');
             $this->updateCache('FAILED', error: $errorData);
 
+            if (! $errorFormatter->isRetryable($e)) {
+                $this->fail($e);
+
+                return;
+            }
+
             throw $e; // Re-throw for retry mechanism
         } finally {
             $jobStatusService->releaseGenerationSlot('PERSON', $this->slug, $this->locale, $this->contextTag);
@@ -319,6 +325,9 @@ class RealGeneratePersonJob implements ShouldQueue
         }
 
         Cache::put($this->cacheKey(), $payload, now()->addMinutes(15));
+
+        // The cache entry expires after 15 minutes; ai_jobs keeps the final status for later polls.
+        app(JobStatusService::class)->updateStatus($this->jobId, $payload);
     }
 
     protected function getExistingContextTags(object $entity): array

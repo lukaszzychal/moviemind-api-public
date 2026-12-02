@@ -347,9 +347,10 @@ class OpenAiClient implements OpenAiClientInterface
 
             if (! $response->successful()) {
                 $this->logApiError($entityType, $slug, $response);
-                $this->trackAiMetricsError($entityType, $slug, $actualFormat, new \Exception("API returned status {$response->status()}"), $jobId, $responseTime);
+                $message = $this->describeFailedResponse($response);
+                $this->trackAiMetricsError($entityType, $slug, $actualFormat, new \Exception($message), $jobId, $responseTime);
 
-                return $this->errorResponse("API returned status {$response->status()}");
+                return $this->errorResponse($message);
             }
 
             $content = $this->extractContent($response);
@@ -499,6 +500,19 @@ class OpenAiClient implements OpenAiClientInterface
         $rawContent = $responseData['choices'][0]['message']['content'] ?? '{}';
 
         return json_decode($rawContent, true) ?? [];
+    }
+
+    /**
+     * "API returned status 429 (insufficient_quota)": the OpenAI error code tells
+     * a temporary rate limit apart from an account that has run out of credits.
+     */
+    private function describeFailedResponse($response): string
+    {
+        $message = "API returned status {$response->status()}";
+        $error = $response->json('error');
+        $code = is_array($error) ? ($error['code'] ?? $error['type'] ?? null) : null;
+
+        return is_string($code) && preg_match('/^[a-z0-9_]{1,64}$/', $code) ? "{$message} ({$code})" : $message;
     }
 
     /**

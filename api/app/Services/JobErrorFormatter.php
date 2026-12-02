@@ -39,6 +39,14 @@ class JobErrorFormatter
     }
 
     /**
+     * Retrying cannot help when the AI account has no credits left: it only delays the failure.
+     */
+    public function isRetryable(\Throwable $exception): bool
+    {
+        return $this->detectErrorType($exception) !== JobErrorType::AI_QUOTA_EXCEEDED;
+    }
+
+    /**
      * Detect error type based on exception message.
      */
     private function detectErrorType(\Throwable $exception): JobErrorType
@@ -47,6 +55,10 @@ class JobErrorFormatter
 
         if (stripos($message, 'not found') !== false) {
             return JobErrorType::NOT_FOUND;
+        }
+
+        if (stripos($message, 'insufficient_quota') !== false) {
+            return JobErrorType::AI_QUOTA_EXCEEDED;
         }
 
         if (stripos($message, 'AI API returned error') !== false) {
@@ -70,6 +82,7 @@ class JobErrorFormatter
         return match ($type) {
             JobErrorType::NOT_FOUND => trans('api.job_errors.not_found', ['entity' => $entityName]),
             JobErrorType::AI_API_ERROR => trans('api.job_errors.ai_api_error'),
+            JobErrorType::AI_QUOTA_EXCEEDED => trans('api.job_errors.ai_quota_exceeded'),
             JobErrorType::VALIDATION_ERROR => trans('api.job_errors.validation_error'),
             JobErrorType::UNKNOWN_ERROR => trans('api.job_errors.unknown_error'),
         };
@@ -85,6 +98,7 @@ class JobErrorFormatter
         return match ($type) {
             JobErrorType::NOT_FOUND => trans('api.job_errors.user_not_found', ['entity' => $entityName]),
             JobErrorType::AI_API_ERROR => trans('api.job_errors.user_ai_api_error'),
+            JobErrorType::AI_QUOTA_EXCEEDED => trans('api.job_errors.user_ai_api_error'),
             JobErrorType::VALIDATION_ERROR => trans('api.job_errors.user_validation_error'),
             JobErrorType::UNKNOWN_ERROR => trans('api.job_errors.user_unknown_error'),
         };

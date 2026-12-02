@@ -51,6 +51,7 @@ return [
         'did_you_mean' => 'Dieses :entity existiert nicht. Meinten Sie eines dieser?',
         'not_found' => 'Das angeforderte :entity wurde nicht gefunden',
         'ai_api_error' => 'KI-API hat einen Fehler zurückgegeben',
+        'ai_quota_exceeded' => 'Kontingent des KI-Anbieters erschöpft',
         'validation_error' => 'KI-Datenvalidierung fehlgeschlagen',
         'unknown_error' => 'Ein unerwarteter Fehler ist aufgetreten',
         'user_not_found' => 'Dieses :entity existiert nicht in unserer Datenbank',

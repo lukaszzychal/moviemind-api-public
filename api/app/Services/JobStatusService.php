@@ -266,9 +266,11 @@ class JobStatusService
     }
 
     /**
-     * Mark job as failed with optional error message.
+     * Mark job as failed with the error details (see JobErrorFormatter) or a plain message.
+     *
+     * @param  array<string, mixed>|string|null  $error
      */
-    public function markFailed(string $jobId, string $entityType, ?string $error = null): void
+    public function markFailed(string $jobId, string $entityType, array|string|null $error = null): void
     {
         $payload = [
             'status' => self::STATUS_FAILED,
