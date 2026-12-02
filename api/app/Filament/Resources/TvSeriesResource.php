@@ -20,6 +20,10 @@ class TvSeriesResource extends Resource
 {
     protected static ?string $model = TvSeries::class;
 
+    protected static ?string $modelLabel = 'TV series';
+
+    protected static ?string $pluralModelLabel = 'TV Series';
+
     protected static ?string $navigationIcon = 'heroicon-o-tv';
 
     protected static ?string $navigationGroup = 'Content';
