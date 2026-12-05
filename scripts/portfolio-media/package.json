@@ -1,11 +1,13 @@
 {
   "name": "moviemind-portfolio-media",
   "private": true,
-  "description": "Blurred screenshots and the walkthrough video of the admin panel for the portfolio",
+  "description": "Blurred screenshots and walkthrough videos of the admin panel and the public site for the portfolio",
   "type": "module",
   "scripts": {
     "screenshots": "node screenshots.mjs",
-    "walkthrough": "./record.sh"
+    "walkthrough": "./record.sh",
+    "site-screenshots": "node site-screenshots.mjs",
+    "site-walkthrough": "./record-site.sh"
   },
   "devDependencies": {
     "playwright": "1.65.2"
