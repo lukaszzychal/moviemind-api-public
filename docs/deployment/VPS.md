@@ -6,6 +6,8 @@
 Stos: API (Nginx + PHP-FPM + Horizon + scheduler), serwer MCP, PostgreSQL 17, Redis.
 Żaden kontener nie publikuje portów. Ruch wpuszcza reverse proxy (Caddy), które już działa na serwerze.
 
+**Stan:** produkcja działa na VPS od 2026-12. Railway wyłączono 2026-12-05 (projekt, sekrety `RAILWAY_*` i subskrypcja usunięte), więc sekcja 5 opisuje jednorazową migrację i zostaje jako historia.
+
 **SPOF:** jeden serwer, jedna baza. To świadomy kompromis kosztowy; chroni nas kopia poza serwerem.
 
 ## 1. Przygotowanie serwera
@@ -90,8 +92,7 @@ bo scheduler i Horizon działają także na próbie.
 Redisa nie przenosimy: cache się odbuduje. Przed krokiem 2 poczekaj, aż kolejka w Horizonie będzie pusta.
 Użytkownicy z sesją w Redisie zalogują się ponownie.
 
-**Powrót:** do czasu przełączenia DNS wystarczy uruchomić usługi na Railway. Później trzeba też
-przenieść z powrotem zapisy wykonane na VPS.
+**Powrót** na Railway nie jest już możliwy (usługi usunięte). Odzysk po awarii VPS: kopia z R2, zob. sekcja 6.
 
 ## 6. Kopie zapasowe
 
@@ -109,7 +110,6 @@ oznacza alert e-mail z Healthchecks.
 
 Kopia na tym samym serwerze nie chroni przed jego awarią, dlatego zaszyfrowane kopie bazy trafiają też do
 **Cloudflare R2**. Konfiguracja i odzysk: [BACKUP.md](BACKUP.md#kopia-poza-serwerem-cloudflare-r2).
-Przed anulowaniem Railway wykonaj jedno pełne odtworzenie z R2.
 
 ## 7. Aktualizacja i wycofanie
 
