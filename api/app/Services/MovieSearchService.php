@@ -243,13 +243,17 @@ class MovieSearchService
     private function previewDescription(Movie $movie): ?MovieDescription
     {
         $language = App::getLocale();
+        /** @var MovieDescription|null $default */
         $default = $movie->defaultDescription;
 
         if ($default !== null && $this->isInLanguage($default, $language)) {
             return $default;
         }
 
-        return $movie->descriptions->first(fn (MovieDescription $d) => $this->isInLanguage($d, $language)) ?? $default;
+        /** @var \Illuminate\Support\Collection<int, MovieDescription> $descriptions */
+        $descriptions = $movie->descriptions;
+
+        return $descriptions->first(fn (MovieDescription $d) => $this->isInLanguage($d, $language)) ?? $default;
     }
 
     private function isInLanguage(MovieDescription $description, string $language): bool
