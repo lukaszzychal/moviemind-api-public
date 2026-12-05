@@ -21,6 +21,12 @@ const router = useRouter()
 const activeSlug = computed(() => route.params.slug)
 const requestedDescriptionId = computed(() => route.query.description_id || null)
 const tvSeriesData = ref(null)
+const seasonsAndEpisodes = computed(() => {
+  const { number_of_seasons: seasons, number_of_episodes: episodes } = tvSeriesData.value ?? {}
+  const parts = [translate('detail.seasons', seasons)]
+  if (episodes != null) parts.push(translate('detail.episodes', episodes))
+  return parts.join(', ')
+})
 const acceptedGenerationJob = ref(null)
 const relatedTvSeriesData = ref(null)
 const isLoading = ref(true)
@@ -146,7 +152,7 @@ const activeAirYears = computed(() => {
           v-if="tvSeriesData.number_of_seasons != null"
           class="text-gray-600"
         >
-          {{ translate('detail.seasons_episodes', { seasons: tvSeriesData.number_of_seasons, episodes: tvSeriesData.number_of_episodes }) }}
+          {{ seasonsAndEpisodes }}
         </p>
         <div
           v-if="tvSeriesData.genres?.length"
