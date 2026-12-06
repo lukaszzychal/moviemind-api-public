@@ -1,3 +1,5 @@
+> **Archiwum.** Railway wyłączono 2026-12-05, a projekt i subskrypcję usunięto. Produkcja działa na VPS: [deployment/VPS.md](deployment/VPS.md). Dokument zostaje jako historia.
+
 # 🚂 Railway Deployment Guide
 
 ## Przegląd

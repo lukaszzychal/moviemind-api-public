@@ -284,25 +284,24 @@ Możesz użyć skryptu `setup-local-testing.sh`, który automatycznie przygotuje
 
 See compose.yml in repo for full configuration (PHP-FPM, Nginx, Postgres, Redis, Horizon).
 
-## ☁️ Cloud Deployment (Railway / Docker)
+## ☁️ Deployment (Docker)
 
-MovieMind API is optimized for easy deployments on PaaS platforms like Railway or any VPS running Docker.
+Production runs on a VPS with Docker Compose behind Caddy; the frontend is on Vercel. See [docs/deployment/VPS.md](docs/deployment/VPS.md) for the runbook and [docs/deployment/BACKUP.md](docs/deployment/BACKUP.md) for backups. The images also run on any Docker host or PaaS.
 
 ### Deploying from Pre-built Images (GHCR) - Recommended 🚀
 Thanks to GitHub Actions, frontend and backend images are built and published automatically whenever code gets pushed to the `main` branch. 
-To speed up deployment and save build minutes, point your PaaS (like Railway) to your image registry rather than building from source code:
+To speed up deployment and save build minutes, deploy these images rather than building from source code:
 - **Frontend**: `ghcr.io/your-username/moviemind-api-public-frontend:latest`
 - **Backend**: `ghcr.io/your-username/moviemind-api-public-backend:latest`
-*(In Railway, select "Deploy from Docker Image" instead of "Deploy from GitHub repo" and paste the adjusted image URL).*
 
 ### Deploying from Source (Alternative)
 If you prefer building directly from the repository source:
 
 #### Frontend Deployment (Vue/Vite)
 The frontend is configured as a Single Page Application (SPA).
-1. Create a new service from your GitHub repository in Railway.
+1. Create a new service from your GitHub repository on your platform.
 2. Set the **Root Directory** to `/frontend`.
-3. Railway will automatically use the provided `Dockerfile` which builds the Node.js application and serves it via Nginx with proper SPA routing.
+3. The platform uses the provided `Dockerfile` which builds the Node.js application and serves it via Nginx with proper SPA routing.
 4. Set necessary environment variables (e.g., `VITE_API_URL`).
 
 ### Backend Deployment (Laravel & Admin Panel)

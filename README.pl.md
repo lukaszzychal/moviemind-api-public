@@ -261,16 +261,15 @@ W nowej karcie pod ten sam endpoint należy wysyłać komendy MCP standardowym z
 
 Szczegóły w `compose.yml` (PHP-FPM, Nginx, Postgres, Redis, Horizon).
 
-## ☁️ Wdrożenie w Chmurze (Railway / Docker)
+## ☁️ Wdrożenie (Docker)
 
-Projekt MovieMind API jest zoptymalizowany pod łatwe wdrożenia na platformach PaaS takich jak Railway lub własnych serwerach VPS opartych na Dockerze.
+Produkcja działa na VPS z Docker Compose za Caddy, a frontend na Vercelu. Instrukcja: [docs/deployment/VPS.md](docs/deployment/VPS.md), kopie zapasowe: [docs/deployment/BACKUP.md](docs/deployment/BACKUP.md). Obrazy działają też na dowolnym hoście z Dockerem lub platformie PaaS.
 
 ### Wdrożenie z Gotowych Obrazów (GHCR) - Zalecane 🚀
 Dzięki GitHub Actions, obrazy dla środowisk Frontend i Backend budują się i tagują automatycznie przy wypychaniu kodu na główną gałąź.
 Aby maksymalnie przyspieszyć wdrożenie i zaoszczędzić zasoby, wskaż źródło deploymentu jako "Docker Image" zamiast budować aplikację z kodu źródłowego:
 - **Frontend**: `ghcr.io/twoj-uzytkownik/moviemind-api-public-frontend:latest`
 - **Backend**: `ghcr.io/twoj-uzytkownik/moviemind-api-public-backend:latest`
-*(W Railway po prostu wybierz opcję "Deploy from Docker Image" zamiast "Deploy from GitHub repo" i wklej powyższy, dostosowany URL).*
 
 ### Wdrożenie ze źródeł (Alternatywa)
 Jeżeli wolisz budować środowisko z kodu w repozytorium, zastosuj poniższe reguły.
