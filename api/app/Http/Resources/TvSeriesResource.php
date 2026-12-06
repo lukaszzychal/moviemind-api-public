@@ -41,7 +41,7 @@ class TvSeriesResource extends JsonResource
                 'id' => $tvSeries->defaultDescription->id,
                 'locale' => $tvSeries->defaultDescription->locale->value,
                 'text' => $tvSeries->defaultDescription->text,
-                'context_tag' => $tvSeries->defaultDescription->context_tag->value,
+                'context_tag' => $tvSeries->defaultDescription->context_tag?->value,
                 'origin' => $tvSeries->defaultDescription->origin->value,
                 'ai_model' => $tvSeries->defaultDescription->ai_model,
             ];

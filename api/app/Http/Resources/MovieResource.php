@@ -42,7 +42,7 @@ class MovieResource extends JsonResource
                 'id' => $movie->defaultDescription->id,
                 'locale' => $movie->defaultDescription->locale->value,
                 'text' => $movie->defaultDescription->text,
-                'context_tag' => $movie->defaultDescription->context_tag->value,
+                'context_tag' => $movie->defaultDescription->context_tag?->value,
                 'origin' => $movie->defaultDescription->origin->value,
                 'ai_model' => $movie->defaultDescription->ai_model,
             ];

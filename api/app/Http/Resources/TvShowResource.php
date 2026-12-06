@@ -42,7 +42,7 @@ class TvShowResource extends JsonResource
                 'id' => $tvShow->defaultDescription->id,
                 'locale' => $tvShow->defaultDescription->locale->value,
                 'text' => $tvShow->defaultDescription->text,
-                'context_tag' => $tvShow->defaultDescription->context_tag->value,
+                'context_tag' => $tvShow->defaultDescription->context_tag?->value,
                 'origin' => $tvShow->defaultDescription->origin->value,
                 'ai_model' => $tvShow->defaultDescription->ai_model,
             ];

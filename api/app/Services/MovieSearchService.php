@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\Movie;
+use App\Models\MovieDescription;
 use App\Repositories\MovieRepository;
 use App\Support\SearchResult;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -235,6 +237,31 @@ class MovieSearchService
     }
 
     /**
+     * The description to preview: one in the request language (set by SetLocale from
+     * Accept-Language), preferring the default; otherwise the default description.
+     */
+    private function previewDescription(Movie $movie): ?MovieDescription
+    {
+        $language = App::getLocale();
+        /** @var MovieDescription|null $default */
+        $default = $movie->defaultDescription;
+
+        if ($default !== null && $this->isInLanguage($default, $language)) {
+            return $default;
+        }
+
+        /** @var \Illuminate\Support\Collection<int, MovieDescription> $descriptions */
+        $descriptions = $movie->descriptions;
+
+        return $descriptions->first(fn (MovieDescription $d) => $this->isInLanguage($d, $language)) ?? $default;
+    }
+
+    private function isInLanguage(MovieDescription $description, string $language): bool
+    {
+        return str_starts_with(strtolower($description->locale->value), strtolower($language).'-');
+    }
+
+    /**
      * Transform Movie model to search result array.
      *
      * @return array<string, mixed>
@@ -245,7 +272,7 @@ class MovieSearchService
             ? $movie->descriptions_count > 0
             : $movie->descriptions()->exists();
 
-        $overviewText = $movie->defaultDescription?->text ?? '';
+        $overviewText = $this->previewDescription($movie)?->text ?? '';
         $overviewPreview = mb_substr($overviewText, 0, 200);
 
         return [
@@ -850,6 +877,8 @@ class MovieSearchService
 
         $cacheKeyParts = [
             'movie:search',
+            // Local previews depend on the request language.
+            App::getLocale(),
             $queryHash,
             $criteria['year'] ?? '',
             $directorHash,

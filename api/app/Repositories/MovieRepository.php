@@ -52,7 +52,7 @@ class MovieRepository implements \App\Repositories\Contracts\MovieRepositoryInte
             ->when($year !== null, function ($builder) use ($year) {
                 $builder->where('release_year', $year);
             })
-            ->with(['defaultDescription', 'people'])
+            ->with(['defaultDescription', 'descriptions', 'people'])
             ->withCount('descriptions')
             ->orderBy('created_at', 'desc')
             ->paginate($limit);
