@@ -20,17 +20,23 @@ MovieMind API to **projekt portfolio/demo**, który demonstruje usługę REST do
 
 ### 📸 Galeria
 
-**Frontend (Demo publiczne):**
+**Strona dla użytkownika** ([moviemind.lukaszzychal.dev](https://moviemind.lukaszzychal.dev)):
 <div align="center">
-  <img src="docs/img/Fronend/Zrzut%20ekranu%202026-03-21%20o%2017.34.48.png" width="49%" />
-  <img src="docs/img/Fronend/Zrzut%20ekranu%202026-03-21%20o%2017.38.29.png" width="49%" />
+  <img src="docs/img/screenshots/app-01-home.webp" width="49%" alt="Strona główna z wyszukiwarką" />
+  <img src="docs/img/screenshots/app-02-search.webp" width="49%" alt="Wyszukiwanie: najpierw własny katalog, potem TMDb" />
+  <img src="docs/img/screenshots/app-04-movie-polish.webp" width="49%" alt="Strona filmu z opisem wygenerowanym po polsku" />
+  <img src="docs/img/screenshots/app-08-compare.webp" width="49%" alt="Porównanie dwóch filmów" />
 </div>
 
-**Panel Administracyjny (Filament):**
+**Panel administracyjny (Filament):**
 <div align="center">
-  <img src="docs/img/Backend/Zrzut%20ekranu%202026-03-21%20o%2017.43.12.png" width="49%" />
-  <img src="docs/img/Backend/Zrzut%20ekranu%202026-03-21%20o%2017.45.19.png" width="49%" />
+  <img src="docs/img/screenshots/admin-01-dashboard.webp" width="49%" alt="Pulpit panelu" />
+  <img src="docs/img/screenshots/admin-02-jobs-dashboard.webp" width="49%" alt="Zadania AI według statusu" />
+  <img src="docs/img/screenshots/admin-04-movie-edit.webp" width="49%" alt="Film z opisami AI" />
+  <img src="docs/img/screenshots/admin-09-api-keys.webp" width="49%" alt="Klucze API z planami, prefiksy zamazane" />
 </div>
+
+<sub>Nagrane na lokalnych danych demo; e-maile i klucze API są zamazane. Skrypty: <code>scripts/portfolio-media/</code>.</sub>
 
 ## ✨ Kluczowe funkcje
 
