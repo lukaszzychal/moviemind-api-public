@@ -20,17 +20,23 @@ MovieMind API is a **portfolio/demo project** that demonstrates a RESTful servic
 
 ### 📸 Screenshots
 
-**Frontend (Public Demo):**
+**Public site** ([moviemind.lukaszzychal.dev](https://moviemind.lukaszzychal.dev)):
 <div align="center">
-  <img src="docs/img/Fronend/Zrzut%20ekranu%202026-03-21%20o%2017.34.48.png" width="49%" />
-  <img src="docs/img/Fronend/Zrzut%20ekranu%202026-03-21%20o%2017.38.29.png" width="49%" />
+  <img src="docs/img/screenshots/app-01-home.webp" width="49%" alt="Home page with search" />
+  <img src="docs/img/screenshots/app-02-search.webp" width="49%" alt="Search: local catalogue first, then TMDb" />
+  <img src="docs/img/screenshots/app-04-movie-polish.webp" width="49%" alt="Movie page with a description generated in Polish" />
+  <img src="docs/img/screenshots/app-08-compare.webp" width="49%" alt="Two movies compared side by side" />
 </div>
 
-**Admin Panel (Filament):**
+**Admin panel (Filament):**
 <div align="center">
-  <img src="docs/img/Backend/Zrzut%20ekranu%202026-03-21%20o%2017.43.12.png" width="49%" />
-  <img src="docs/img/Backend/Zrzut%20ekranu%202026-03-21%20o%2017.45.19.png" width="49%" />
+  <img src="docs/img/screenshots/admin-01-dashboard.webp" width="49%" alt="Admin dashboard" />
+  <img src="docs/img/screenshots/admin-02-jobs-dashboard.webp" width="49%" alt="AI jobs by status" />
+  <img src="docs/img/screenshots/admin-04-movie-edit.webp" width="49%" alt="Movie with its AI descriptions" />
+  <img src="docs/img/screenshots/admin-09-api-keys.webp" width="49%" alt="API keys with plans, prefixes blurred" />
 </div>
+
+<sub>Recorded on local demo data; emails and API keys are blurred. Scripts: <code>scripts/portfolio-media/</code>.</sub>
 
 ## ✨ Key Features
 
