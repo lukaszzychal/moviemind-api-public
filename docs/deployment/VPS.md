@@ -55,10 +55,22 @@ i dopiero potem wykonaj `caddy reload`:
 
 ```caddyfile
 moviemind-api.lukaszzychal.dev {
+    encode zstd gzip
+    # Security headers come from the API (SecurityHeadersMiddleware).
     reverse_proxy moviemind-api:80
 }
 
 moviemind-mcp.lukaszzychal.dev {
+    # The MCP server sets no security headers; it only returns JSON and SSE.
+    header {
+        defer
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+    }
     reverse_proxy moviemind-mcp:8080
 }
 ```
