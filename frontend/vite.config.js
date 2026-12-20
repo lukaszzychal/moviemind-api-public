@@ -8,6 +8,11 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [vue()],
+    // vue-i18n compiles messages with new Function() by default, which a strict CSP
+    // (no 'unsafe-eval') blocks. JIT compilation builds them without eval.
+    define: {
+      __INTLIFY_JIT_COMPILATION__: true,
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
