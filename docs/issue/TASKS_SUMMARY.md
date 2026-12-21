@@ -1,6 +1,6 @@
 # 📊 Podsumowanie Zadań - MovieMind API
 
-**Data aktualizacji:** 2025-01-27 (TASK-041 przeniesiony do 🟢 Niski - roadmap, TASK-046 zależność zmieniona z TASK-041 na TASK-051)  
+**Data aktualizacji:** 2026-12-21 (TASK-031 oznaczony jako COMPLETED: wersjonowanie opisów wdrożone)  
 **Status:** Aktywny backlog
 
 ---
@@ -23,7 +23,6 @@
 | `TASK-019` | ⏳ PENDING | 🟡 Średni | Zastąpienie alpine'owego obrazu produkcyjnego wersją Distroless od Google w celu zmniejszenia powierzchni ataku | 3-4h |
 | `TASK-028` | ⏳ PENDING | 🟡 Średni | Sprawdzić, czy mechanizm synchronizacji `docs/issue/TASKS.md` → GitHub Issues obsługuje dodawanie tagów w issue odzwierciedlających priorytet zadań | 0.5-1h |
 | `TASK-029` | ⏳ PENDING | 🟡 Średni | Przeanalizować i ustandaryzować styl testów, wybierając pomiędzy wzorcami Arrange-Act-Assert (AAA) oraz Given-When-Then (GWT) | 2-3h |
-| `TASK-031` | ⏳ PENDING | 🟡 Średni | Uporządkowanie wniosku, czy utrzymujemy aktualne podejście (pojedynczy opis na kombinację `locale + context_tag`) czy planujemy pełne wersjonowanie wszystkich generacji | 1-2h |
 | `TASK-040` | ⏳ PENDING | 🟡 Średni | Analiza formatu TOON (Token-Oriented Object Notation) jako alternatywy dla JSON w komunikacji z AI. TOON może oszczędzać 30-60% tokenów w porównaniu do JSON | 2-3h |
 | `TASK-046` | ⏳ PENDING | 🟡 Średni | Rozszerzenie integracji TMDb o weryfikację seriali i TV Shows przed generowaniem przez AI (Wymaga TASK-051) | - |
 
@@ -46,6 +45,7 @@
 
 | ID | Status | Priorytet | Opis | Data zakończenia |
 |----|--------|-----------|------|------------------|
+| `TASK-031` | ✅ COMPLETED | 🟡 Średni | Wersjonowanie opisów AI: wersjonowanie przy regeneracji (`version_number`, `archived_at`, częściowy indeks unikalny) jest wdrożone, ADR zaktualizowany | 2026-12-21 |
 | `TASK-050` | ✅ COMPLETED | 🔴🔴🔴 Najwyższy | Dodanie Basic Auth dla endpointów admin - KRYTYCZNY PROBLEM BEZPIECZEŃSTWA | 2025-12-16 |
 | `TASK-033` | ✅ COMPLETED | 🟡 Średni | Usunięcie modelu Actor i konsolidacja na Person | - |
 | `TASK-032` | ✅ COMPLETED | 🟡 Średni | Automatyczne tworzenie obsady przy generowaniu filmu | - |
@@ -55,7 +55,6 @@
 | `TASK-023` | ✅ COMPLETED | 🟡 Średni | Naprawa niespójnego wyszukiwania (case-insensitive) i dodanie testu wyszukiwania dla movies | 2025-12-16 |
 | `TASK-022` | ✅ COMPLETED | 🟡 Średni | Endpoint listy osób (List People) | 2025-12-14 |
 | `TASK-013` | ✅ COMPLETED | 🟡 Średni | Konfiguracja dostępu do Horizon | 2025-12-14 |
-| `TASK-011` | ✅ COMPLETED | 🟡 Średni | Stworzenie CI dla staging (GHCR) | 2025-12-16 |
 
 ---
 
@@ -80,7 +79,7 @@
 3. **TASK-019** - Docker Distroless (bezpieczeństwo)
 4. **TASK-029** - Standaryzacja testów (jakość kodu)
 5. **TASK-040** - Analiza TOON vs JSON (optymalizacja kosztów AI)
-6. **TASK-031** - Wersjonowanie opisów (architektura)
+6. ~~**TASK-031** - Wersjonowanie opisów (architektura)~~ ✅ zrobione (zob. [ADR](../knowledge/technical/DESCRIPTION_VERSIONING_DECISION.md))
 7. **TASK-028** - Synchronizacja Issues (workflow)
 8. **TASK-046** - TMDb weryfikacja dla TV (wymaga TASK-051)
 
