@@ -10,9 +10,9 @@
     "test:e2e": "playwright test --config=tests/e2e/playwright.config.ts"
   },
   "devDependencies": {
-    "@playwright/mcp": "^0.0.75",
-    "@playwright/test": "^1.65.1",
-    "markdownlint-cli2": "^0.22.1"
+    "@playwright/mcp": "^0.0.88",
+    "@playwright/test": "^1.66.1",
+    "markdownlint-cli2": "^0.25.0"
   },
   "engines": {
     "node": ">=18.0.0",
