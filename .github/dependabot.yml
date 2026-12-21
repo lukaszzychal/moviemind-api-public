@@ -1,4 +1,9 @@
 version: 2
+# Fewer, smaller PRs: minor and patch updates are grouped per ecosystem, and major
+# version updates of composer and npm packages are skipped. Security updates still arrive
+# (update-types in ignore only affect version updates). Majors are planned by hand;
+# Docker base image majors still come, as they track runtime EOL.
+# Review requests come from .github/CODEOWNERS (Dependabot no longer supports `reviewers`).
 updates:
   # Docker base images (API, frontend, MCP server)
   - package-ecosystem: "docker"
@@ -11,8 +16,9 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 5
-    reviewers:
-      - "lukaszzychal"
+    groups:
+      docker-images:
+        patterns: ["*"]
     assignees:
       - "lukaszzychal"
     commit-message:
@@ -26,9 +32,13 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
-    open-pull-requests-limit: 10
-    reviewers:
-      - "lukaszzychal"
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      composer-minor-patch:
+        update-types: ["minor", "patch"]
     assignees:
       - "lukaszzychal"
     commit-message:
@@ -43,8 +53,9 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 5
-    reviewers:
-      - "lukaszzychal"
+    groups:
+      github-actions:
+        patterns: ["*"]
     assignees:
       - "lukaszzychal"
     commit-message:
@@ -62,8 +73,12 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 5
-    reviewers:
-      - "lukaszzychal"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
     assignees:
       - "lukaszzychal"
     commit-message:
