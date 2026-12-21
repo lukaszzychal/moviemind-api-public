@@ -12,6 +12,9 @@ use Illuminate\Support\Str;
 
 class TvShowRepository implements TvShowRepositoryInterface
 {
+    /**
+     * @return LengthAwarePaginator<int, TvShow>
+     */
     public function searchTvShows(?string $query, int $limit = 50): LengthAwarePaginator
     {
         return TvShow::query()

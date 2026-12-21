@@ -12,6 +12,9 @@ use Illuminate\Support\Str;
 
 class PersonRepository implements PersonRepositoryInterface
 {
+    /**
+     * @return LengthAwarePaginator<int, Person>
+     */
     public function searchPeople(?string $query, int $limit = 50): LengthAwarePaginator
     {
         return Person::query()

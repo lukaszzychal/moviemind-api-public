@@ -141,6 +141,9 @@ class TvSeries extends Model
         return $this->hasMany(TvSeriesDescription::class);
     }
 
+    /**
+     * @return HasOne<TvSeriesDescription, $this>
+     */
     public function defaultDescription(): HasOne
     {
         return $this->hasOne(TvSeriesDescription::class, 'id', 'default_description_id');

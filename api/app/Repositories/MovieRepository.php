@@ -17,6 +17,7 @@ class MovieRepository implements MovieRepositoryInterface
      * When only actor/director/year is set (no query), filters in DB by those criteria.
      *
      * @param  string|array|null  $actor  Single name or list of names (movie must have at least one matching ACTOR)
+     * @return LengthAwarePaginator<int, Movie>
      */
     public function searchMovies(
         ?string $query,

@@ -17,6 +17,11 @@ parameters:
         - '#Call to an undefined static method.*getThrottleKey#'
         - '#Access to an undefined property Illuminate\\Database\\Eloquent\\Model::\$slug#'
         - '#Match expression does not handle remaining value: string#'
+        # AiGenerationMetric: quality_score, hallucination_detected and plagiarism_score are
+        # read by flag-gated admin columns (ai_quality_scoring, hallucination_guard,
+        # ai_plagiarism_detection) but have no migration yet, so they resolve to null
+        # and show 'N/A'. Removing them would change the admin UI; add the columns first.
+        - '#Access to an undefined property App\\Models\\AiGenerationMetric::\$(quality_score|hallucination_detected|plagiarism_score)#'
         # Report model (polymorphic / dynamic props)
         - '#Access to an undefined property App\\Models\\Report::#'
         # env() outside config (Larastan)

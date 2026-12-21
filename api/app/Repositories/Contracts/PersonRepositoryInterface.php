@@ -10,6 +10,9 @@ use Illuminate\Support\Collection;
 
 interface PersonRepositoryInterface
 {
+    /**
+     * @return LengthAwarePaginator<int, Person>
+     */
     public function searchPeople(?string $query, int $limit = 50): LengthAwarePaginator;
 
     public function findBySlugWithRelations(string $slug): ?Person;

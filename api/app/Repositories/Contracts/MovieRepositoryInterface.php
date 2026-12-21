@@ -10,6 +10,9 @@ use Illuminate\Support\Collection;
 
 interface MovieRepositoryInterface
 {
+    /**
+     * @return LengthAwarePaginator<int, Movie>
+     */
     public function searchMovies(
         ?string $query,
         int $limit = 50,
