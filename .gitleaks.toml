@@ -7,6 +7,21 @@ title = "MovieMind API GitLeaks Configuration"
 # Allowlist below ensures test keys (mm_*) are still ignored
 useDefault = true  # Enable default rules (includes GitHub token detection)
 
+# Placeholder keys used in docs and curl examples. Matched against the secret
+# value only, so a real key in the same files is still reported.
+[[allowlists]]
+description = "Documented placeholder API keys and tokens"
+regexTarget = "secret"
+regexes = [
+  '''^mm_your_(admin_)?api_key_here$''',
+  '''^mm_free_plan_key_here$''',
+  '''^mm_enterprise_plan_key_123$''',
+  '''^mm_invalid_key_12345$''',
+  '''^mm_abc123def456\.\.\.$''',
+  '''^mm_abc12345def67890ghijklmnopqrstuvwxyz$''',
+  '''^(YOUR_API_KEY|TWOJ_KLUCZ|your_admin_token)$''',
+]
+
 # Custom regex patterns
 [extend.regexes]
 movieMindApiKey = '''movie_mind_api_key\s*=\s*['"]?[a-zA-Z0-9]{32,}['"]?'''
