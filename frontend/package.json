@@ -11,8 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "vue": "^3.5.13",
-    "vue-i18n": "^9.14.5",
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.5.2",
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
@@ -24,7 +24,7 @@
     "jsdom": "^25.0.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.16",
-    "vite": "^6.0.3",
+    "vite": "^6.4.6",
     "vitest": "^3.2.7"
   }
 }
