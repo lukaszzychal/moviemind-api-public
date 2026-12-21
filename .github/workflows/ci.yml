@@ -45,7 +45,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -56,7 +56,7 @@ jobs:
 
       - name: Cache Composer packages
         id: composer-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: api/vendor
           key: ${{ runner.os }}-php-${{ matrix.php-versions }}-pgsql-${{ hashFiles('api/composer.lock') }}
@@ -128,7 +128,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -137,7 +137,7 @@ jobs:
           extensions: mbstring, dom, curl, libxml, zip, pdo_pgsql, pgsql
 
       - name: Cache Composer packages
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: api/vendor
           key: ${{ runner.os }}-php-8.3-postgresql-${{ hashFiles('api/composer.lock') }}
@@ -196,7 +196,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -205,7 +205,7 @@ jobs:
           extensions: mbstring, dom, curl, libxml, zip
 
       - name: Cache Composer packages
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: api/vendor
           key: ${{ runner.os }}-php-8.3-${{ hashFiles('api/composer.lock') }}
@@ -278,10 +278,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -292,7 +292,7 @@ jobs:
           extensions: mbstring, dom, curl, libxml, zip, pdo_pgsql, pgsql
 
       - name: Cache Composer packages
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: api/vendor
           key: ${{ runner.os }}-php-8.3-newman-${{ hashFiles('api/composer.lock') }}
@@ -439,7 +439,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
