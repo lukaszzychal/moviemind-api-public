@@ -218,7 +218,7 @@ jobs:
 
       - name: Composer audit
         working-directory: api
-        run: composer audit --no-dev || true
+        run: composer audit --no-dev
 
       - name: PHP style (Pint, no fix)
         working-directory: api

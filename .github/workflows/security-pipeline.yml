@@ -38,59 +38,6 @@ jobs:
           sarif_file: hadolint-results.sarif
           category: 'hadolint-dockerfile'
 
-  npm-audit:
-    name: npm Security Audit
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        package-path: ['.', 'api']
-        exclude:
-          # Skip if package.json doesn't exist
-          - package-path: 'api'
-            # This will be handled separately if api/package.json exists
-    
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-      
-      - name: Check if package.json exists
-        id: check-package
-        working-directory: ${{ matrix.package-path }}
-        run: |
-          if [ -f package.json ]; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-          fi
-      
-      - name: Setup Node.js
-        if: steps.check-package.outputs.exists == 'true'
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'npm'
-          cache-dependency-path: ${{ matrix.package-path }}/package-lock.json
-      
-      - name: Install dependencies
-        if: steps.check-package.outputs.exists == 'true'
-        working-directory: ${{ matrix.package-path }}
-        run: npm ci
-      
-      - name: Run npm audit
-        if: steps.check-package.outputs.exists == 'true'
-        working-directory: ${{ matrix.package-path }}
-        continue-on-error: true
-        run: |
-          npm audit --json > ../npm-audit-${{ matrix.package-path == '.' && 'root' || 'api' }}.json || true
-      
-      - name: Upload npm audit results
-        if: steps.check-package.outputs.exists == 'true' && always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: npm-audit-${{ matrix.package-path == '.' && 'root' || 'api' }}
-          path: npm-audit-${{ matrix.package-path == '.' && 'root' || 'api' }}.json
-          retention-days: 90
-
   security-headers-check:
     name: Security Headers Check
     runs-on: ubuntu-latest
@@ -179,7 +126,7 @@ jobs:
   aggregate-results:
     name: Aggregate Security Results
     runs-on: ubuntu-latest
-    needs: [hadolint-dockerfile, npm-audit, security-headers-check, laravel-security-checker]
+    needs: [hadolint-dockerfile, security-headers-check, laravel-security-checker]
     if: always()
     
     steps:
@@ -197,7 +144,7 @@ jobs:
           echo "This comprehensive audit includes:" >> comprehensive-security-audit.md
           echo "" >> comprehensive-security-audit.md
           echo "1. **Hadolint** - Dockerfile security linter" >> comprehensive-security-audit.md
-          echo "2. **npm audit** - Node.js dependencies audit" >> comprehensive-security-audit.md
+          echo "2. **npm audit** - Node.js dependencies audit (dependency-audit.yml, every push and PR)" >> comprehensive-security-audit.md
           echo "3. **Security Headers Check** - API security headers configuration" >> comprehensive-security-audit.md
           echo "4. **Laravel Security Checker** - Framework-specific security checks" >> comprehensive-security-audit.md
           echo "" >> comprehensive-security-audit.md
