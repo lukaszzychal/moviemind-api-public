@@ -8,6 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class JobsDashboardTest extends TestCase
@@ -134,7 +135,7 @@ class JobsDashboardTest extends TestCase
         // ARRANGE: Create failed jobs
         for ($i = 0; $i < 5; $i++) {
             DB::table('failed_jobs')->insert([
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -163,7 +164,7 @@ class JobsDashboardTest extends TestCase
         // ARRANGE: Create failed jobs
         DB::table('failed_jobs')->insert([
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -171,7 +172,7 @@ class JobsDashboardTest extends TestCase
                 'failed_at' => now(),
             ],
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'high',
                 'payload' => json_encode(['job' => 'test']),

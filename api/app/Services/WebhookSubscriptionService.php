@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\WebhookSubscription;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
@@ -81,7 +82,7 @@ class WebhookSubscriptionService
     /**
      * Update an existing subscription by id.
      *
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     * @throws ModelNotFoundException
      * @throws ValidationException
      */
     public function updateSubscription(string $id, string $eventType, string $url): WebhookSubscription
@@ -109,7 +110,7 @@ class WebhookSubscriptionService
     /**
      * Delete a subscription by id.
      *
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     * @throws ModelNotFoundException
      */
     public function deleteSubscription(string $id): void
     {

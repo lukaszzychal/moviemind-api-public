@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SetFlagRequest;
+use App\Models\FeatureFlag;
 use App\Services\FeatureFlag\FeatureFlagManager;
 use App\Services\FeatureFlag\FeatureFlagUsageScanner;
 use Illuminate\Http\JsonResponse;
@@ -31,7 +32,7 @@ class FlagController extends Controller
     public function overrides(): JsonResponse
     {
         return response()->json([
-            'data' => \App\Models\FeatureFlag::all(),
+            'data' => FeatureFlag::all(),
         ]);
     }
 

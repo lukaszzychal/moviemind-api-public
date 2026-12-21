@@ -7,6 +7,7 @@ namespace App\Console\Commands;
 use App\Events\MovieGenerationRequested;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 
 class WebhookTestCommand extends Command
@@ -38,7 +39,7 @@ class WebhookTestCommand extends Command
 
         $this->info('URL(s) that will receive the webhook: '.implode(', ', $urls));
 
-        $jobId = (string) \Illuminate\Support\Str::uuid();
+        $jobId = (string) Str::uuid();
         event(new MovieGenerationRequested(
             slug: $slug,
             jobId: $jobId,

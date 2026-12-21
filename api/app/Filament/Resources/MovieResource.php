@@ -18,6 +18,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class MovieResource extends Resource
@@ -86,7 +87,7 @@ class MovieResource extends Resource
                         Forms\Components\Select::make('context_tag')->options(['DEFAULT' => 'Default', 'modern' => 'Modern', 'humorous' => 'Humorous', 'critical' => 'Critical'])->default('DEFAULT')->required(),
                     ])
                     ->action(function (Movie $record, array $data, AiGenerationTriggerService $service) {
-                        \Illuminate\Support\Facades\Log::info('MovieResource: Generate AI action', [
+                        Log::info('MovieResource: Generate AI action', [
                             'slug' => $record->slug,
                             'locale_from_form' => $data['locale'] ?? 'NOT_SET',
                             'context_tag_from_form' => $data['context_tag'] ?? 'NOT_SET',

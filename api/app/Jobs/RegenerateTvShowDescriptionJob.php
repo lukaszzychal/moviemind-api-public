@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Enums\ReportStatus;
 use App\Models\TvShow;
 use App\Models\TvShowDescription;
+use App\Models\TvShowReport;
 use App\Repositories\TvShowRepository;
 use App\Services\AiOutputValidator;
 use App\Services\OpenAiClientInterface;
@@ -126,7 +127,7 @@ class RegenerateTvShowDescriptionJob implements ShouldQueue
         ]);
 
         // Update all related reports to RESOLVED (both old and new description IDs)
-        \App\Models\TvShowReport::where('tv_show_id', $this->tvShowId)
+        TvShowReport::where('tv_show_id', $this->tvShowId)
             ->whereIn('description_id', [$this->descriptionId, $newDescriptionId])
             ->where('status', ReportStatus::VERIFIED)
             ->update([

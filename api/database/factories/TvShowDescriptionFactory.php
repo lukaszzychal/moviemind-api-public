@@ -12,7 +12,7 @@ use App\Models\TvShowDescription;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TvShowDescription>
+ * @extends Factory<TvShowDescription>
  */
 class TvShowDescriptionFactory extends Factory
 {

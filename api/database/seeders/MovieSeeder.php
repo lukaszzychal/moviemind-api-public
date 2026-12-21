@@ -9,7 +9,10 @@ use App\Models\Genre;
 use App\Models\Movie;
 use App\Models\MovieDescription;
 use App\Models\Person;
+use App\Models\TmdbSnapshot;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 class MovieSeeder extends Seeder
 {
@@ -43,9 +46,9 @@ class MovieSeeder extends Seeder
             $matrix->update(['default_description_id' => $desc->id]);
         }
 
-        \App\Models\TmdbSnapshot::updateOrCreate(
+        TmdbSnapshot::updateOrCreate(
             ['entity_type' => 'MOVIE', 'entity_id' => $matrix->id],
-            ['tmdb_id' => 603, 'tmdb_type' => 'movie', 'raw_data' => ['id' => 603, 'title' => 'The Matrix'], 'fetched_at' => \Illuminate\Support\Carbon::now()]
+            ['tmdb_id' => 603, 'tmdb_type' => 'movie', 'raw_data' => ['id' => 603, 'title' => 'The Matrix'], 'fetched_at' => Carbon::now()]
         );
 
         $inception = Movie::updateOrCreate(
@@ -69,15 +72,15 @@ class MovieSeeder extends Seeder
             $inception->update(['default_description_id' => $desc2->id]);
         }
 
-        \App\Models\TmdbSnapshot::updateOrCreate(
+        TmdbSnapshot::updateOrCreate(
             ['entity_type' => 'MOVIE', 'entity_id' => $inception->id],
-            ['tmdb_id' => 27205, 'tmdb_type' => 'movie', 'raw_data' => ['id' => 27205, 'title' => 'Inception', 'overview' => 'A thief stealing corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.', 'release_date' => '2010-07-15'], 'fetched_at' => \Illuminate\Support\Carbon::now()]
+            ['tmdb_id' => 27205, 'tmdb_type' => 'movie', 'raw_data' => ['id' => 27205, 'title' => 'Inception', 'overview' => 'A thief stealing corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.', 'release_date' => '2010-07-15'], 'fetched_at' => Carbon::now()]
         );
 
         $attach = function (Movie $movie, array $names) {
             $ids = [];
             foreach ($names as $name) {
-                $genre = Genre::firstOrCreate(['slug' => \Illuminate\Support\Str::slug($name)], ['name' => $name]);
+                $genre = Genre::firstOrCreate(['slug' => Str::slug($name)], ['name' => $name]);
                 $ids[] = $genre->id;
             }
             $movie->genres()->syncWithoutDetaching($ids);
@@ -114,7 +117,7 @@ class MovieSeeder extends Seeder
 
         foreach ($movies as [$title, $year, $director, $genre, $description, $tmdbId]) {
             $movie = Movie::updateOrCreate(
-                ['slug' => \Illuminate\Support\Str::slug($title.'-'.$year)],
+                ['slug' => Str::slug($title.'-'.$year)],
                 [
                     'title' => $title,
                     'release_year' => $year,
@@ -134,18 +137,18 @@ class MovieSeeder extends Seeder
                 $movie->update(['default_description_id' => $desc->id]);
             }
 
-            \App\Models\TmdbSnapshot::updateOrCreate(
+            TmdbSnapshot::updateOrCreate(
                 ['entity_type' => 'MOVIE', 'entity_id' => $movie->id],
                 [
                     'tmdb_id' => $tmdbId,
                     'tmdb_type' => 'movie',
                     'raw_data' => ['id' => $tmdbId, 'title' => $title, 'overview' => $description],
-                    'fetched_at' => \Illuminate\Support\Carbon::now(),
+                    'fetched_at' => Carbon::now(),
                 ]
             );
 
             $directorPerson = Person::firstOrCreate(
-                ['slug' => \Illuminate\Support\Str::slug($director)],
+                ['slug' => Str::slug($director)],
                 ['name' => $director]
             );
             $movie->people()->syncWithoutDetaching([

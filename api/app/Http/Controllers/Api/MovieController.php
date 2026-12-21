@@ -7,7 +7,11 @@ namespace App\Http\Controllers\Api;
 use App\Actions\GetRelatedMoviesAction;
 use App\Actions\QueueMovieGenerationAction;
 use App\Enums\Locale as LocaleEnum;
+use App\Helpers\GenerationRequestNormalizer;
 use App\Helpers\SlugValidator;
+use App\Helpers\UuidValidator;
+use App\Http\Concerns\BuildsPaginationResponse;
+use App\Http\Concerns\ParsesBulkParameters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BulkMoviesRequest;
 use App\Http\Requests\CompareMoviesRequest;
@@ -16,6 +20,7 @@ use App\Http\Requests\SearchMovieRequest;
 use App\Http\Resources\MovieResource;
 use App\Http\Responses\MovieResponseFormatter;
 use App\Models\Movie;
+use App\Models\TmdbSnapshot;
 use App\Repositories\MovieRepository;
 use App\Services\BulkRetrievalService;
 use App\Services\EntityVerificationServiceInterface;
@@ -25,13 +30,15 @@ use App\Services\MovieComparisonService;
 use App\Services\MovieReportService;
 use App\Services\MovieRetrievalService;
 use App\Services\MovieSearchService;
+use App\Services\TmdbVerificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class MovieController extends Controller
 {
-    use \App\Http\Concerns\BuildsPaginationResponse;
-    use \App\Http\Concerns\ParsesBulkParameters;
+    use BuildsPaginationResponse;
+    use ParsesBulkParameters;
 
     public function __construct(
         private readonly MovieRepository $movieRepository,
@@ -127,7 +134,7 @@ class MovieController extends Controller
 
             // Check if query is already in slug format (contains hyphens, no spaces, lowercase)
             // or try converting it to slug format
-            $potentialSlug = preg_match('/^[a-z0-9-]+$/', $query) ? $query : \Illuminate\Support\Str::slug($query);
+            $potentialSlug = preg_match('/^[a-z0-9-]+$/', $query) ? $query : Str::slug($query);
 
             $validation = SlugValidator::validateMovieSlug($potentialSlug);
 
@@ -173,14 +180,14 @@ class MovieController extends Controller
 
     public function show(Request $request, string $slug): JsonResponse
     {
-        $descriptionId = \App\Helpers\UuidValidator::normalize($request->query('description_id'));
+        $descriptionId = UuidValidator::normalize($request->query('description_id'));
         if ($descriptionId === false) {
             return $this->responseFormatter->formatError(trans('api.general.invalid_param', ['param' => 'description_id']), 422);
         }
 
         // Extract and validate locale parameter (null if not provided, 'en-US' if invalid)
         $localeParam = $request->query('locale');
-        $locale = $localeParam !== null ? (\App\Helpers\GenerationRequestNormalizer::normalizeLocale($localeParam) ?? 'en-US') : null;
+        $locale = $localeParam !== null ? (GenerationRequestNormalizer::normalizeLocale($localeParam) ?? 'en-US') : null;
 
         // Handle disambiguation selection (special case - user selects specific slug from disambiguation)
         // Note: Disambiguation now uses slugs instead of tmdb_id
@@ -270,7 +277,7 @@ class MovieController extends Controller
         }
 
         // Find existing snapshot
-        $snapshot = \App\Models\TmdbSnapshot::where('entity_type', 'MOVIE')
+        $snapshot = TmdbSnapshot::where('entity_type', 'MOVIE')
             ->where('entity_id', $movie->id)
             ->first();
 
@@ -279,7 +286,7 @@ class MovieController extends Controller
         }
 
         // Refresh movie details from TMDb
-        /** @var \App\Services\TmdbVerificationService $tmdbService */
+        /** @var TmdbVerificationService $tmdbService */
         $tmdbService = $this->tmdbVerificationService;
         $freshData = $tmdbService->refreshMovieDetails($snapshot->tmdb_id);
         if (! $freshData) {

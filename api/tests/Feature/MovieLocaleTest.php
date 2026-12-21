@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Enums\Locale;
 use App\Models\Movie;
 use App\Models\MovieLocale;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -125,7 +126,7 @@ class MovieLocaleTest extends TestCase
 
         // WHEN: Trying to create duplicate locale for the same movie
         // THEN: Should throw unique constraint violation
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
 
         MovieLocale::create([
             'movie_id' => $movie->id,

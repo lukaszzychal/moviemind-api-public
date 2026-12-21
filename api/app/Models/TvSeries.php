@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\RelationshipType;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -139,6 +141,9 @@ class TvSeries extends Model
         return $this->hasMany(TvSeriesDescription::class);
     }
 
+    /**
+     * @return HasOne<TvSeriesDescription, $this>
+     */
     public function defaultDescription(): HasOne
     {
         return $this->hasOne(TvSeriesDescription::class, 'id', 'default_description_id');
@@ -154,9 +159,9 @@ class TvSeries extends Model
      * Get related TV series based on relationships.
      *
      * @param  array<string>|null  $types  Relationship types to filter by (e.g., ['SEQUEL', 'SPINOFF'])
-     * @return \Illuminate\Database\Eloquent\Collection<int, TvSeries>
+     * @return Collection<int, TvSeries>
      */
-    public function getRelatedSeries(?array $types = null): \Illuminate\Database\Eloquent\Collection
+    public function getRelatedSeries(?array $types = null): Collection
     {
         $query = TvSeriesRelationship::where(function ($q) {
             $q->where('tv_series_id', $this->id)
@@ -164,13 +169,13 @@ class TvSeries extends Model
         })->with(['tvSeries', 'relatedTvSeries']);
 
         if ($types !== null && count($types) > 0) {
-            $enumTypes = array_map(fn ($type) => \App\Enums\RelationshipType::from(strtoupper($type)), $types);
+            $enumTypes = array_map(fn ($type) => RelationshipType::from(strtoupper($type)), $types);
             $query->whereIn('relationship_type', $enumTypes);
         }
 
         $relationships = $query->get();
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, TvSeries> $relatedSeries */
+        /** @var Collection<int, TvSeries> $relatedSeries */
         $relatedSeries = $relationships->map(function (TvSeriesRelationship $relationship) {
             return $relationship->tv_series_id === $this->id
                 ? $relationship->relatedTvSeries

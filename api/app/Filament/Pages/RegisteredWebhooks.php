@@ -9,6 +9,8 @@ use App\Services\WebhookSubscriptionService;
 use Filament\Actions;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Validation\ValidationException;
 
 class RegisteredWebhooks extends Page
 {
@@ -47,7 +49,7 @@ class RegisteredWebhooks extends Page
                 ->title('Webhook subscription removed')
                 ->success()
                 ->send();
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException) {
+        } catch (ModelNotFoundException) {
             Notification::make()
                 ->title('Subscription not found')
                 ->danger()
@@ -67,13 +69,13 @@ class RegisteredWebhooks extends Page
                 ->title('Webhook subscription updated')
                 ->success()
                 ->send();
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             Notification::make()
                 ->title('Validation failed')
                 ->body(implode(' ', array_map(fn ($msgs) => implode(' ', $msgs), $e->errors())))
                 ->danger()
                 ->send();
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException) {
+        } catch (ModelNotFoundException) {
             Notification::make()
                 ->title('Subscription not found')
                 ->danger()

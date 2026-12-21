@@ -9,6 +9,7 @@ use App\Models\TvSeries;
 use App\Models\TvSeriesDescription;
 use App\Services\HateoasService;
 use App\Support\TvSeriesRetrievalResult;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -38,7 +39,7 @@ class TvSeriesResponseFormatter extends BaseResponseFormatter
 
         // Add all descriptions to response
         if ($tvSeries->relationLoaded('descriptions')) {
-            /** @var \Illuminate\Database\Eloquent\Collection<int, TvSeriesDescription> $descriptions */
+            /** @var Collection<int, TvSeriesDescription> $descriptions */
             $descriptions = $tvSeries->descriptions;
             $data['descriptions'] = $descriptions->map(function (TvSeriesDescription $description) {
                 return [
@@ -55,7 +56,7 @@ class TvSeriesResponseFormatter extends BaseResponseFormatter
         } else {
             // If descriptions are not loaded, load them
             $tvSeries->load('descriptions');
-            /** @var \Illuminate\Database\Eloquent\Collection<int, TvSeriesDescription> $descriptions */
+            /** @var Collection<int, TvSeriesDescription> $descriptions */
             $descriptions = $tvSeries->descriptions;
             $data['descriptions'] = $descriptions->map(function (TvSeriesDescription $description) {
                 return [

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\ApiUsage;
 use App\Models\SubscriptionPlan;
 use App\Services\ApiKeyService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -55,7 +56,7 @@ class PlanBasedRateLimitTest extends TestCase
 
         // Exceed monthly limit by creating 100 usage records
         for ($i = 0; $i < 100; $i++) {
-            \App\Models\ApiUsage::create([
+            ApiUsage::create([
                 'api_key_id' => $apiKey->id,
                 'plan_id' => $freePlan->id,
                 'endpoint' => '/api/v1/movies',

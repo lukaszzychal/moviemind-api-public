@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -21,11 +22,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $idempotency_key
  * @property string|null $error_message
  * @property array|null $error_context
- * @property \Carbon\Carbon|null $processed_at
- * @property \Carbon\Carbon|null $failed_at
- * @property \Carbon\Carbon|null $next_retry_at
- * @property \Carbon\Carbon|null $created_at
- * @property \Carbon\Carbon|null $updated_at
+ * @property Carbon|null $processed_at
+ * @property Carbon|null $failed_at
+ * @property Carbon|null $next_retry_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class WebhookEvent extends Model
 {
@@ -156,7 +157,7 @@ class WebhookEvent extends Model
     /**
      * Calculate next retry time using exponential backoff.
      */
-    private function calculateNextRetryTime(): \Carbon\Carbon
+    private function calculateNextRetryTime(): Carbon
     {
         // Exponential backoff: 1min, 5min, 15min
         $backoffMinutes = match ($this->attempts) {

@@ -10,6 +10,9 @@ use Illuminate\Support\Collection;
 
 interface TvShowRepositoryInterface
 {
+    /**
+     * @return LengthAwarePaginator<int, TvShow>
+     */
     public function searchTvShows(?string $query, int $limit = 50): LengthAwarePaginator;
 
     public function findBySlugWithRelations(string $slug): ?TvShow;

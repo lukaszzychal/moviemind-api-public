@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Enums\RelationshipType;
 use App\Models\Movie;
 use App\Models\MovieRelationship;
+use App\Models\TmdbSnapshot;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -204,7 +205,7 @@ class MovieRelationshipsTest extends TestCase
             'tmdb_id' => 603,
         ]);
 
-        \App\Models\TmdbSnapshot::create([
+        TmdbSnapshot::create([
             'entity_type' => 'MOVIE',
             'entity_id' => $movie->id,
             'tmdb_id' => 603,

@@ -2,12 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ContextTag;
+use App\Enums\DescriptionOrigin;
+use App\Enums\Locale;
 use App\Events\MovieGenerationRequested;
 use App\Events\PersonGenerationRequested;
 use App\Models\Movie;
 use App\Models\Person;
 use App\Models\SubscriptionPlan;
 use App\Services\ApiKeyService;
+use Database\Seeders\SubscriptionPlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
@@ -25,7 +29,7 @@ class AmbiguousSlugGenerationTest extends TestCase
     {
         parent::setUp();
         $this->artisan('migrate');
-        $this->seed(\Database\Seeders\SubscriptionPlanSeeder::class);
+        $this->seed(SubscriptionPlanSeeder::class);
         Queue::fake();
         config(['cache.default' => 'array']);
         Cache::flush();
@@ -285,16 +289,16 @@ class AmbiguousSlugGenerationTest extends TestCase
 
         // Create bios for both people (person without bio returns 202, not 200)
         $person1->bios()->create([
-            'locale' => \App\Enums\Locale::EN_US,
+            'locale' => Locale::EN_US,
             'text' => 'Bio for person 1',
-            'context_tag' => \App\Enums\ContextTag::DEFAULT,
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'context_tag' => ContextTag::DEFAULT,
+            'origin' => DescriptionOrigin::GENERATED,
         ]);
         $person2->bios()->create([
-            'locale' => \App\Enums\Locale::EN_US,
+            'locale' => Locale::EN_US,
             'text' => 'Bio for person 2',
-            'context_tag' => \App\Enums\ContextTag::DEFAULT,
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'context_tag' => ContextTag::DEFAULT,
+            'origin' => DescriptionOrigin::GENERATED,
         ]);
 
         Feature::activate('ai_bio_generation');

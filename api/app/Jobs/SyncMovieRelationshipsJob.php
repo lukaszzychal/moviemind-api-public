@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Enums\RelationshipType;
 use App\Models\Movie;
 use App\Models\MovieRelationship;
+use App\Models\TmdbSnapshot;
 use App\Services\TmdbMovieCreationService;
 use App\Services\TmdbVerificationService;
 use Illuminate\Bus\Queueable;
@@ -55,7 +56,7 @@ class SyncMovieRelationshipsJob implements ShouldQueue
             return;
         }
 
-        /** @var \App\Models\TmdbSnapshot|null $snapshot */
+        /** @var TmdbSnapshot|null $snapshot */
         $snapshot = $movie->tmdbSnapshot;
         if (! $snapshot) {
             Log::warning('SyncMovieRelationshipsJob: No TMDb snapshot found for movie', [
@@ -111,7 +112,7 @@ class SyncMovieRelationshipsJob implements ShouldQueue
      */
     private function syncCollectionRelationships(
         Movie $movie,
-        \App\Models\TmdbSnapshot $snapshot,
+        TmdbSnapshot $snapshot,
         array $collection,
         TmdbVerificationService $tmdbVerificationService,
         TmdbMovieCreationService $tmdbMovieCreationService

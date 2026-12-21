@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Log;
 
 /**
  * @property string $id UUIDv7 primary key
@@ -59,7 +60,7 @@ class TvShowDescription extends Model
             return ContextTag::from($value);
         } catch (\ValueError $e) {
             // Invalid enum value (e.g., "DEFAULT_2") - fallback to DEFAULT
-            \Illuminate\Support\Facades\Log::warning('Invalid context_tag value in database, falling back to DEFAULT', [
+            Log::warning('Invalid context_tag value in database, falling back to DEFAULT', [
                 'tv_show_id' => $this->tv_show_id,
                 'description_id' => $this->id,
                 'invalid_value' => $value,

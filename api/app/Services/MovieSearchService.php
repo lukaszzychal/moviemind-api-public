@@ -8,6 +8,7 @@ use App\Models\Movie;
 use App\Models\MovieDescription;
 use App\Repositories\MovieRepository;
 use App\Support\SearchResult;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -250,7 +251,7 @@ class MovieSearchService
             return $default;
         }
 
-        /** @var \Illuminate\Support\Collection<int, MovieDescription> $descriptions */
+        /** @var Collection<int, MovieDescription> $descriptions */
         $descriptions = $movie->descriptions;
 
         return $descriptions->first(fn (MovieDescription $d) => $this->isInLanguage($d, $language)) ?? $default;
@@ -576,7 +577,7 @@ class MovieSearchService
      */
     private function createSlugFromCriteria(string $query, ?int $year, ?string $director): string
     {
-        $baseSlug = \Illuminate\Support\Str::slug($query);
+        $baseSlug = Str::slug($query);
 
         if ($year !== null) {
             $baseSlug .= "-{$year}";

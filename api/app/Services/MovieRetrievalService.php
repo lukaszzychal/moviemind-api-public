@@ -13,6 +13,7 @@ use App\Repositories\MovieRepository;
 use App\Support\MovieRetrievalResult;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 
 /**
@@ -38,7 +39,7 @@ class MovieRetrievalService
     {
         // Parse slug to check if it contains year
         $parsed = Movie::parseSlug($slug);
-        $titleSlug = \Illuminate\Support\Str::slug($parsed['title']);
+        $titleSlug = Str::slug($parsed['title']);
 
         // Check cache first for exact slug match (before disambiguation logic)
         $cacheKey = $this->generateCacheKey($slug, $descriptionId, $locale);

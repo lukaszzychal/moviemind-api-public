@@ -6,6 +6,7 @@ use App\Jobs\MockGeneratePersonJob;
 use App\Jobs\RealGeneratePersonJob;
 use App\Models\Person;
 use App\Models\PersonBio;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
@@ -152,14 +153,14 @@ class GeneratePersonJobTest extends TestCase
     {
         $job = new MockGeneratePersonJob('test', 'job-123');
 
-        $this->assertInstanceOf(\Illuminate\Contracts\Queue\ShouldQueue::class, $job);
+        $this->assertInstanceOf(ShouldQueue::class, $job);
     }
 
     public function test_real_job_implements_should_queue(): void
     {
         $job = new RealGeneratePersonJob('test', 'job-123');
 
-        $this->assertInstanceOf(\Illuminate\Contracts\Queue\ShouldQueue::class, $job);
+        $this->assertInstanceOf(ShouldQueue::class, $job);
     }
 
     public function test_subsequent_job_does_not_override_default_bio_if_baseline_has_changed(): void

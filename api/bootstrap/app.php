@@ -1,8 +1,19 @@
 <?php
 
+use App\Http\Middleware\AdaptiveRateLimit;
+use App\Http\Middleware\AdminBasicAuth;
+use App\Http\Middleware\AdminTokenAuth;
+use App\Http\Middleware\ApiKeyAuth;
+use App\Http\Middleware\HorizonBasicAuth;
+use App\Http\Middleware\PlanBasedRateLimit;
+use App\Http\Middleware\PlanFeatureMiddleware;
+use App\Http\Middleware\RequestIdMiddleware;
+use App\Http\Middleware\SecurityHeadersMiddleware;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -16,22 +27,22 @@ return Application::configure(basePath: dirname(__DIR__))
         // Trust all proxies (Docker/Nginx)
         $middleware->trustProxies(at: '*');
         // Enable CORS for browser clients (frontend on separate origin).
-        $middleware->append(\Illuminate\Http\Middleware\HandleCors::class);
+        $middleware->append(HandleCors::class);
 
         // Add request-id and correlation-id middleware globally
-        $middleware->append(\App\Http\Middleware\RequestIdMiddleware::class);
-        $middleware->append(\App\Http\Middleware\SetLocale::class);
+        $middleware->append(RequestIdMiddleware::class);
+        $middleware->append(SetLocale::class);
         // Security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, HSTS when HTTPS)
-        $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
+        $middleware->append(SecurityHeadersMiddleware::class);
 
         $middleware->alias([
-            'horizon.basic' => \App\Http\Middleware\HorizonBasicAuth::class,
-            'admin.basic' => \App\Http\Middleware\AdminBasicAuth::class,
-            'admin.token' => \App\Http\Middleware\AdminTokenAuth::class,
-            'adaptive.rate.limit' => \App\Http\Middleware\AdaptiveRateLimit::class,
-            'api.key.auth' => \App\Http\Middleware\ApiKeyAuth::class,
-            'plan.rate.limit' => \App\Http\Middleware\PlanBasedRateLimit::class,
-            'plan.feature' => \App\Http\Middleware\PlanFeatureMiddleware::class,
+            'horizon.basic' => HorizonBasicAuth::class,
+            'admin.basic' => AdminBasicAuth::class,
+            'admin.token' => AdminTokenAuth::class,
+            'adaptive.rate.limit' => AdaptiveRateLimit::class,
+            'api.key.auth' => ApiKeyAuth::class,
+            'plan.rate.limit' => PlanBasedRateLimit::class,
+            'plan.feature' => PlanFeatureMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

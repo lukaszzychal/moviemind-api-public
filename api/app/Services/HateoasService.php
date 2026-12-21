@@ -10,6 +10,7 @@ use App\Models\TvSeries;
 use App\Models\TvShow;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Support\Collection;
 
 class HateoasService
 {
@@ -32,7 +33,7 @@ class HateoasService
         // Only load people links if the relation is already loaded (avoid lazy loading)
         // This prevents unnecessary database queries when people relation is not needed
         if ($movie->relationLoaded('people')) {
-            /** @var \Illuminate\Support\Collection<int, Person> $people */
+            /** @var Collection<int, Person> $people */
             $people = $movie->people
                 ->sortBy(function (Model $related, int $index): int {
                     /** @var Person $person */
@@ -95,7 +96,7 @@ class HateoasService
         // Only load movies links if the relation is already loaded (avoid lazy loading)
         // This prevents unnecessary database queries when movies relation is not needed
         if ($person->relationLoaded('movies')) {
-            /** @var \Illuminate\Support\Collection<int, Movie> $movies */
+            /** @var Collection<int, Movie> $movies */
             $movies = $person->movies;
 
             $links['movies'] = $movies
@@ -159,7 +160,7 @@ class HateoasService
 
         // Only load people links if the relation is already loaded (avoid lazy loading)
         if ($tvSeries->relationLoaded('people')) {
-            /** @var \Illuminate\Support\Collection<int, Person> $people */
+            /** @var Collection<int, Person> $people */
             $people = $tvSeries->people
                 ->sortBy(function (Model $related, int $index): int {
                     /** @var Person $person */
@@ -227,7 +228,7 @@ class HateoasService
 
         // Only load people links if the relation is already loaded (avoid lazy loading)
         if ($tvShow->relationLoaded('people')) {
-            /** @var \Illuminate\Support\Collection<int, Person> $people */
+            /** @var Collection<int, Person> $people */
             $people = $tvShow->people
                 ->sortBy(function (Model $related, int $index): int {
                     /** @var Person $person */

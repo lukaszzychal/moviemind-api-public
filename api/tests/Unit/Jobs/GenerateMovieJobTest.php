@@ -6,6 +6,7 @@ use App\Jobs\MockGenerateMovieJob;
 use App\Jobs\RealGenerateMovieJob;
 use App\Models\Movie;
 use App\Models\MovieDescription;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
@@ -235,14 +236,14 @@ class GenerateMovieJobTest extends TestCase
     {
         $job = new MockGenerateMovieJob('test', 'job-123');
 
-        $this->assertInstanceOf(\Illuminate\Contracts\Queue\ShouldQueue::class, $job);
+        $this->assertInstanceOf(ShouldQueue::class, $job);
     }
 
     public function test_real_job_implements_should_queue(): void
     {
         $job = new RealGenerateMovieJob('test', 'job-123');
 
-        $this->assertInstanceOf(\Illuminate\Contracts\Queue\ShouldQueue::class, $job);
+        $this->assertInstanceOf(ShouldQueue::class, $job);
     }
 
     public function test_subsequent_job_does_not_override_default_if_baseline_has_changed(): void

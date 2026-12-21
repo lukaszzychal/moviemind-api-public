@@ -5,11 +5,16 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Models\TvSeries;
+use App\Repositories\Contracts\TvSeriesRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
-class TvSeriesRepository implements \App\Repositories\Contracts\TvSeriesRepositoryInterface
+class TvSeriesRepository implements TvSeriesRepositoryInterface
 {
+    /**
+     * @return LengthAwarePaginator<int, TvSeries>
+     */
     public function searchTvSeries(?string $query, int $limit = 50): LengthAwarePaginator
     {
         return TvSeries::query()
@@ -43,7 +48,7 @@ class TvSeriesRepository implements \App\Repositories\Contracts\TvSeriesReposito
         if ($parsed['year'] === null) {
             // Try to match by title slug (without year)
             // Note: This may return the first match if multiple tv series share the same title
-            $titleSlug = \Illuminate\Support\Str::slug($parsed['title']);
+            $titleSlug = Str::slug($parsed['title']);
 
             return TvSeries::with(['descriptions', 'defaultDescription', 'people'])
                 ->withCount('descriptions')
@@ -104,7 +109,7 @@ class TvSeriesRepository implements \App\Repositories\Contracts\TvSeriesReposito
 
         // Parse slug to extract title and year
         $parsed = TvSeries::parseSlug($slug);
-        $titleSlug = \Illuminate\Support\Str::slug($parsed['title']);
+        $titleSlug = Str::slug($parsed['title']);
 
         // If slug from request doesn't contain year, try to find by title only
         // This handles ambiguous slugs and cases where job generated slug with year

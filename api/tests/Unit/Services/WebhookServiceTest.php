@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Services;
 
+use App\Jobs\RetryWebhookJob;
 use App\Models\WebhookEvent;
 use App\Services\WebhookService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -110,7 +111,7 @@ class WebhookServiceTest extends TestCase
         );
 
         // ASSERT: Retry job was dispatched
-        Queue::assertPushed(\App\Jobs\RetryWebhookJob::class, function ($job) use ($webhookEvent) {
+        Queue::assertPushed(RetryWebhookJob::class, function ($job) use ($webhookEvent) {
             // Use reflection to access private property
             $reflection = new \ReflectionClass($job);
             $property = $reflection->getProperty('webhookEventId');

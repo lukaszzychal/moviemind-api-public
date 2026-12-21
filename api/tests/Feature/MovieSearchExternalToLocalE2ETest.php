@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\Movie;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Laravel\Pennant\Feature;
 use Tests\TestCase;
 
 class MovieSearchExternalToLocalE2ETest extends TestCase
@@ -26,8 +27,8 @@ class MovieSearchExternalToLocalE2ETest extends TestCase
         Cache::flush();
 
         // Ensure features are enabled
-        \Laravel\Pennant\Feature::activate('ai_description_generation');
-        \Laravel\Pennant\Feature::activate('tmdb_verification');
+        Feature::activate('ai_description_generation');
+        Feature::activate('tmdb_verification');
     }
 
     /**

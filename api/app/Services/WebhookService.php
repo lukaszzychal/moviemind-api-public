@@ -6,7 +6,9 @@ namespace App\Services;
 
 use App\Jobs\RetryWebhookJob;
 use App\Models\WebhookEvent;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 /**
  * Service for handling webhook events with retry and error handling.
@@ -169,7 +171,7 @@ class WebhookService
         array $data,
         ?string $idempotencyKey
     ): void {
-        $validator = \Illuminate\Support\Facades\Validator::make($data, [
+        $validator = Validator::make($data, [
             'subscription_id' => 'required|uuid',
         ]);
 
@@ -213,7 +215,7 @@ class WebhookService
      * Get webhook events that are ready for retry.
      *
      * @param  int  $limit  Maximum number of webhooks to retrieve
-     * @return \Illuminate\Database\Eloquent\Collection
+     * @return Collection
      */
     public function getWebhooksReadyForRetry(int $limit = 100)
     {
@@ -229,7 +231,7 @@ class WebhookService
      * Get permanently failed webhooks.
      *
      * @param  int  $limit  Maximum number of webhooks to retrieve
-     * @return \Illuminate\Database\Eloquent\Collection
+     * @return Collection
      */
     public function getPermanentlyFailedWebhooks(int $limit = 100)
     {

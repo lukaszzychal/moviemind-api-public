@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\RelationshipType;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -140,6 +142,9 @@ class TvShow extends Model
         return $this->hasMany(TvShowDescription::class);
     }
 
+    /**
+     * @return HasOne<TvShowDescription, $this>
+     */
     public function defaultDescription(): HasOne
     {
         return $this->hasOne(TvShowDescription::class, 'id', 'default_description_id');
@@ -155,9 +160,9 @@ class TvShow extends Model
      * Get related TV shows based on relationships.
      *
      * @param  array<string>|null  $types  Relationship types to filter by (e.g., ['SEQUEL', 'SPINOFF'])
-     * @return \Illuminate\Database\Eloquent\Collection<int, TvShow>
+     * @return Collection<int, TvShow>
      */
-    public function getRelatedShows(?array $types = null): \Illuminate\Database\Eloquent\Collection
+    public function getRelatedShows(?array $types = null): Collection
     {
         $query = TvShowRelationship::where(function ($q) {
             $q->where('tv_show_id', $this->id)
@@ -165,13 +170,13 @@ class TvShow extends Model
         })->with(['tvShow', 'relatedTvShow']);
 
         if ($types !== null && count($types) > 0) {
-            $enumTypes = array_map(fn ($type) => \App\Enums\RelationshipType::from(strtoupper($type)), $types);
+            $enumTypes = array_map(fn ($type) => RelationshipType::from(strtoupper($type)), $types);
             $query->whereIn('relationship_type', $enumTypes);
         }
 
         $relationships = $query->get();
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, TvShow> $relatedShows */
+        /** @var Collection<int, TvShow> $relatedShows */
         $relatedShows = $relationships->map(function (TvShowRelationship $relationship) {
             return $relationship->tv_show_id === $this->id
                 ? $relationship->relatedTvShow

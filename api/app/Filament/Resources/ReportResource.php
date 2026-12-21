@@ -29,6 +29,8 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Str;
 
 class ReportResource extends Resource
 {
@@ -138,7 +140,7 @@ class ReportResource extends Resource
                             return null;
                         }
 
-                        return \Illuminate\Support\Str::limit($description->text, 100);
+                        return Str::limit($description->text, 100);
                     })
                     ->tooltip(function (Report $record): ?string {
                         $descriptionId = $record->description_id;
@@ -227,7 +229,7 @@ class ReportResource extends Resource
                                 ->body('Regeneration has been queued if applicable.')
                                 ->success()
                                 ->send();
-                        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+                        } catch (ModelNotFoundException $e) {
                             Notification::make()
                                 ->title('Report not found')
                                 ->body('The report could not be found in the database.')
@@ -274,7 +276,7 @@ class ReportResource extends Resource
     {
         $report = MovieReport::find($reportId);
         if ($report === null) {
-            throw new \Illuminate\Database\Eloquent\ModelNotFoundException("Movie report not found: {$reportId}");
+            throw new ModelNotFoundException("Movie report not found: {$reportId}");
         }
 
         $action->handle($reportId);
@@ -287,7 +289,7 @@ class ReportResource extends Resource
     {
         $report = PersonReport::find($reportId);
         if ($report === null) {
-            throw new \Illuminate\Database\Eloquent\ModelNotFoundException("Person report not found: {$reportId}");
+            throw new ModelNotFoundException("Person report not found: {$reportId}");
         }
 
         $action->handle($reportId);
@@ -300,7 +302,7 @@ class ReportResource extends Resource
     {
         $report = TvSeriesReport::find($reportId);
         if ($report === null) {
-            throw new \Illuminate\Database\Eloquent\ModelNotFoundException("TV series report not found: {$reportId}");
+            throw new ModelNotFoundException("TV series report not found: {$reportId}");
         }
 
         $action->handle($reportId);
@@ -313,7 +315,7 @@ class ReportResource extends Resource
     {
         $report = TvShowReport::find($reportId);
         if ($report === null) {
-            throw new \Illuminate\Database\Eloquent\ModelNotFoundException("TV show report not found: {$reportId}");
+            throw new ModelNotFoundException("TV show report not found: {$reportId}");
         }
 
         $action->handle($reportId);

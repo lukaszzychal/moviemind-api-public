@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,12 +21,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $rapidapi_user_id Deprecated: kept for backward compatibility, always null for local subscriptions
  * @property string $plan_id
  * @property string $status
- * @property \Carbon\Carbon|null $current_period_start
- * @property \Carbon\Carbon|null $current_period_end
- * @property \Carbon\Carbon|null $cancelled_at
+ * @property Carbon|null $current_period_start
+ * @property Carbon|null $current_period_end
+ * @property Carbon|null $cancelled_at
  * @property string|null $idempotency_key
- * @property \Carbon\Carbon|null $created_at
- * @property \Carbon\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class Subscription extends Model
 {

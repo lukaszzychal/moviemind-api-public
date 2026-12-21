@@ -15,11 +15,12 @@ declare(strict_types=1);
  */
 
 use App\Services\AiDataValidator;
+use Illuminate\Contracts\Console\Kernel;
 
 if (php_sapi_name() === 'cli' && ! defined('LARAVEL_START')) {
     require __DIR__.'/../../vendor/autoload.php';
     $app = require_once __DIR__.'/../../bootstrap/app.php';
-    $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+    $app->make(Kernel::class)->bootstrap();
 }
 
 function runManualTests(): void

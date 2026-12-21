@@ -6,7 +6,7 @@ use App\Models\TmdbSnapshot;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TmdbSnapshot>
+ * @extends Factory<TmdbSnapshot>
  */
 class TmdbSnapshotFactory extends Factory
 {

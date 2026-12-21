@@ -6,9 +6,10 @@ namespace Database\Factories;
 
 use App\Models\TvSeries;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TvSeries>
+ * @extends Factory<TvSeries>
  */
 class TvSeriesFactory extends Factory
 {
@@ -28,7 +29,7 @@ class TvSeriesFactory extends Factory
 
         return [
             'title' => ucwords($title),
-            'slug' => \Illuminate\Support\Str::slug($title).'-'.$firstAirYear,
+            'slug' => Str::slug($title).'-'.$firstAirYear,
             'first_air_date' => $firstAirDate,
             'last_air_date' => $this->faker->optional()->dateTimeBetween($firstAirDate, 'now'),
             'number_of_seasons' => $this->faker->numberBetween(1, 10),

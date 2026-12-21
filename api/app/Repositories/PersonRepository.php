@@ -5,12 +5,17 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Models\Person;
+use App\Repositories\Contracts\PersonRepositoryInterface;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
-class PersonRepository implements \App\Repositories\Contracts\PersonRepositoryInterface
+class PersonRepository implements PersonRepositoryInterface
 {
-    public function searchPeople(?string $query, int $limit = 50): \Illuminate\Pagination\LengthAwarePaginator
+    /**
+     * @return LengthAwarePaginator<int, Person>
+     */
+    public function searchPeople(?string $query, int $limit = 50): LengthAwarePaginator
     {
         return Person::query()
             ->when($query, function ($builder) use ($query) {
@@ -137,7 +142,7 @@ class PersonRepository implements \App\Repositories\Contracts\PersonRepositoryIn
      *
      * @param  array<int, string>  $slugs  Array of person slugs
      * @param  array<int, string>  $include  Optional relations to include (bios, movies)
-     * @return \Illuminate\Support\Collection<int, Person>
+     * @return Collection<int, Person>
      */
     public function findBySlugs(array $slugs, array $include = []): Collection
     {

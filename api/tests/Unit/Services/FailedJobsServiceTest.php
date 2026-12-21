@@ -7,6 +7,7 @@ namespace Tests\Unit\Services;
 use App\Services\FailedJobsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class FailedJobsServiceTest extends TestCase
@@ -27,7 +28,7 @@ class FailedJobsServiceTest extends TestCase
         // ARRANGE: Create failed jobs
         for ($i = 0; $i < 15; $i++) {
             DB::table('failed_jobs')->insert([
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test', 'id' => $i]),
@@ -54,7 +55,7 @@ class FailedJobsServiceTest extends TestCase
         // ARRANGE: Create failed jobs in different queues
         DB::table('failed_jobs')->insert([
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -62,7 +63,7 @@ class FailedJobsServiceTest extends TestCase
                 'failed_at' => now(),
             ],
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'high',
                 'payload' => json_encode(['job' => 'test']),
@@ -70,7 +71,7 @@ class FailedJobsServiceTest extends TestCase
                 'failed_at' => now(),
             ],
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -96,7 +97,7 @@ class FailedJobsServiceTest extends TestCase
         // ARRANGE: Create failed jobs at different times
         DB::table('failed_jobs')->insert([
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -104,7 +105,7 @@ class FailedJobsServiceTest extends TestCase
                 'failed_at' => now()->subDays(5),
             ],
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -112,7 +113,7 @@ class FailedJobsServiceTest extends TestCase
                 'failed_at' => now()->subDays(2),
             ],
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -137,7 +138,7 @@ class FailedJobsServiceTest extends TestCase
         // ARRANGE: Create failed jobs
         DB::table('failed_jobs')->insert([
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -145,7 +146,7 @@ class FailedJobsServiceTest extends TestCase
                 'failed_at' => now()->subHours(1),
             ],
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'high',
                 'payload' => json_encode(['job' => 'test']),
@@ -153,7 +154,7 @@ class FailedJobsServiceTest extends TestCase
                 'failed_at' => now()->subHours(2),
             ],
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),
@@ -182,7 +183,7 @@ class FailedJobsServiceTest extends TestCase
         // ARRANGE: Create failed and successful jobs (tracked via ai_jobs)
         DB::table('failed_jobs')->insert([
             [
-                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'uuid' => (string) Str::uuid(),
                 'connection' => 'redis',
                 'queue' => 'default',
                 'payload' => json_encode(['job' => 'test']),

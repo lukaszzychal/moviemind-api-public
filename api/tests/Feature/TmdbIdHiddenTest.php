@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\ContextTag;
+use App\Enums\DescriptionOrigin;
+use App\Enums\Locale;
 use App\Models\Movie;
 use App\Models\Person;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -72,10 +75,10 @@ class TmdbIdHiddenTest extends TestCase
 
         // Create bio for person (person without bio returns 202, not 200)
         $person->bios()->create([
-            'locale' => \App\Enums\Locale::EN_US,
+            'locale' => Locale::EN_US,
             'text' => 'Test bio',
-            'context_tag' => \App\Enums\ContextTag::DEFAULT,
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'context_tag' => ContextTag::DEFAULT,
+            'origin' => DescriptionOrigin::GENERATED,
         ]);
 
         // Act: Get person via API

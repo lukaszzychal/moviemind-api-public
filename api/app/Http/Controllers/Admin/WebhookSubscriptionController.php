@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreWebhookSubscriptionRequest;
 use App\Http\Requests\Admin\UpdateWebhookSubscriptionRequest;
 use App\Services\WebhookSubscriptionService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Illuminate\Validation\ValidationException;
@@ -69,7 +70,7 @@ class WebhookSubscriptionController extends Controller
                 'message' => 'The given data was invalid.',
                 'errors' => $e->errors(),
             ], 422);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException) {
+        } catch (ModelNotFoundException) {
             return response()->json(['message' => 'Webhook subscription not found.'], 404);
         }
 
@@ -88,7 +89,7 @@ class WebhookSubscriptionController extends Controller
     {
         try {
             $this->service->deleteSubscription($id);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException) {
+        } catch (ModelNotFoundException) {
             return response()->json(['message' => 'Webhook subscription not found.'], 404);
         }
 

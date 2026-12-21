@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Models\Movie;
+use App\Repositories\Contracts\MovieRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
-class MovieRepository implements \App\Repositories\Contracts\MovieRepositoryInterface
+class MovieRepository implements MovieRepositoryInterface
 {
     /**
      * Search movies by text query and/or actor, director, year.
      * When only actor/director/year is set (no query), filters in DB by those criteria.
      *
      * @param  string|array|null  $actor  Single name or list of names (movie must have at least one matching ACTOR)
+     * @return LengthAwarePaginator<int, Movie>
      */
     public function searchMovies(
         ?string $query,
@@ -76,7 +79,7 @@ class MovieRepository implements \App\Repositories\Contracts\MovieRepositoryInte
         if ($parsed['year'] === null) {
             // Try to match by title slug (without year)
             // Note: This may return the first match if multiple movies share the same title
-            $titleSlug = \Illuminate\Support\Str::slug($parsed['title']);
+            $titleSlug = Str::slug($parsed['title']);
 
             return Movie::with(['descriptions', 'defaultDescription', 'people'])
                 ->withCount('descriptions')
@@ -137,7 +140,7 @@ class MovieRepository implements \App\Repositories\Contracts\MovieRepositoryInte
 
         // Parse slug to extract title and year
         $parsed = Movie::parseSlug($slug);
-        $titleSlug = \Illuminate\Support\Str::slug($parsed['title']);
+        $titleSlug = Str::slug($parsed['title']);
 
         // If slug from request doesn't contain year, try to find by title only
         // This handles ambiguous slugs and cases where job generated slug with year

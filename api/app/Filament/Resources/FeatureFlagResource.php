@@ -6,6 +6,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\FeatureFlagResource\Pages;
 use App\Models\FeatureFlag;
+use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -42,7 +43,7 @@ class FeatureFlagResource extends Resource
                         // Basic options for now, can be expanded to search users dynamically if needed
                         return [
                             '__laravel_null' => 'Global',
-                        ] + \App\Models\User::pluck('name', 'id')->mapWithKeys(fn ($name, $id) => ["App\\Models\\User|{$id}" => "{$name} (ID: {$id})"])->toArray();
+                        ] + User::pluck('name', 'id')->mapWithKeys(fn ($name, $id) => ["App\\Models\\User|{$id}" => "{$name} (ID: {$id})"])->toArray();
                     })
                     ->searchable()
                     ->default('__laravel_null')

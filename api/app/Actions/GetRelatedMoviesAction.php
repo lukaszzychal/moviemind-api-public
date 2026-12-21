@@ -8,6 +8,7 @@ use App\Enums\RelationshipType;
 use App\Models\Genre;
 use App\Models\Movie;
 use App\Models\MovieRelationship;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 
 /**
@@ -131,13 +132,13 @@ class GetRelatedMoviesAction
      *
      * @param  Movie  $movie  The movie to get relationships for
      * @param  string  $typeFilter  Type filter (collection, similar, all)
-     * @return \Illuminate\Database\Eloquent\Collection<int, MovieRelationship>
+     * @return Collection<int, MovieRelationship>
      */
-    private function getCollectionRelationships(Movie $movie, string $typeFilter): \Illuminate\Database\Eloquent\Collection
+    private function getCollectionRelationships(Movie $movie, string $typeFilter): Collection
     {
         if ($typeFilter === 'similar') {
             // If filtering by similar only, return empty collection
-            return new \Illuminate\Database\Eloquent\Collection([]);
+            return new Collection([]);
         }
 
         // Get relationships from database (both directions) ordered by order field
@@ -157,10 +158,10 @@ class GetRelatedMoviesAction
      * (related_movie_id = this movie) get their type inverted. Rows stored on this movie's side
      * win when both directions exist.
      *
-     * @param  \Illuminate\Database\Eloquent\Collection<int, MovieRelationship>  $relationships
+     * @param  Collection<int, MovieRelationship>  $relationships
      * @return list<array{movie: Movie, type: RelationshipType, order: int|null}>
      */
-    private function toPerspectiveOf(Movie $movie, \Illuminate\Database\Eloquent\Collection $relationships): array
+    private function toPerspectiveOf(Movie $movie, Collection $relationships): array
     {
         $entries = [];
 
@@ -195,18 +196,18 @@ class GetRelatedMoviesAction
      *
      * @param  Movie  $movie  The movie to get similar movies for
      * @param  string  $typeFilter  Type filter (collection, similar, all)
-     * @return \Illuminate\Database\Eloquent\Collection<int, Movie>
+     * @return Collection<int, Movie>
      */
-    private function getSimilarMovies(Movie $movie, string $typeFilter): \Illuminate\Database\Eloquent\Collection
+    private function getSimilarMovies(Movie $movie, string $typeFilter): Collection
     {
         if ($typeFilter === 'collection') {
             // If filtering by collection only, return empty collection
-            return new \Illuminate\Database\Eloquent\Collection([]);
+            return new Collection([]);
         }
 
         // TODO: Implement TMDb similar movies retrieval
         // For now, return empty collection
-        return new \Illuminate\Database\Eloquent\Collection([]);
+        return new Collection([]);
     }
 
     /**
@@ -240,7 +241,7 @@ class GetRelatedMoviesAction
         if (count($genreSlugs) === 0) {
             return true;
         }
-        /** @var \Illuminate\Database\Eloquent\Collection<int, Genre> $genres */
+        /** @var Collection<int, Genre> $genres */
         $genres = $movie->genres()->get();
         $movieSlugs = $genres->map(fn (Genre $g) => strtolower($g->slug))->toArray();
         foreach ($genreSlugs as $slug) {

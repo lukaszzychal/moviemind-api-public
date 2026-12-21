@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Jobs\RealGenerateMovieJob;
 use App\Jobs\RealGeneratePersonJob;
+use App\Services\OpenAiClientInterface;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Pennant\Feature;
 use Tests\TestCase;
@@ -35,7 +36,7 @@ class PreGenerationValidatorTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Pre-generation validation failed');
 
-        $job->handle($this->app->make(\App\Services\OpenAiClientInterface::class));
+        $job->handle($this->app->make(OpenAiClientInterface::class));
     }
 
     public function test_movie_job_rejected_when_low_confidence_slug_with_hallucination_guard_on(): void
@@ -50,7 +51,7 @@ class PreGenerationValidatorTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Pre-generation validation failed');
 
-        $job->handle($this->app->make(\App\Services\OpenAiClientInterface::class));
+        $job->handle($this->app->make(OpenAiClientInterface::class));
     }
 
     public function test_movie_job_rejected_when_invalid_year_with_hallucination_guard_on(): void
@@ -66,7 +67,7 @@ class PreGenerationValidatorTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Pre-generation validation failed');
 
-        $job->handle($this->app->make(\App\Services\OpenAiClientInterface::class));
+        $job->handle($this->app->make(OpenAiClientInterface::class));
     }
 
     public function test_person_job_rejected_when_suspicious_slug_with_hallucination_guard_on(): void
@@ -81,7 +82,7 @@ class PreGenerationValidatorTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Pre-generation validation failed');
 
-        $job->handle($this->app->make(\App\Services\OpenAiClientInterface::class));
+        $job->handle($this->app->make(OpenAiClientInterface::class));
     }
 
     public function test_movie_job_allowed_when_valid_slug_with_hallucination_guard_on(): void
@@ -96,7 +97,7 @@ class PreGenerationValidatorTest extends TestCase
         // Mock OpenAiClient to return valid response for both code paths:
         // - refreshExistingMovie() uses generateMovieDescription()
         // - new movie path uses generateMovie()
-        $mockClient = $this->createMock(\App\Services\OpenAiClientInterface::class);
+        $mockClient = $this->createMock(OpenAiClientInterface::class);
         $mockClient->method('generateMovieDescription')
             ->willReturn([
                 'success' => true,
@@ -140,7 +141,7 @@ class PreGenerationValidatorTest extends TestCase
         $job = new RealGenerateMovieJob('test-123-random', $jobId);
 
         // Mock OpenAiClient for both code paths (generateMovieDescription + generateMovie)
-        $mockClient = $this->createMock(\App\Services\OpenAiClientInterface::class);
+        $mockClient = $this->createMock(OpenAiClientInterface::class);
         $mockClient->method('generateMovieDescription')
             ->willReturn([
                 'success' => true,

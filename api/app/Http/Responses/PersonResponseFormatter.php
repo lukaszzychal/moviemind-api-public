@@ -10,6 +10,7 @@ use App\Models\PersonBio;
 use App\Services\HateoasService;
 use App\Services\PersonDisambiguationService;
 use App\Support\PersonRetrievalResult;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -45,7 +46,7 @@ class PersonResponseFormatter extends BaseResponseFormatter
 
         // Add all bios to response
         if ($person->relationLoaded('bios')) {
-            /** @var \Illuminate\Database\Eloquent\Collection<int, PersonBio> $bios */
+            /** @var Collection<int, PersonBio> $bios */
             $bios = $person->bios;
             $data['bios'] = $bios->map(function (PersonBio $bio) {
                 return [
@@ -62,7 +63,7 @@ class PersonResponseFormatter extends BaseResponseFormatter
         } else {
             // If bios are not loaded, load them
             $person->load('bios');
-            /** @var \Illuminate\Database\Eloquent\Collection<int, PersonBio> $bios */
+            /** @var Collection<int, PersonBio> $bios */
             $bios = $person->bios;
             $data['bios'] = $bios->map(function (PersonBio $bio) {
                 return [

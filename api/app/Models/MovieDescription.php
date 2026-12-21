@@ -7,10 +7,12 @@ namespace App\Models;
 use App\Enums\ContextTag;
 use App\Enums\DescriptionOrigin;
 use App\Enums\Locale as LocaleEnum;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Log;
 
 /**
  * @property string $id UUIDv7 primary key
@@ -59,7 +61,7 @@ class MovieDescription extends Model
             return ContextTag::from($value);
         } catch (\ValueError $e) {
             // Invalid enum value (e.g., "DEFAULT_2") - fallback to DEFAULT
-            \Illuminate\Support\Facades\Log::warning('Invalid context_tag value in database, falling back to DEFAULT', [
+            Log::warning('Invalid context_tag value in database, falling back to DEFAULT', [
                 'movie_id' => $this->movie_id,
                 'description_id' => $this->id,
                 'invalid_value' => $value,
@@ -93,7 +95,7 @@ class MovieDescription extends Model
      * Get AI generation metrics for this description's movie (helper method).
      * This is a more direct way to get metrics by accessing the movie's slug.
      */
-    public function getAiMetrics(): \Illuminate\Database\Eloquent\Collection
+    public function getAiMetrics(): Collection
     {
         if (! $this->relationLoaded('movie')) {
             $this->load('movie');
@@ -103,7 +105,7 @@ class MovieDescription extends Model
             return collect();
         }
 
-        return \App\Models\AiGenerationMetric::where('entity_type', 'MOVIE')
+        return AiGenerationMetric::where('entity_type', 'MOVIE')
             ->where('entity_slug', $this->movie->slug)
             ->get();
     }

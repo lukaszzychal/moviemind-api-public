@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Filament\Resources\ReportResource;
 use App\Filament\Resources\ReportResource\Pages\ListReports;
 use App\Models\MovieReport;
+use App\Models\Report;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -39,7 +40,7 @@ class ReportResourceTest extends TestCase
 
         // THEN: The reports should be visible in the table
         Livewire::test(ListReports::class)
-            ->assertCanSeeTableRecords(\App\Models\Report::all());
+            ->assertCanSeeTableRecords(Report::all());
     }
 
     public function test_report_list_is_read_only(): void

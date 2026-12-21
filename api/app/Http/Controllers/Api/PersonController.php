@@ -8,6 +8,9 @@ use App\Actions\GetRelatedPeopleAction;
 use App\Actions\QueuePersonGenerationAction;
 use App\Enums\Locale;
 use App\Helpers\SlugValidator;
+use App\Helpers\UuidValidator;
+use App\Http\Concerns\BuildsPaginationResponse;
+use App\Http\Concerns\ParsesBulkParameters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BulkPeopleRequest;
 use App\Http\Requests\ComparePeopleRequest;
@@ -16,6 +19,7 @@ use App\Http\Requests\SearchPersonRequest;
 use App\Http\Resources\PersonResource;
 use App\Http\Responses\PersonResponseFormatter;
 use App\Models\Person;
+use App\Models\TmdbSnapshot;
 use App\Repositories\PersonRepository;
 use App\Services\BulkRetrievalService;
 use App\Services\EntityVerificationServiceInterface;
@@ -24,13 +28,14 @@ use App\Services\PersonComparisonService;
 use App\Services\PersonReportService;
 use App\Services\PersonRetrievalService;
 use App\Services\PersonSearchService;
+use App\Services\TmdbVerificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class PersonController extends Controller
 {
-    use \App\Http\Concerns\BuildsPaginationResponse;
-    use \App\Http\Concerns\ParsesBulkParameters;
+    use BuildsPaginationResponse;
+    use ParsesBulkParameters;
 
     public function __construct(
         private readonly PersonRepository $personRepository,
@@ -132,7 +137,7 @@ class PersonController extends Controller
 
     public function show(Request $request, string $slug): JsonResponse
     {
-        $bioId = \App\Helpers\UuidValidator::normalize($request->query('bio_id'));
+        $bioId = UuidValidator::normalize($request->query('bio_id'));
         if ($bioId === false) {
             return $this->responseFormatter->formatError('Invalid bio_id parameter', 422);
         }
@@ -283,7 +288,7 @@ class PersonController extends Controller
         }
 
         // Find existing snapshot
-        $snapshot = \App\Models\TmdbSnapshot::where('entity_type', 'PERSON')
+        $snapshot = TmdbSnapshot::where('entity_type', 'PERSON')
             ->where('entity_id', $person->id)
             ->first();
 
@@ -292,7 +297,7 @@ class PersonController extends Controller
         }
 
         // Refresh person details from TMDb
-        /** @var \App\Services\TmdbVerificationService $tmdbService */
+        /** @var TmdbVerificationService $tmdbService */
         $tmdbService = $this->tmdbVerificationService;
         $freshData = $tmdbService->refreshPersonDetails($snapshot->tmdb_id);
         if (! $freshData) {

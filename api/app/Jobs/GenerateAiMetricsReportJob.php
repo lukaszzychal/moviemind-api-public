@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Services\AiMetricsService;
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -90,7 +91,7 @@ class GenerateAiMetricsReportJob implements ShouldQueue
     /**
      * Get start date based on period.
      */
-    private function getStartDate(): \Carbon\Carbon
+    private function getStartDate(): Carbon
     {
         return match ($this->period) {
             'daily' => now()->subDay(),

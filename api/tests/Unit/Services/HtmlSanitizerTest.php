@@ -167,7 +167,7 @@ class HtmlSanitizerTest extends TestCase
     {
         Log::shouldReceive('warning')
             ->once()
-            ->with('Suspicious HTML content detected in AI output', \Mockery::on(function ($context) {
+            ->with('Suspicious HTML content detected in AI output', Mockery::on(function ($context) {
                 return isset($context['content_preview']) && isset($context['content_length']);
             }));
 

@@ -11,7 +11,7 @@ use App\Models\TvShowReport;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TvShowReport>
+ * @extends Factory<TvShowReport>
  */
 class TvShowReportFactory extends Factory
 {

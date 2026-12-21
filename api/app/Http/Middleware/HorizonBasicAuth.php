@@ -6,6 +6,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 class HorizonBasicAuth
@@ -67,7 +68,7 @@ class HorizonBasicAuth
         $request->attributes->set('horizon.basic_auth_verified', true);
         $request->attributes->set('horizon.basic_auth_email', mb_strtolower($username));
 
-        \Illuminate\Support\Facades\Log::info('HorizonBasicAuth: Middleware passed, setting attributes', [
+        Log::info('HorizonBasicAuth: Middleware passed, setting attributes', [
             'email' => mb_strtolower($username),
             'attributes_set' => true,
         ]);

@@ -7,6 +7,7 @@ namespace Tests\Unit\Services;
 use App\Models\OutgoingWebhook;
 use App\Services\OutgoingWebhookService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -128,7 +129,7 @@ class OutgoingWebhookServiceTest extends TestCase
     {
         // ARRANGE: Mock HTTP client to throw exception
         Http::fake(function () {
-            throw new \Illuminate\Http\Client\ConnectionException('Connection failed');
+            throw new ConnectionException('Connection failed');
         });
 
         // ACT: Send webhook

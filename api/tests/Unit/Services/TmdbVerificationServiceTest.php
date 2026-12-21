@@ -14,6 +14,7 @@ use LukaszZychal\TMDB\Exception\RateLimitException;
 use Mockery;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
+use Tests\Doubles\Services\FakeEntityVerificationService;
 use Tests\TestCase;
 
 /**
@@ -23,7 +24,7 @@ use Tests\TestCase;
  * This is acceptable per framework-agnostic testing strategy - Mockery is used only for
  * external dependencies without interfaces. For internal interfaces, we use our own test doubles.
  *
- * @see \Tests\Doubles\Services\FakeEntityVerificationService for framework-agnostic approach
+ * @see FakeEntityVerificationService for framework-agnostic approach
  */
 class TmdbVerificationServiceTest extends TestCase
 {

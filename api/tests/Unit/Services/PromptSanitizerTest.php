@@ -205,7 +205,7 @@ class PromptSanitizerTest extends TestCase
 
         Log::shouldReceive('warning')
             ->once()
-            ->with('Prompt injection detected', \Mockery::on(function ($context) {
+            ->with('Prompt injection detected', Mockery::on(function ($context) {
                 return isset($context['type']) && $context['type'] === 'slug';
             }));
 
@@ -263,7 +263,7 @@ class PromptSanitizerTest extends TestCase
 
         Log::shouldReceive('warning')
             ->once()
-            ->with('Prompt injection detected', \Mockery::on(function ($context) {
+            ->with('Prompt injection detected', Mockery::on(function ($context) {
                 return isset($context['type']) && $context['type'] === 'text';
             }));
 

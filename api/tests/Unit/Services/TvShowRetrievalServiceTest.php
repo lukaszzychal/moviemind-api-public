@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Unit\Services;
 
 use App\Actions\QueueTvShowGenerationAction;
+use App\Enums\ContextTag;
+use App\Enums\DescriptionOrigin;
 use App\Enums\Locale;
 use App\Models\TvShow;
 use App\Models\TvShowDescription;
@@ -71,8 +73,8 @@ class TvShowRetrievalServiceTest extends TestCase
             'tv_show_id' => $tvShow->id,
             'locale' => Locale::EN_US,
             'text' => 'Test description',
-            'context_tag' => \App\Enums\ContextTag::DEFAULT,
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'context_tag' => ContextTag::DEFAULT,
+            'origin' => DescriptionOrigin::GENERATED,
         ]);
 
         $service = $this->createService();

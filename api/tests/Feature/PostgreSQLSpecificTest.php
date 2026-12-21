@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Enums\ContextTag;
 use App\Models\Movie;
 use App\Models\MovieDescription;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -55,7 +56,7 @@ class PostgreSQLSpecificTest extends TestCase
         ]);
 
         // Try to create duplicate active description - should fail
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
         $this->expectExceptionMessageMatches('/unique|duplicate/i');
 
         MovieDescription::create([
@@ -283,7 +284,7 @@ class PostgreSQLSpecificTest extends TestCase
             ]);
             DB::commit();
             $this->fail('Expected QueryException for unique constraint violation');
-        } catch (\Illuminate\Database\QueryException $e) {
+        } catch (QueryException $e) {
             DB::rollBack();
             $this->assertStringContainsString('unique', strtolower($e->getMessage()));
         }

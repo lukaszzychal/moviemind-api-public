@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * Anonymous application feedback (no personal data).
@@ -14,8 +15,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $message
  * @property string|null $category
  * @property string $status
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class ApplicationFeedback extends Model
 {

@@ -6,6 +6,7 @@ namespace Tests\Unit\Services;
 
 use App\Models\WebhookSubscription;
 use App\Services\WebhookSubscriptionService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Validation\ValidationException;
@@ -150,7 +151,7 @@ class WebhookSubscriptionServiceTest extends TestCase
     {
         Config::set('webhooks.outgoing_urls', ['movie.generation.completed' => []]);
 
-        $this->expectException(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        $this->expectException(ModelNotFoundException::class);
 
         $this->service->updateSubscription('00000000-0000-0000-0000-000000000000', 'movie.generation.completed', 'https://example.com');
     }
@@ -170,7 +171,7 @@ class WebhookSubscriptionServiceTest extends TestCase
 
     public function test_delete_subscription_throws_for_unknown_id(): void
     {
-        $this->expectException(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        $this->expectException(ModelNotFoundException::class);
 
         $this->service->deleteSubscription('00000000-0000-0000-0000-000000000000');
     }

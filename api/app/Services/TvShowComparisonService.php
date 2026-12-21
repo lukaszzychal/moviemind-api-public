@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Person;
 use App\Models\TvShow;
 use App\Repositories\TvShowRepository;
+use Illuminate\Database\Eloquent\Collection;
 
 class TvShowComparisonService
 {
@@ -102,9 +104,9 @@ class TvShowComparisonService
      */
     private function findCommonPeople(TvShow $tvShow1, TvShow $tvShow2): array
     {
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people1 */
+        /** @var Collection<int, Person> $people1 */
         $people1 = $tvShow1->getRelation('people');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people2 */
+        /** @var Collection<int, Person> $people2 */
         $people2 = $tvShow2->getRelation('people');
 
         $people1Keyed = $people1->keyBy('id');
@@ -185,9 +187,9 @@ class TvShowComparisonService
         }
 
         // People similarity (40% weight)
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people1 */
+        /** @var Collection<int, Person> $people1 */
         $people1 = $tvShow1->getRelation('people');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people2 */
+        /** @var Collection<int, Person> $people2 */
         $people2 = $tvShow2->getRelation('people');
         $people1Count = $people1->count();
         $people2Count = $people2->count();

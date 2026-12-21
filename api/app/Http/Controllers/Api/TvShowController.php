@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\UuidValidator;
+use App\Http\Concerns\BuildsPaginationResponse;
+use App\Http\Concerns\ParsesBulkParameters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CompareTvShowRequest;
 use App\Http\Requests\ReportTvShowRequest;
 use App\Http\Resources\TvShowResource;
 use App\Http\Responses\TvShowResponseFormatter;
+use App\Models\TmdbSnapshot;
 use App\Models\TvShow;
 use App\Models\TvShowRelationship;
 use App\Repositories\TvShowRepository;
@@ -22,8 +26,8 @@ use Illuminate\Http\Request;
 
 class TvShowController extends Controller
 {
-    use \App\Http\Concerns\BuildsPaginationResponse;
-    use \App\Http\Concerns\ParsesBulkParameters;
+    use BuildsPaginationResponse;
+    use ParsesBulkParameters;
 
     public function __construct(
         private readonly TvShowRepository $tvShowRepository,
@@ -98,7 +102,7 @@ class TvShowController extends Controller
 
     public function show(Request $request, string $slug): JsonResponse
     {
-        $descriptionId = \App\Helpers\UuidValidator::normalize($request->query('description_id'));
+        $descriptionId = UuidValidator::normalize($request->query('description_id'));
         if ($descriptionId === false) {
             return $this->responseFormatter->formatError('Invalid description_id parameter', 422);
         }
@@ -179,7 +183,7 @@ class TvShowController extends Controller
             return $this->responseFormatter->formatNotFound();
         }
 
-        $snapshot = \App\Models\TmdbSnapshot::where('entity_type', 'TV_SHOW')
+        $snapshot = TmdbSnapshot::where('entity_type', 'TV_SHOW')
             ->where('entity_id', $tvShow->id)
             ->first();
 

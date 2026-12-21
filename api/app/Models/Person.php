@@ -40,6 +40,9 @@ class Person extends Model
         return $this->hasMany(PersonBio::class);
     }
 
+    /**
+     * @return HasOne<PersonBio, $this>
+     */
     public function defaultBio(): HasOne
     {
         return $this->hasOne(PersonBio::class, 'id', 'default_bio_id');

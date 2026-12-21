@@ -7,6 +7,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property string $id UUIDv7 primary key
@@ -15,9 +16,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $tmdb_id
  * @property string $tmdb_type
  * @property array $raw_data
- * @property \Illuminate\Support\Carbon $fetched_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $fetched_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class TmdbSnapshot extends Model
 {

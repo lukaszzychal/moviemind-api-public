@@ -13,6 +13,7 @@ use App\Services\TmdbMovieCreationService;
 use App\Services\TmdbVerificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Mockery;
 use Tests\TestCase;
 
@@ -48,7 +49,7 @@ class SyncMovieRelationshipsJobTest extends TestCase
     {
         $this->expectNotToPerformAssertions();
         // Given: Movie does not exist
-        $nonExistentMovieId = (string) \Illuminate\Support\Str::uuid();
+        $nonExistentMovieId = (string) Str::uuid();
 
         // When: Job runs
         $job = new SyncMovieRelationshipsJob($nonExistentMovieId);

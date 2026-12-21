@@ -8,6 +8,7 @@ use App\Enums\RoleType;
 use App\Models\Movie;
 use App\Models\Person;
 use App\Models\TmdbSnapshot;
+use Illuminate\Support\Str;
 
 /**
  * Helper class for creating test movies with common scenarios.
@@ -36,7 +37,7 @@ class MovieTestHelper
                 ['tmdb_id' => $actorData['tmdb_id'] ?? null],
                 [
                     'name' => $actorData['name'],
-                    'slug' => \Illuminate\Support\Str::slug($actorData['name']),
+                    'slug' => Str::slug($actorData['name']),
                 ]
             );
 
@@ -122,7 +123,7 @@ class MovieTestHelper
                 ['tmdb_id' => $crewMember['tmdb_id'] ?? null],
                 [
                     'name' => $crewMember['name'],
-                    'slug' => \Illuminate\Support\Str::slug($crewMember['name']),
+                    'slug' => Str::slug($crewMember['name']),
                 ]
             );
 

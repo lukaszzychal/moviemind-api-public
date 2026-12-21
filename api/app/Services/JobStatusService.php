@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\AiJob;
+use App\Models\Movie;
+use App\Models\Person;
+use App\Models\TvSeries;
+use App\Models\TvShow;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -84,10 +88,10 @@ class JobStatusService
     private function getEntityIdFromSlug(string $entityType, string $slug): ?string
     {
         return match (strtoupper($entityType)) {
-            'MOVIE' => \App\Models\Movie::where('slug', $slug)->value('id'),
-            'PERSON' => \App\Models\Person::where('slug', $slug)->value('id'),
-            'TV_SERIES' => \App\Models\TvSeries::where('slug', $slug)->value('id'),
-            'TV_SHOW' => \App\Models\TvShow::where('slug', $slug)->value('id'),
+            'MOVIE' => Movie::where('slug', $slug)->value('id'),
+            'PERSON' => Person::where('slug', $slug)->value('id'),
+            'TV_SERIES' => TvSeries::where('slug', $slug)->value('id'),
+            'TV_SHOW' => TvShow::where('slug', $slug)->value('id'),
             default => null,
         };
     }

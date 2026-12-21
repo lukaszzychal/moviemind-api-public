@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Enums\ReportStatus;
 use App\Models\Movie;
 use App\Models\MovieDescription;
+use App\Models\MovieReport;
 use App\Repositories\MovieRepository;
 use App\Services\AiOutputValidator;
 use App\Services\OpenAiClientInterface;
@@ -132,7 +133,7 @@ class RegenerateMovieDescriptionJob implements ShouldQueue
         ]);
 
         // Update all related reports to RESOLVED (both old and new description IDs)
-        \App\Models\MovieReport::where('movie_id', $this->movieId)
+        MovieReport::where('movie_id', $this->movieId)
             ->whereIn('description_id', [$this->descriptionId, $newDescriptionId])
             ->where('status', ReportStatus::VERIFIED)
             ->update([

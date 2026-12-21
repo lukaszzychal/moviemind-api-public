@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Admin;
 
+use App\Services\FeatureFlag\FeatureFlagManager;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -24,8 +25,8 @@ class SetFlagRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
-            /** @var \App\Services\FeatureFlag\FeatureFlagManager $manager */
-            $manager = app(\App\Services\FeatureFlag\FeatureFlagManager::class);
+            /** @var FeatureFlagManager $manager */
+            $manager = app(FeatureFlagManager::class);
             $flagName = $this->route('name');
 
             if (! $manager->isTogglable($flagName)) {

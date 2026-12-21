@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\RelationshipType;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -291,9 +292,9 @@ class Movie extends Model
      * Get all related movies (both directions) filtered by type.
      *
      * @param  array<string>|null  $types  Relationship types to filter by (null = all types)
-     * @return \Illuminate\Database\Eloquent\Collection<int, Movie>
+     * @return Collection<int, Movie>
      */
-    public function getRelatedMovies(?array $types = null): \Illuminate\Database\Eloquent\Collection
+    public function getRelatedMovies(?array $types = null): Collection
     {
         $query = MovieRelationship::where(function ($q) {
             $q->where('movie_id', $this->id)
@@ -307,7 +308,7 @@ class Movie extends Model
 
         $relationships = $query->get();
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, Movie> $relatedMovies */
+        /** @var Collection<int, Movie> $relatedMovies */
         $relatedMovies = $relationships->map(function (MovieRelationship $relationship) {
             return $relationship->movie_id === $this->id
                 ? $relationship->relatedMovie

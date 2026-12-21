@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\JobsDashboard;
 use App\Filament\Widgets\StatsOverview;
 use App\Filament\Widgets\SystemStatusWidget;
+use App\Http\Middleware\RestrictAdminPanel;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -31,7 +34,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login(\App\Filament\Pages\Auth\Login::class)
+            ->login(Login::class)
             ->brandName('MovieMind Admin')
             ->brandLogo(fn () => view('filament.brand'))
             ->brandLogoHeight('2rem')
@@ -61,18 +64,18 @@ class AdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-                \App\Http\Middleware\RestrictAdminPanel::class,
+                RestrictAdminPanel::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
             ])
             ->navigationItems([
-                \Filament\Navigation\NavigationItem::make('Horizon')
+                NavigationItem::make('Horizon')
                     ->url('/horizon', shouldOpenInNewTab: true)
                     ->icon('heroicon-o-globe-alt')
                     ->group('System')
                     ->sort(3),
-                \Filament\Navigation\NavigationItem::make('API Docs')
+                NavigationItem::make('API Docs')
                     ->url('/api/doc', shouldOpenInNewTab: true)
                     ->icon('heroicon-o-book-open')
                     ->group('System')

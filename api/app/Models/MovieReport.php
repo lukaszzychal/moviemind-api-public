@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * MovieReport model.
@@ -23,8 +24,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ReportStatus $status Report status enum
  * @property float $priority_score Priority score
  * @property string|null $verified_by User ID who verified
- * @property \Illuminate\Support\Carbon|null $verified_at Verification timestamp
- * @property \Illuminate\Support\Carbon|null $resolved_at Resolution timestamp
+ * @property Carbon|null $verified_at Verification timestamp
+ * @property Carbon|null $resolved_at Resolution timestamp
  */
 class MovieReport extends Model
 {

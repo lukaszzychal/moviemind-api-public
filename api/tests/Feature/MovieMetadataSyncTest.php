@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Jobs\SyncMovieMetadataJob;
 use App\Models\Movie;
 use App\Models\Person;
 use App\Models\TmdbSnapshot;
+use App\Services\TmdbMovieCreationService;
+use App\Services\TmdbVerificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
@@ -33,7 +36,7 @@ class MovieMetadataSyncTest extends TestCase
         $uniqueSlug = 'test-movie-sync-'.uniqid();
 
         // Act: Create movie via TmdbMovieCreationService
-        $service = app(\App\Services\TmdbMovieCreationService::class);
+        $service = app(TmdbMovieCreationService::class);
         $movie = $service->createFromTmdb([
             'id' => 99999,
             'title' => 'Test Movie Sync',
@@ -46,7 +49,7 @@ class MovieMetadataSyncTest extends TestCase
         $this->assertNotNull($movie);
 
         // Assert: SyncMovieMetadataJob should be dispatched
-        Queue::assertPushed(\App\Jobs\SyncMovieMetadataJob::class, function ($job) use ($movie) {
+        Queue::assertPushed(SyncMovieMetadataJob::class, function ($job) use ($movie) {
             return $job->movieId === $movie->id;
         });
     }
@@ -107,7 +110,7 @@ class MovieMetadataSyncTest extends TestCase
 
         // Mock TmdbVerificationService (refreshMovieDetails is not in EntityVerificationServiceInterface)
         // This is acceptable as TmdbVerificationService is a concrete class, not an interface
-        $this->mock(\App\Services\TmdbVerificationService::class, function ($mock) use ($snapshot) {
+        $this->mock(TmdbVerificationService::class, function ($mock) use ($snapshot) {
             $mock->shouldReceive('refreshMovieDetails')
                 ->with($snapshot->tmdb_id)
                 ->andReturn([
@@ -127,7 +130,7 @@ class MovieMetadataSyncTest extends TestCase
         $response->assertStatus(200);
 
         // Assert: SyncMovieMetadataJob should NOT be dispatched
-        Queue::assertNotPushed(\App\Jobs\SyncMovieMetadataJob::class);
+        Queue::assertNotPushed(SyncMovieMetadataJob::class);
 
         // Assert: Actors remain unchanged
         $this->assertEquals(1, $movie->fresh()->people->count());
@@ -183,7 +186,7 @@ class MovieMetadataSyncTest extends TestCase
         ]);
 
         // When: SyncMovieMetadataJob runs
-        $job = new \App\Jobs\SyncMovieMetadataJob($movie->id);
+        $job = new SyncMovieMetadataJob($movie->id);
         $job->handle();
 
         // Then: Actors and crew are synchronized
@@ -275,7 +278,7 @@ class MovieMetadataSyncTest extends TestCase
         ]);
 
         // Act: Run SyncMovieMetadataJob
-        $job = new \App\Jobs\SyncMovieMetadataJob($movie->id);
+        $job = new SyncMovieMetadataJob($movie->id);
         $job->handle();
 
         // Assert: Crew is synchronized with correct roles
@@ -413,7 +416,7 @@ class MovieMetadataSyncTest extends TestCase
         ]);
 
         // Act: Run SyncMovieMetadataJob
-        $job = new \App\Jobs\SyncMovieMetadataJob($movie->id);
+        $job = new SyncMovieMetadataJob($movie->id);
         $job->handle();
 
         // Assert: Should use existing person, not create duplicate
@@ -457,7 +460,7 @@ class MovieMetadataSyncTest extends TestCase
         ]);
 
         // Act: Run SyncMovieMetadataJob
-        $job = new \App\Jobs\SyncMovieMetadataJob($movie->id);
+        $job = new SyncMovieMetadataJob($movie->id);
         $job->handle();
 
         // Assert: Persons should be created by name
@@ -498,7 +501,7 @@ class MovieMetadataSyncTest extends TestCase
         ]);
 
         // Act: Run SyncMovieMetadataJob
-        $job = new \App\Jobs\SyncMovieMetadataJob($movie->id);
+        $job = new SyncMovieMetadataJob($movie->id);
         $job->handle();
 
         // Assert: No errors, no people created for this movie
@@ -542,7 +545,7 @@ class MovieMetadataSyncTest extends TestCase
         ]);
 
         // Act: Run SyncMovieMetadataJob
-        $job = new \App\Jobs\SyncMovieMetadataJob($movie->id);
+        $job = new SyncMovieMetadataJob($movie->id);
         $job->handle();
 
         // Assert: Only valid entries should be created
