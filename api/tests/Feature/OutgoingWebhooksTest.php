@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Events\MovieGenerationRequested;
+use App\Jobs\SendOutgoingWebhookJob;
 use App\Listeners\SendOutgoingWebhookListener;
 use App\Models\OutgoingWebhook;
 use App\Models\WebhookSubscription;
@@ -109,7 +110,7 @@ class OutgoingWebhooksTest extends TestCase
         $this->assertEquals(1, $webhook->attempts);
 
         // Retry job should be dispatched
-        Queue::assertPushed(\App\Jobs\SendOutgoingWebhookJob::class, function ($job) use ($webhook) {
+        Queue::assertPushed(SendOutgoingWebhookJob::class, function ($job) use ($webhook) {
             // Use reflection to access private property
             $reflection = new \ReflectionClass($job);
             $property = $reflection->getProperty('webhookId');

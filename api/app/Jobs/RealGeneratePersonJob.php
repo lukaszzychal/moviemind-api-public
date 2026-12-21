@@ -11,10 +11,12 @@ use App\Jobs\Concerns\ResolvesLocaleAndContext;
 use App\Models\Person;
 use App\Models\PersonBio;
 use App\Repositories\PersonRepository;
+use App\Services\AiDataValidator;
 use App\Services\EntityVerificationServiceInterface;
 use App\Services\JobErrorFormatter;
 use App\Services\JobStatusService;
 use App\Services\OpenAiClientInterface;
+use App\Services\PreGenerationValidator;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -225,7 +227,7 @@ class RealGeneratePersonJob implements ShouldQueue
 
         // Validate AI response data consistency with slug (during refresh)
         if (Feature::active('hallucination_guard')) {
-            $validator = app(\App\Services\AiDataValidator::class);
+            $validator = app(AiDataValidator::class);
             $validation = $validator->validatePersonData($aiResponse, $this->slug);
 
             if (! $validation['valid']) {
@@ -443,7 +445,7 @@ class RealGeneratePersonJob implements ShouldQueue
     {
         // Pre-generation validation (before calling AI)
         if (Feature::active('hallucination_guard')) {
-            $preValidator = app(\App\Services\PreGenerationValidator::class);
+            $preValidator = app(PreGenerationValidator::class);
             $preValidation = $preValidator->shouldGeneratePerson($this->slug);
 
             if (! $preValidation['should_generate']) {
@@ -512,7 +514,7 @@ class RealGeneratePersonJob implements ShouldQueue
 
         // Validate AI response data consistency with slug
         if (Feature::active('hallucination_guard')) {
-            $validator = app(\App\Services\AiDataValidator::class);
+            $validator = app(AiDataValidator::class);
             $validation = $validator->validatePersonData($aiResponse, $this->slug);
 
             if (! $validation['valid']) {

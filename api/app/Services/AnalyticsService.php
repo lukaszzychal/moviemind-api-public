@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\ApiKey;
 use App\Models\ApiUsage;
+use App\Models\Subscription;
 use App\Models\SubscriptionPlan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -279,7 +280,7 @@ class AnalyticsService
     public function getRevenueStats(array $filters = []): array
     {
         // Get active subscriptions with their plans
-        $subscriptions = \App\Models\Subscription::where('status', 'active')
+        $subscriptions = Subscription::where('status', 'active')
             ->with('plan')
             ->get();
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Providers\HorizonServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
 use Tests\TestCase;
@@ -20,7 +21,7 @@ class HorizonAuthorizationTest extends TestCase
         // Register HorizonServiceProvider for this test class
         // HorizonServiceProvider is normally disabled in testing to prevent stack overflow,
         // but we need it for authorization tests
-        $this->app->register(\App\Providers\HorizonServiceProvider::class);
+        $this->app->register(HorizonServiceProvider::class);
     }
 
     public function test_horizon_allows_access_in_local_environment(): void

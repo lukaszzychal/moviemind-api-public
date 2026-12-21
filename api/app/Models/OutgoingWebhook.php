@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -21,10 +22,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property int|null $response_code
  * @property array|null $response_body
  * @property string|null $error_message
- * @property \Carbon\Carbon|null $sent_at
- * @property \Carbon\Carbon|null $next_retry_at
- * @property \Carbon\Carbon|null $created_at
- * @property \Carbon\Carbon|null $updated_at
+ * @property Carbon|null $sent_at
+ * @property Carbon|null $next_retry_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class OutgoingWebhook extends Model
 {
@@ -149,7 +150,7 @@ class OutgoingWebhook extends Model
     /**
      * Calculate next retry time using exponential backoff.
      */
-    public function calculateNextRetryTime(): \Carbon\Carbon
+    public function calculateNextRetryTime(): Carbon
     {
         $retryDelays = config('webhooks.outgoing_retry_delays', [
             1 => 1,

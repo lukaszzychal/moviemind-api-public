@@ -16,11 +16,13 @@ use App\Models\MovieDescription;
 use App\Models\Person;
 use App\Repositories\MovieRepository;
 use App\Repositories\PersonRepository;
+use App\Services\AiDataValidator;
 use App\Services\AiOutputValidator;
 use App\Services\EntityVerificationServiceInterface;
 use App\Services\JobErrorFormatter;
 use App\Services\JobStatusService;
 use App\Services\OpenAiClientInterface;
+use App\Services\PreGenerationValidator;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -30,6 +32,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Throwable;
 
@@ -152,7 +155,7 @@ class RealGenerateMovieJob implements ShouldQueue
 
                 throw $exception;
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             Log::error('RealGenerateMovieJob failed', [
                 'slug' => $this->slug,
                 'job_id' => $this->jobId,
@@ -245,7 +248,7 @@ class RealGenerateMovieJob implements ShouldQueue
 
         // Validate AI response data consistency with slug (during refresh)
         if (Feature::active('hallucination_guard')) {
-            $validator = app(\App\Services\AiDataValidator::class);
+            $validator = app(AiDataValidator::class);
             $validation = $validator->validateMovieData($aiResponse, $this->slug);
 
             if (! $validation['valid']) {
@@ -887,7 +890,7 @@ class RealGenerateMovieJob implements ShouldQueue
     {
         // Pre-generation validation (before calling AI)
         if (Feature::active('hallucination_guard')) {
-            $preValidator = app(\App\Services\PreGenerationValidator::class);
+            $preValidator = app(PreGenerationValidator::class);
             $preValidation = $preValidator->shouldGenerateMovie($this->slug);
 
             if (! $preValidation['should_generate']) {
@@ -1029,7 +1032,7 @@ class RealGenerateMovieJob implements ShouldQueue
 
         // Validate AI response data consistency with slug
         if (Feature::active('hallucination_guard')) {
-            $validator = app(\App\Services\AiDataValidator::class);
+            $validator = app(AiDataValidator::class);
             $validation = $validator->validateMovieData($aiResponse, $this->slug);
 
             if (! $validation['valid']) {
@@ -1381,7 +1384,7 @@ class RealGenerateMovieJob implements ShouldQueue
         }
 
         // Try to find by slug (name slug) - check if slug matches or starts with name slug
-        $nameSlug = \Illuminate\Support\Str::slug($name);
+        $nameSlug = Str::slug($name);
         $person = Person::where('slug', $nameSlug)->first();
 
         if ($person === null) {
@@ -1585,7 +1588,7 @@ class RealGenerateMovieJob implements ShouldQueue
             }
 
             return $suggestedSlugs;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             Log::warning('Failed to find suggested slugs from TMDb', [
                 'slug' => $this->slug,
                 'job_id' => $this->jobId,

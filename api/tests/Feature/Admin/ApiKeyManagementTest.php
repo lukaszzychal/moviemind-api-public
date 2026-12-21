@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Tests\Feature\Admin;
 
 use App\Models\ApiKey;
+use App\Models\SubscriptionPlan;
 use App\Services\ApiKeyService;
+use Database\Seeders\SubscriptionPlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -19,7 +21,7 @@ class ApiKeyManagementTest extends TestCase
     {
         parent::setUp();
         $this->artisan('migrate');
-        $this->seed(\Database\Seeders\SubscriptionPlanSeeder::class);
+        $this->seed(SubscriptionPlanSeeder::class);
         // Do not run ApiKeySeeder so list counts match test-created keys only
 
         // Bypass Admin API auth for tests (testing API key management functionality, not auth)
@@ -62,7 +64,7 @@ class ApiKeyManagementTest extends TestCase
     public function test_list_api_keys_filters_by_plan_id(): void
     {
         // Create a plan first
-        $plan = \App\Models\SubscriptionPlan::factory()->create();
+        $plan = SubscriptionPlan::factory()->create();
         $planId = $plan->id;
 
         $this->apiKeyService->createKey('Key with Plan', planId: $planId);
@@ -110,7 +112,7 @@ class ApiKeyManagementTest extends TestCase
     public function test_create_api_key_with_plan_id(): void
     {
         // Create a plan first
-        $plan = \App\Models\SubscriptionPlan::factory()->create();
+        $plan = SubscriptionPlan::factory()->create();
         $planId = $plan->id;
 
         $response = $this->postJson('/api/v1/admin/api-keys', [
@@ -173,7 +175,7 @@ class ApiKeyManagementTest extends TestCase
     public function test_regenerate_api_key(): void
     {
         // Create a plan first
-        $plan = \App\Models\SubscriptionPlan::factory()->create();
+        $plan = SubscriptionPlan::factory()->create();
         $planId = $plan->id;
 
         $result = $this->apiKeyService->createKey('Test Key', planId: $planId);

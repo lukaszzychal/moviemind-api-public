@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Enums\ContextTag;
 use App\Enums\Locale;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -49,7 +51,7 @@ class GenerateRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -59,7 +61,7 @@ class GenerateRequest extends FormRequest
             'entity_id' => 'required_without:slug|string|max:255',
             'locale' => ['nullable', 'string', 'max:10', Rule::in(Locale::values())],
             'context_tag' => ['nullable', 'array'],
-            'context_tag.*' => ['string', 'max:64', Rule::in(\App\Enums\ContextTag::values())],
+            'context_tag.*' => ['string', 'max:64', Rule::in(ContextTag::values())],
         ];
     }
 

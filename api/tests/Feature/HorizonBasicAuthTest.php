@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
@@ -182,7 +183,7 @@ class HorizonBasicAuthTest extends TestCase
         $this->useProductionAuth();
         $admin = User::factory()->create(['email' => 'admin@example.com']);
 
-        $this->assertTrue(\Illuminate\Support\Facades\Gate::forUser($admin)->allows('viewHorizon'));
+        $this->assertTrue(Gate::forUser($admin)->allows('viewHorizon'));
     }
 
     private function useProductionAuth(): void

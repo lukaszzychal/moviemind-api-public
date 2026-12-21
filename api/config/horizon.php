@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\HorizonBasicAuth;
 use Illuminate\Support\Str;
 
 return [
@@ -98,7 +99,7 @@ return [
     |
     */
 
-    'middleware' => ['web', \App\Http\Middleware\HorizonBasicAuth::class],
+    'middleware' => ['web', HorizonBasicAuth::class],
 
     /*
     |--------------------------------------------------------------------------

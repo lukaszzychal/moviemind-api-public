@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Movie;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\RateLimiter;
@@ -132,7 +133,7 @@ class AdaptiveRateLimitingTest extends TestCase
     public function test_report_endpoint_has_rate_limiting(): void
     {
         // Create a movie first
-        $movie = \App\Models\Movie::factory()->create();
+        $movie = Movie::factory()->create();
 
         $response = $this->postJson("/api/v1/movies/{$movie->slug}/report", [
             'type' => 'grammar',
@@ -167,7 +168,7 @@ class AdaptiveRateLimitingTest extends TestCase
     public function test_show_endpoint_has_rate_limiting(): void
     {
         // Create a movie first
-        $movie = \App\Models\Movie::factory()->create();
+        $movie = Movie::factory()->create();
 
         $response = $this->getJson("/api/v1/movies/{$movie->slug}");
 
@@ -188,7 +189,7 @@ class AdaptiveRateLimitingTest extends TestCase
     public function test_show_endpoint_respects_rate_limit(): void
     {
         // Create a movie first
-        $movie = \App\Models\Movie::factory()->create();
+        $movie = Movie::factory()->create();
 
         // Make requests up to the limit
         $maxRequests = 20; // More than default (15)
@@ -222,8 +223,8 @@ class AdaptiveRateLimitingTest extends TestCase
     public function test_bulk_endpoint_has_rate_limiting(): void
     {
         // Create movies first
-        $movie1 = \App\Models\Movie::factory()->create();
-        $movie2 = \App\Models\Movie::factory()->create();
+        $movie1 = Movie::factory()->create();
+        $movie2 = Movie::factory()->create();
 
         $response = $this->postJson('/api/v1/movies/bulk', [
             'slugs' => [$movie1->slug, $movie2->slug],
@@ -241,8 +242,8 @@ class AdaptiveRateLimitingTest extends TestCase
     public function test_bulk_endpoint_respects_rate_limit(): void
     {
         // Create movies first
-        $movie1 = \App\Models\Movie::factory()->create();
-        $movie2 = \App\Models\Movie::factory()->create();
+        $movie1 = Movie::factory()->create();
+        $movie2 = Movie::factory()->create();
 
         // Make requests up to the limit
         $maxRequests = 15; // More than default (10)

@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\Movie;
 use App\Models\Person;
 use App\Models\TmdbSnapshot;
+use App\Services\TmdbVerificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
@@ -84,7 +85,7 @@ class RefreshDataTest extends TestCase
         ]);
 
         // Mock TmdbVerificationService
-        $this->mock(\App\Services\TmdbVerificationService::class, function ($mock) {
+        $this->mock(TmdbVerificationService::class, function ($mock) {
             $mock->shouldReceive('refreshMovieDetails')
                 ->with(123)
                 ->andReturn(['new' => 'data', 'id' => 123]);
@@ -121,7 +122,7 @@ class RefreshDataTest extends TestCase
         ]);
 
         // Mock TmdbVerificationService
-        $this->mock(\App\Services\TmdbVerificationService::class, function ($mock) {
+        $this->mock(TmdbVerificationService::class, function ($mock) {
             $mock->shouldReceive('refreshPersonDetails')
                 ->with(456)
                 ->andReturn(['new' => 'data', 'id' => 456]);

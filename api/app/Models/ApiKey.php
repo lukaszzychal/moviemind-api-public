@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * ApiKey model.
@@ -22,8 +23,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $is_active Whether the key is active
  * @property bool $is_public Whether the key is publicly visible (demo/portfolio use)
  * @property string|null $public_plaintext_key Plaintext key stored ONLY for public demo keys
- * @property \Illuminate\Support\Carbon|null $last_used_at Last usage timestamp
- * @property \Illuminate\Support\Carbon|null $expires_at Expiration timestamp
+ * @property Carbon|null $last_used_at Last usage timestamp
+ * @property Carbon|null $expires_at Expiration timestamp
  */
 class ApiKey extends Model
 {

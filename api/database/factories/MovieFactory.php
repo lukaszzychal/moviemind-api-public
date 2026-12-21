@@ -4,9 +4,10 @@ namespace Database\Factories;
 
 use App\Models\Movie;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Movie>
+ * @extends Factory<Movie>
  */
 class MovieFactory extends Factory
 {
@@ -24,7 +25,7 @@ class MovieFactory extends Factory
 
         return [
             'title' => ucwords($title),
-            'slug' => \Illuminate\Support\Str::slug($title).'-'.$releaseYear,
+            'slug' => Str::slug($title).'-'.$releaseYear,
             'release_year' => $releaseYear,
             'director' => $this->faker->name(),
             'genres' => $this->faker->randomElements(['Action', 'Drama', 'Comedy', 'Thriller', 'Sci-Fi'], 2),

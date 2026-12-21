@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Enums\ReportStatus;
+use App\Models\Person;
 use App\Models\PersonReport;
 
 /**
@@ -32,7 +33,7 @@ class PersonReportService
         return (float) ($count * $report->type->weight());
     }
 
-    public function createReport(\App\Models\Person $person, array $validated): PersonReport
+    public function createReport(Person $person, array $validated): PersonReport
     {
         $report = PersonReport::create([
             'person_id' => $person->id,

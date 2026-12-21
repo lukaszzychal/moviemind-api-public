@@ -43,7 +43,7 @@ return new class extends Migration
             Schema::table('people', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['default_bio_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });
@@ -51,7 +51,7 @@ return new class extends Migration
             Schema::table('movie_person', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['person_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });
@@ -59,7 +59,7 @@ return new class extends Migration
             Schema::table('person_bios', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['person_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });

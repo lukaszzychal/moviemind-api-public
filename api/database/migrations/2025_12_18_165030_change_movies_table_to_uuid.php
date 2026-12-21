@@ -52,7 +52,7 @@ return new class extends Migration
             Schema::table('movies', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['default_description_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });
@@ -60,7 +60,7 @@ return new class extends Migration
             Schema::table('movie_descriptions', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['movie_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });
@@ -68,7 +68,7 @@ return new class extends Migration
             Schema::table('movie_genre', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['movie_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });
@@ -76,7 +76,7 @@ return new class extends Migration
             Schema::table('movie_person', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['movie_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });
@@ -85,7 +85,7 @@ return new class extends Migration
                 try {
                     $table->dropForeign(['movie_id']);
                     $table->dropForeign(['related_movie_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign keys might not exist, ignore
                 }
             });
@@ -93,7 +93,7 @@ return new class extends Migration
             Schema::table('movie_locales', function (Blueprint $table) {
                 try {
                     $table->dropForeign(['movie_id']);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // Foreign key might not exist, ignore
                 }
             });

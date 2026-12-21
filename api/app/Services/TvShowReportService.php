@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\ReportStatus;
+use App\Models\TvShow;
 use App\Models\TvShowReport;
 
 /**
@@ -19,36 +21,36 @@ class TvShowReportService
      * @param  TvShowReport  $report  Report to calculate score for
      * @return float Priority score
      */
-    public function calculatePriorityScore(\App\Models\TvShowReport $report): float
+    public function calculatePriorityScore(TvShowReport $report): float
     {
         // Count pending reports of the same type for the same tv show
-        $count = \App\Models\TvShowReport::where('tv_show_id', $report->tv_show_id)
+        $count = TvShowReport::where('tv_show_id', $report->tv_show_id)
             ->where('type', $report->type)
-            ->where('status', \App\Enums\ReportStatus::PENDING)
+            ->where('status', ReportStatus::PENDING)
             ->count();
 
         // Multiply by type weight
         return (float) ($count * $report->type->weight());
     }
 
-    public function createReport(\App\Models\TvShow $tvShow, array $validated): \App\Models\TvShowReport
+    public function createReport(TvShow $tvShow, array $validated): TvShowReport
     {
-        $report = \App\Models\TvShowReport::create([
+        $report = TvShowReport::create([
             'tv_show_id' => $tvShow->id,
             'description_id' => $validated['description_id'] ?? null,
             'type' => $validated['type'],
             'message' => $validated['message'],
             'suggested_fix' => $validated['suggested_fix'] ?? null,
-            'status' => \App\Enums\ReportStatus::PENDING,
+            'status' => ReportStatus::PENDING,
             'priority_score' => 0.0,
         ]);
 
         $priorityScore = $this->calculatePriorityScore($report);
         $report->update(['priority_score' => $priorityScore]);
 
-        \App\Models\TvShowReport::where('tv_show_id', $tvShow->id)
+        TvShowReport::where('tv_show_id', $tvShow->id)
             ->where('type', $report->type)
-            ->where('status', \App\Enums\ReportStatus::PENDING)
+            ->where('status', ReportStatus::PENDING)
             ->where('id', '!=', $report->id)
             ->update(['priority_score' => $priorityScore]);
 

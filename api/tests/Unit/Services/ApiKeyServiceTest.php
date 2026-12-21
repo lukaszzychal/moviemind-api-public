@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Services;
 
 use App\Models\ApiKey;
+use App\Models\SubscriptionPlan;
 use App\Services\ApiKeyService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -123,7 +124,7 @@ class ApiKeyServiceTest extends TestCase
     public function test_get_key_plan_returns_plan_id(): void
     {
         // Create a plan first
-        $plan = \App\Models\SubscriptionPlan::factory()->create();
+        $plan = SubscriptionPlan::factory()->create();
         $planId = $plan->id;
 
         $result = $this->service->createKey('Test Key', planId: $planId);

@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Models\ApiKey;
 use App\Models\SubscriptionPlan;
+use App\Services\ApiKeyService;
 use Illuminate\Database\Seeder;
 
 /**
@@ -32,7 +33,7 @@ class ApiKeySeeder extends Seeder
             return;
         }
 
-        $apiKeyService = app(\App\Services\ApiKeyService::class);
+        $apiKeyService = app(ApiKeyService::class);
 
         $freePlan = SubscriptionPlan::where('name', 'free')->first();
         $proPlan = SubscriptionPlan::where('name', 'pro')->first();
@@ -57,7 +58,7 @@ class ApiKeySeeder extends Seeder
      * Create a demo API key.
      */
     private function createDemoKey(
-        \App\Services\ApiKeyService $apiKeyService,
+        ApiKeyService $apiKeyService,
         string $name,
         string $planId,
         bool $isPublic = false,

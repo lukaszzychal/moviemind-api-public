@@ -2,9 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AiMetricsController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\ApiKeyController;
+use App\Http\Controllers\Admin\BillingWebhookController;
 use App\Http\Controllers\Admin\FeedbackController as AdminFeedbackController;
 use App\Http\Controllers\Admin\FlagController;
+use App\Http\Controllers\Admin\InstanceController;
+use App\Http\Controllers\Admin\JobsDashboardController;
+use App\Http\Controllers\Admin\NotificationWebhookController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Admin\WebhookSubscriptionController;
 use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\GenerateController;
@@ -14,6 +22,7 @@ use App\Http\Controllers\Api\MovieController;
 use App\Http\Controllers\Api\PersonController;
 use App\Http\Controllers\Api\TvSeriesController;
 use App\Http\Controllers\Api\TvShowController;
+use App\Models\ApiKey;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -55,7 +64,7 @@ Route::prefix('v1')->group(function () {
         'plan.feature:ai_generate',
     ]);
     Route::get('demo', function () {
-        $publicKey = \App\Models\ApiKey::where('is_public', true)
+        $publicKey = ApiKey::where('is_public', true)
             ->where('is_active', true)
             ->whereNotNull('public_plaintext_key')
             ->where(function ($query) {
@@ -100,8 +109,8 @@ Route::prefix('v1/admin')->middleware('admin.token')->group(function () {
         Route::get('usage', [FlagController::class, 'usage']);
     });
     Route::prefix('instances')->group(function () {
-        Route::get('/', [\App\Http\Controllers\Admin\InstanceController::class, 'index']);
-        Route::get('{instanceId}', [\App\Http\Controllers\Admin\InstanceController::class, 'show']);
+        Route::get('/', [InstanceController::class, 'index']);
+        Route::get('{instanceId}', [InstanceController::class, 'show']);
     });
     Route::prefix('api-keys')->group(function () {
         Route::get('/', [ApiKeyController::class, 'index']);
@@ -110,39 +119,39 @@ Route::prefix('v1/admin')->middleware('admin.token')->group(function () {
         Route::post('{id}/regenerate', [ApiKeyController::class, 'regenerate']);
     });
     Route::prefix('reports')->group(function () {
-        Route::get('/', [\App\Http\Controllers\Admin\ReportController::class, 'index']);
-        Route::post('{id}/verify', [\App\Http\Controllers\Admin\ReportController::class, 'verify']);
+        Route::get('/', [ReportController::class, 'index']);
+        Route::post('{id}/verify', [ReportController::class, 'verify']);
     });
     Route::prefix('analytics')->group(function () {
-        Route::get('/overview', [\App\Http\Controllers\Admin\AnalyticsController::class, 'overview']);
-        Route::get('/by-plan', [\App\Http\Controllers\Admin\AnalyticsController::class, 'byPlan']);
-        Route::get('/by-endpoint', [\App\Http\Controllers\Admin\AnalyticsController::class, 'byEndpoint']);
-        Route::get('/by-time-range', [\App\Http\Controllers\Admin\AnalyticsController::class, 'byTimeRange']);
-        Route::get('/top-api-keys', [\App\Http\Controllers\Admin\AnalyticsController::class, 'topApiKeys']);
-        Route::get('/error-rate', [\App\Http\Controllers\Admin\AnalyticsController::class, 'errorRate']);
+        Route::get('/overview', [AnalyticsController::class, 'overview']);
+        Route::get('/by-plan', [AnalyticsController::class, 'byPlan']);
+        Route::get('/by-endpoint', [AnalyticsController::class, 'byEndpoint']);
+        Route::get('/by-time-range', [AnalyticsController::class, 'byTimeRange']);
+        Route::get('/top-api-keys', [AnalyticsController::class, 'topApiKeys']);
+        Route::get('/error-rate', [AnalyticsController::class, 'errorRate']);
     });
     Route::prefix('ai-metrics')->group(function () {
-        Route::get('/token-usage', [\App\Http\Controllers\Admin\AiMetricsController::class, 'tokenUsage']);
-        Route::get('/parsing-accuracy', [\App\Http\Controllers\Admin\AiMetricsController::class, 'parsingAccuracy']);
-        Route::get('/errors', [\App\Http\Controllers\Admin\AiMetricsController::class, 'errorStatistics']);
-        Route::get('/comparison', [\App\Http\Controllers\Admin\AiMetricsController::class, 'formatComparison']);
+        Route::get('/token-usage', [AiMetricsController::class, 'tokenUsage']);
+        Route::get('/parsing-accuracy', [AiMetricsController::class, 'parsingAccuracy']);
+        Route::get('/errors', [AiMetricsController::class, 'errorStatistics']);
+        Route::get('/comparison', [AiMetricsController::class, 'formatComparison']);
     });
     Route::prefix('jobs-dashboard')->group(function () {
-        Route::get('/overview', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'overview']);
-        Route::get('/by-queue', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'byQueue']);
-        Route::get('/recent', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'recent']);
-        Route::get('/failed', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'failed']);
-        Route::get('/failed/stats', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'failedStats']);
-        Route::get('/processing-times', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'processingTimes']);
-        Route::post('/failed/retry', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'retryFailedJobs']);
-        Route::post('/cache/clear', [\App\Http\Controllers\Admin\JobsDashboardController::class, 'clearCache']);
+        Route::get('/overview', [JobsDashboardController::class, 'overview']);
+        Route::get('/by-queue', [JobsDashboardController::class, 'byQueue']);
+        Route::get('/recent', [JobsDashboardController::class, 'recent']);
+        Route::get('/failed', [JobsDashboardController::class, 'failed']);
+        Route::get('/failed/stats', [JobsDashboardController::class, 'failedStats']);
+        Route::get('/processing-times', [JobsDashboardController::class, 'processingTimes']);
+        Route::post('/failed/retry', [JobsDashboardController::class, 'retryFailedJobs']);
+        Route::post('/cache/clear', [JobsDashboardController::class, 'clearCache']);
     });
     Route::prefix('subscription-plans')->group(function () {
-        Route::get('/', [\App\Http\Controllers\Admin\SubscriptionPlanController::class, 'index']);
-        Route::get('{id}', [\App\Http\Controllers\Admin\SubscriptionPlanController::class, 'show']);
-        Route::get('{id}/features', [\App\Http\Controllers\Admin\SubscriptionPlanController::class, 'getFeatures']);
-        Route::post('{id}/features', [\App\Http\Controllers\Admin\SubscriptionPlanController::class, 'addFeature']);
-        Route::delete('{id}/features/{feature}', [\App\Http\Controllers\Admin\SubscriptionPlanController::class, 'removeFeature']);
+        Route::get('/', [SubscriptionPlanController::class, 'index']);
+        Route::get('{id}', [SubscriptionPlanController::class, 'show']);
+        Route::get('{id}/features', [SubscriptionPlanController::class, 'getFeatures']);
+        Route::post('{id}/features', [SubscriptionPlanController::class, 'addFeature']);
+        Route::delete('{id}/features/{feature}', [SubscriptionPlanController::class, 'removeFeature']);
     });
     Route::prefix('webhook-subscriptions')->group(function () {
         Route::get('/', [WebhookSubscriptionController::class, 'index']);
@@ -160,7 +169,7 @@ Route::prefix('v1/admin')->middleware('admin.token')->group(function () {
 });
 
 // Billing webhooks (no auth required - uses signature verification)
-Route::post('v1/webhooks/billing', [\App\Http\Controllers\Admin\BillingWebhookController::class, 'handle']);
+Route::post('v1/webhooks/billing', [BillingWebhookController::class, 'handle']);
 
 // Notification webhooks (no auth required - uses signature verification)
-Route::post('v1/webhooks/notification', [\App\Http\Controllers\Admin\NotificationWebhookController::class, 'handle']);
+Route::post('v1/webhooks/notification', [NotificationWebhookController::class, 'handle']);

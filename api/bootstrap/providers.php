@@ -1,9 +1,15 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\EventServiceProvider;
+use App\Providers\FeatureServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
+use App\Providers\HorizonServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\EventServiceProvider::class,
-    App\Providers\Filament\AdminPanelProvider::class,
-    App\Providers\HorizonServiceProvider::class,
-    App\Providers\FeatureServiceProvider::class,
+    AppServiceProvider::class,
+    EventServiceProvider::class,
+    AdminPanelProvider::class,
+    HorizonServiceProvider::class,
+    FeatureServiceProvider::class,
 ];

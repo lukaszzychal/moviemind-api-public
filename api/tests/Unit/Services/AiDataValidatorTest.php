@@ -3,6 +3,7 @@
 namespace Tests\Unit\Services;
 
 use App\Services\AiDataValidator;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 class AiDataValidatorTest extends TestCase
@@ -299,7 +300,7 @@ class AiDataValidatorTest extends TestCase
     public function test_validate_movie_data_logs_low_similarity_cases(): void
     {
         // Similarity between 0.6 and 0.7 should be logged
-        \Illuminate\Support\Facades\Log::spy();
+        Log::spy();
 
         $aiResponse = [
             'title' => 'The Matrix Reloaded', // Close but not exact match
@@ -314,7 +315,7 @@ class AiDataValidatorTest extends TestCase
 
         // Check if log was called (if similarity is between 0.6 and 0.7)
         if ($result['similarity'] !== null && $result['similarity'] >= 0.6 && $result['similarity'] < 0.7) {
-            \Illuminate\Support\Facades\Log::shouldHaveReceived('info')
+            Log::shouldHaveReceived('info')
                 ->once()
                 ->with('Low similarity detected (passed threshold)', \Mockery::on(function ($context) {
                     return isset($context['slug']) &&

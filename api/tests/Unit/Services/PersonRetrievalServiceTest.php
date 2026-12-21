@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Unit\Services;
 
 use App\Actions\QueuePersonGenerationAction;
+use App\Enums\ContextTag;
+use App\Enums\DescriptionOrigin;
 use App\Enums\Locale;
 use App\Models\Person;
 use App\Models\PersonBio;
@@ -54,8 +56,8 @@ class PersonRetrievalServiceTest extends TestCase
             'person_id' => $person->id,
             'locale' => Locale::EN_US,
             'text' => 'Test bio',
-            'context_tag' => \App\Enums\ContextTag::DEFAULT,
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'context_tag' => ContextTag::DEFAULT,
+            'origin' => DescriptionOrigin::GENERATED,
         ]);
 
         $service = $this->createService();
@@ -79,8 +81,8 @@ class PersonRetrievalServiceTest extends TestCase
             'person_id' => $person->id,
             'locale' => Locale::EN_US,
             'text' => 'Test bio',
-            'context_tag' => \App\Enums\ContextTag::DEFAULT,
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'context_tag' => ContextTag::DEFAULT,
+            'origin' => DescriptionOrigin::GENERATED,
         ]);
 
         $service = $this->createService();

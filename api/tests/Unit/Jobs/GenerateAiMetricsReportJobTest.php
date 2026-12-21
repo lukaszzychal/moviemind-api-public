@@ -6,6 +6,7 @@ namespace Tests\Unit\Jobs;
 
 use App\Jobs\GenerateAiMetricsReportJob;
 use App\Models\AiGenerationMetric;
+use App\Services\AiMetricsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -49,7 +50,7 @@ class GenerateAiMetricsReportJobTest extends TestCase
         ]);
 
         $job = new GenerateAiMetricsReportJob('daily');
-        $metricsService = app(\App\Services\AiMetricsService::class);
+        $metricsService = app(AiMetricsService::class);
         $job->handle($metricsService);
 
         // Verify report was generated
@@ -70,7 +71,7 @@ class GenerateAiMetricsReportJobTest extends TestCase
     public function test_handles_empty_data_gracefully(): void
     {
         $job = new GenerateAiMetricsReportJob('daily');
-        $metricsService = app(\App\Services\AiMetricsService::class);
+        $metricsService = app(AiMetricsService::class);
         $job->handle($metricsService);
 
         // Should not throw exception

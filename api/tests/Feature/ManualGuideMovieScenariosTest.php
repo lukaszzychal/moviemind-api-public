@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Services\TmdbVerificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -61,7 +63,7 @@ class ManualGuideMovieScenariosTest extends TestCase
     public function test_scenario_2_search_no_results_returns_404(): void
     {
         $query = 'NonexistentMovieXYZ123';
-        $slug = \Illuminate\Support\Str::slug($query); // nonexistentmoviexyz123
+        $slug = Str::slug($query); // nonexistentmoviexyz123
         $fake = $this->fakeEntityVerificationService();
         $fake->setMovie($slug, null);
         $fake->setMovieSearchResults($slug, []);
@@ -117,7 +119,7 @@ class ManualGuideMovieScenariosTest extends TestCase
     public function test_scenario_6_refresh_movie_returns_200(): void
     {
         // In CI there is no TMDb API key; mock refresh so the endpoint returns 200 (MovieSeeder uses tmdb_id 603 for the-matrix-1999)
-        $this->mock(\App\Services\TmdbVerificationService::class, function ($mock) {
+        $this->mock(TmdbVerificationService::class, function ($mock) {
             $mock->shouldReceive('refreshMovieDetails')
                 ->with(603)
                 ->andReturn(['id' => 603, 'title' => 'The Matrix', 'overview' => 'Synopsis']);

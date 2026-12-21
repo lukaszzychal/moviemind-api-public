@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Genre;
 use App\Models\Movie;
+use App\Models\Person;
 use App\Repositories\MovieRepository;
+use Illuminate\Database\Eloquent\Collection;
 
 class MovieComparisonService
 {
@@ -86,9 +89,9 @@ class MovieComparisonService
      */
     private function findCommonGenres(Movie $movie1, Movie $movie2): array
     {
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Genre> $genres1 */
+        /** @var Collection<int, Genre> $genres1 */
         $genres1 = $movie1->getRelation('genres');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Genre> $genres2 */
+        /** @var Collection<int, Genre> $genres2 */
         $genres2 = $movie2->getRelation('genres');
 
         $genres1Names = $genres1->pluck('name')->toArray();
@@ -104,9 +107,9 @@ class MovieComparisonService
      */
     private function findCommonPeople(Movie $movie1, Movie $movie2): array
     {
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people1 */
+        /** @var Collection<int, Person> $people1 */
         $people1 = $movie1->getRelation('people');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people2 */
+        /** @var Collection<int, Person> $people2 */
         $people2 = $movie2->getRelation('people');
 
         $people1Keyed = $people1->keyBy('id');
@@ -161,9 +164,9 @@ class MovieComparisonService
         $score = 0.0;
 
         // Genre similarity (40% weight)
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Genre> $genres1 */
+        /** @var Collection<int, Genre> $genres1 */
         $genres1 = $movie1->getRelation('genres');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Genre> $genres2 */
+        /** @var Collection<int, Genre> $genres2 */
         $genres2 = $movie2->getRelation('genres');
         $genres1Count = $genres1->count();
         $genres2Count = $genres2->count();
@@ -174,9 +177,9 @@ class MovieComparisonService
         }
 
         // People similarity (40% weight)
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people1 */
+        /** @var Collection<int, Person> $people1 */
         $people1 = $movie1->getRelation('people');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Person> $people2 */
+        /** @var Collection<int, Person> $people2 */
         $people2 = $movie2->getRelation('people');
         $people1Count = $people1->count();
         $people2Count = $people2->count();

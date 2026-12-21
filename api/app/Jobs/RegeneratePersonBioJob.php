@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Enums\ReportStatus;
 use App\Models\Person;
 use App\Models\PersonBio;
+use App\Models\PersonReport;
 use App\Repositories\PersonRepository;
 use App\Services\AiOutputValidator;
 use App\Services\OpenAiClientInterface;
@@ -129,7 +130,7 @@ class RegeneratePersonBioJob implements ShouldQueue
         }
 
         // Update all related reports to RESOLVED (both old and new bio IDs)
-        \App\Models\PersonReport::where('person_id', $this->personId)
+        PersonReport::where('person_id', $this->personId)
             ->whereIn('bio_id', [$oldBioId, $newBio->id])
             ->where('status', ReportStatus::VERIFIED)
             ->update([

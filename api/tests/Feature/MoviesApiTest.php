@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\ContextTag;
 use App\Models\Movie;
 use App\Models\MovieDescription;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
@@ -202,7 +203,7 @@ class MoviesApiTest extends TestCase
 
         // Try to create duplicate with same (movie_id, locale, context_tag) while first is active.
         // PostgreSQL partial unique index should prevent duplicate active descriptions.
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
 
         MovieDescription::create([
             'movie_id' => $movie->id,

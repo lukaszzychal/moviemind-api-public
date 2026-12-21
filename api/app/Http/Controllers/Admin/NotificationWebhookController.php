@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
+use App\Jobs\RetryWebhookJob;
 use App\Models\WebhookEvent;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -141,7 +142,7 @@ class NotificationWebhookController
 
             // Schedule retry if possible
             if ($webhookEvent->canRetry() && $webhookEvent->next_retry_at !== null) {
-                \App\Jobs\RetryWebhookJob::dispatch($webhookEvent->id)
+                RetryWebhookJob::dispatch($webhookEvent->id)
                     ->delay($webhookEvent->next_retry_at);
             }
 

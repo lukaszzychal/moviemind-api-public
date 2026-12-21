@@ -1,6 +1,9 @@
 <?php
 
 declare(strict_types=1);
+use App\Models\SubscriptionPlan;
+use App\Services\ApiKeyService;
+use Illuminate\Contracts\Console\Kernel;
 
 /**
  * E2E helper: create API keys and output JSON for Playwright specs (e.g. api-security, movies happy path).
@@ -10,12 +13,12 @@ declare(strict_types=1);
 require __DIR__.'/../vendor/autoload.php';
 
 $app = require_once __DIR__.'/../bootstrap/app.php';
-$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+$app->make(Kernel::class)->bootstrap();
 
 try {
-    $apiKeyService = app(\App\Services\ApiKeyService::class);
-    $proPlan = \App\Models\SubscriptionPlan::where('name', 'pro')->first();
-    $freePlan = \App\Models\SubscriptionPlan::where('name', 'free')->first();
+    $apiKeyService = app(ApiKeyService::class);
+    $proPlan = SubscriptionPlan::where('name', 'pro')->first();
+    $freePlan = SubscriptionPlan::where('name', 'free')->first();
 
     if ($proPlan === null || $freePlan === null) {
         echo json_encode(['error' => 'Subscription plans not found. Run seeders first.']);

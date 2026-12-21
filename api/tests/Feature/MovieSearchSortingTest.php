@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Models\Movie;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class MovieSearchSortingTest extends TestCase
@@ -21,7 +22,7 @@ class MovieSearchSortingTest extends TestCase
         config(['services.tmdb.api_key' => 'test-api-key']);
 
         // Clear cache before each test
-        \Illuminate\Support\Facades\Cache::flush();
+        Cache::flush();
 
         // Mock TMDb service to return empty results (so we only test local sorting)
         $fake = $this->fakeEntityVerificationService();

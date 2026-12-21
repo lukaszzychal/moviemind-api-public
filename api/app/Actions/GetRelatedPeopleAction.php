@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Models\Movie;
 use App\Models\Person;
 use App\Repositories\PersonRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
@@ -125,9 +127,9 @@ class GetRelatedPeopleAction
      * Get collaborators: people who worked on same movies with different role.
      * Sorted by collaborations count descending. Excludes same role.
      *
-     * @return \Illuminate\Support\Collection<int, array<string, mixed>>
+     * @return Collection<int, array<string, mixed>>
      */
-    private function getCollaborators(Person $person, string $typeFilter, ?string $roleFilter, int $limit): \Illuminate\Support\Collection
+    private function getCollaborators(Person $person, string $typeFilter, ?string $roleFilter, int $limit): Collection
     {
         if ($typeFilter === 'same_name') {
             return collect();
@@ -144,7 +146,7 @@ class GetRelatedPeopleAction
 
         $personRolesByMovie = $personPivots->groupBy('movie_id')->map(fn ($group) => $group->pluck('role')->unique()->values()->all());
 
-        $movies = \App\Models\Movie::whereIn('id', $movieIds)->get()->keyBy('id');
+        $movies = Movie::whereIn('id', $movieIds)->get()->keyBy('id');
 
         $query = \DB::table('movie_person')
             ->whereIn('movie_id', $movieIds)
@@ -221,9 +223,9 @@ class GetRelatedPeopleAction
     /**
      * Get people with same name (disambiguation). Excludes the person itself.
      *
-     * @return \Illuminate\Support\Collection<int, array<string, mixed>>
+     * @return Collection<int, array<string, mixed>>
      */
-    private function getSameName(Person $person, string $typeFilter, int $limit): \Illuminate\Support\Collection
+    private function getSameName(Person $person, string $typeFilter, int $limit): Collection
     {
         if ($typeFilter === 'collaborators') {
             return collect();

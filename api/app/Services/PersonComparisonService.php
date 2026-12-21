@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Movie;
 use App\Models\Person;
 use App\Repositories\PersonRepository;
+use Illuminate\Database\Eloquent\Collection;
 
 class PersonComparisonService
 {
@@ -83,9 +85,9 @@ class PersonComparisonService
      */
     private function findCommonMovies(Person $person1, Person $person2): array
     {
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Movie> $movies1 */
+        /** @var Collection<int, Movie> $movies1 */
         $movies1 = $person1->getRelation('movies');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Movie> $movies2 */
+        /** @var Collection<int, Movie> $movies2 */
         $movies2 = $person2->getRelation('movies');
 
         $movies1Keyed = $movies1->keyBy('id');
@@ -148,9 +150,9 @@ class PersonComparisonService
         $score = 0.0;
 
         // Common movies similarity (60% weight)
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Movie> $movies1 */
+        /** @var Collection<int, Movie> $movies1 */
         $movies1 = $person1->getRelation('movies');
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Movie> $movies2 */
+        /** @var Collection<int, Movie> $movies2 */
         $movies2 = $person2->getRelation('movies');
         $movies1Count = $movies1->count();
         $movies2Count = $movies2->count();

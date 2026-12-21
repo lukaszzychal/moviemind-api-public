@@ -17,6 +17,7 @@ use App\Repositories\MovieReportRepository;
 use App\Repositories\PersonReportRepository;
 use App\Repositories\TvSeriesReportRepository;
 use App\Repositories\TvShowReportRepository;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -198,7 +199,7 @@ class ReportController extends Controller
                     'status' => $report->status->value,
                     'verified_at' => $report->verified_at->toIso8601String(),
                 ]);
-            } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            } catch (ModelNotFoundException $e) {
                 return response()->json(['error' => 'Report not found'], 404);
             }
         }
@@ -217,7 +218,7 @@ class ReportController extends Controller
                     'status' => $report->status->value,
                     'verified_at' => $report->verified_at->toIso8601String(),
                 ]);
-            } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            } catch (ModelNotFoundException $e) {
                 return response()->json(['error' => 'Report not found'], 404);
             }
         }
@@ -236,7 +237,7 @@ class ReportController extends Controller
                     'status' => $report->status->value,
                     'verified_at' => $report->verified_at->toIso8601String(),
                 ]);
-            } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            } catch (ModelNotFoundException $e) {
                 return response()->json(['error' => 'Report not found'], 404);
             }
         }
@@ -255,7 +256,7 @@ class ReportController extends Controller
                     'status' => $report->status->value,
                     'verified_at' => $report->verified_at->toIso8601String(),
                 ]);
-            } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            } catch (ModelNotFoundException $e) {
                 return response()->json(['error' => 'Report not found'], 404);
             }
         }

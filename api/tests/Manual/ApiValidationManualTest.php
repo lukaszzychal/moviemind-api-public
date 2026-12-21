@@ -1,6 +1,8 @@
 <?php
 
 declare(strict_types=1);
+use Illuminate\Contracts\Console\Kernel;
+use Laravel\Pennant\Feature;
 
 /**
  * Manual API Test Script for AiDataValidator (TASK-038 Faza 2)
@@ -18,7 +20,7 @@ declare(strict_types=1);
 if (php_sapi_name() === 'cli' && ! defined('LARAVEL_START')) {
     require __DIR__.'/../../vendor/autoload.php';
     $app = require_once __DIR__.'/../../bootstrap/app.php';
-    $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+    $app->make(Kernel::class)->bootstrap();
 }
 
 function runApiValidationTests(): void
@@ -30,8 +32,8 @@ function runApiValidationTests(): void
     echo "\n";
 
     // Check feature flags
-    $hallucinationGuard = \Laravel\Pennant\Feature::active('hallucination_guard');
-    $aiDescriptionGeneration = \Laravel\Pennant\Feature::active('ai_description_generation');
+    $hallucinationGuard = Feature::active('hallucination_guard');
+    $aiDescriptionGeneration = Feature::active('ai_description_generation');
     $aiService = env('AI_SERVICE', 'mock');
 
     echo "📋 Configuration Check\n";

@@ -38,7 +38,7 @@ class FailedJobsService
                 $exception = $this->parseException($job->exception ?? '');
 
                 $failedAt = $job->failed_at;
-                if ($failedAt instanceof \Carbon\Carbon || $failedAt instanceof \DateTime) {
+                if ($failedAt instanceof Carbon || $failedAt instanceof \DateTime) {
                     $failedAtFormatted = $failedAt->format('Y-m-d H:i:s');
                 } elseif (is_string($failedAt)) {
                     $failedAtFormatted = $failedAt;
@@ -98,7 +98,7 @@ class FailedJobsService
                 $exception = $this->parseException($job->exception ?? '');
 
                 $failedAt = $job->failed_at;
-                if ($failedAt instanceof \Carbon\Carbon || $failedAt instanceof \DateTime) {
+                if ($failedAt instanceof Carbon || $failedAt instanceof \DateTime) {
                     $failedAtFormatted = $failedAt->format('Y-m-d H:i:s');
                 } elseif (is_string($failedAt)) {
                     $failedAtFormatted = $failedAt;
@@ -162,7 +162,7 @@ class FailedJobsService
                 $exception = $this->parseException($job->exception ?? '');
 
                 $failedAt = $job->failed_at;
-                if ($failedAt instanceof \Carbon\Carbon || $failedAt instanceof \DateTime) {
+                if ($failedAt instanceof Carbon || $failedAt instanceof \DateTime) {
                     $failedAtFormatted = $failedAt->format('Y-m-d H:i:s');
                 } elseif (is_string($failedAt)) {
                     $failedAtFormatted = $failedAt;

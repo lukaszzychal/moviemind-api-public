@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\Movie;
+use App\Models\Person;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Pennant\Feature;
@@ -190,7 +191,7 @@ class SearchMoviesTest extends TestCase
             ]
         );
 
-        $actor = \App\Models\Person::firstOrCreate(
+        $actor = Person::firstOrCreate(
             ['slug' => 'keanu-reeves-actor-test'],
             ['name' => 'Keanu Reeves']
         );
@@ -216,7 +217,7 @@ class SearchMoviesTest extends TestCase
             ]
         );
 
-        $person = \App\Models\Person::firstOrCreate(
+        $person = Person::firstOrCreate(
             ['slug' => 'keanu-reeves-actor-only-test'],
             ['name' => 'Keanu Reeves']
         );
@@ -288,12 +289,12 @@ class SearchMoviesTest extends TestCase
             ]
         );
 
-        $actor1 = \App\Models\Person::firstOrCreate(
+        $actor1 = Person::firstOrCreate(
             ['slug' => 'keanu-reeves-multiple-test'],
             ['name' => 'Keanu Reeves']
         );
 
-        $actor2 = \App\Models\Person::firstOrCreate(
+        $actor2 = Person::firstOrCreate(
             ['slug' => 'laurence-fishburne-multiple-test'],
             ['name' => 'Laurence Fishburne']
         );

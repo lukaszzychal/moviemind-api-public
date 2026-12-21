@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\ApiKey;
 // Fixed: Explicitly qualify global interface
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
@@ -112,7 +113,7 @@ class ApiKeyService
     {
         $keyPrefix = $this->extractPrefix($plaintextKey);
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, ApiKey> $candidates */
+        /** @var Collection<int, ApiKey> $candidates */
         $candidates = ApiKey::where('key_prefix', $keyPrefix)->get();
 
         foreach ($candidates as $apiKey) {
@@ -158,7 +159,7 @@ class ApiKeyService
     {
         $keyPrefix = $this->extractPrefix($plaintextKey);
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, ApiKey> $candidates */
+        /** @var Collection<int, ApiKey> $candidates */
         $candidates = ApiKey::where('key_prefix', $keyPrefix)
             ->where('is_active', true)
             ->get();

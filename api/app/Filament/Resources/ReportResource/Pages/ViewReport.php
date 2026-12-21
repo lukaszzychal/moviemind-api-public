@@ -5,6 +5,14 @@ declare(strict_types=1);
 namespace App\Filament\Resources\ReportResource\Pages;
 
 use App\Filament\Resources\ReportResource;
+use App\Models\Movie;
+use App\Models\MovieDescription;
+use App\Models\Person;
+use App\Models\PersonBio;
+use App\Models\TvSeries;
+use App\Models\TvSeriesDescription;
+use App\Models\TvShow;
+use App\Models\TvShowDescription;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewReport extends ViewRecord
@@ -38,10 +46,10 @@ class ViewReport extends ViewRecord
     private function getEntityName(string $entityType, string $entityId): string
     {
         return match ($entityType) {
-            'movie' => \App\Models\Movie::find($entityId)?->title ?? "Movie #{$entityId}",
-            'person' => \App\Models\Person::find($entityId)?->name ?? "Person #{$entityId}",
-            'tv_series' => \App\Models\TvSeries::find($entityId)?->title ?? "TV Series #{$entityId}",
-            'tv_show' => \App\Models\TvShow::find($entityId)?->title ?? "TV Show #{$entityId}",
+            'movie' => Movie::find($entityId)?->title ?? "Movie #{$entityId}",
+            'person' => Person::find($entityId)?->name ?? "Person #{$entityId}",
+            'tv_series' => TvSeries::find($entityId)?->title ?? "TV Series #{$entityId}",
+            'tv_show' => TvShow::find($entityId)?->title ?? "TV Show #{$entityId}",
             default => "Unknown #{$entityId}",
         };
     }
@@ -49,10 +57,10 @@ class ViewReport extends ViewRecord
     private function getDescriptionText(string $entityType, string $descriptionId): ?string
     {
         $description = match ($entityType) {
-            'movie' => \App\Models\MovieDescription::find($descriptionId),
-            'person' => \App\Models\PersonBio::find($descriptionId),
-            'tv_series' => \App\Models\TvSeriesDescription::find($descriptionId),
-            'tv_show' => \App\Models\TvShowDescription::find($descriptionId),
+            'movie' => MovieDescription::find($descriptionId),
+            'person' => PersonBio::find($descriptionId),
+            'tv_series' => TvSeriesDescription::find($descriptionId),
+            'tv_show' => TvShowDescription::find($descriptionId),
             default => null,
         };
 

@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ContextTag;
+use App\Enums\DescriptionOrigin;
+use App\Enums\Locale;
 use App\Models\Person;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -171,10 +174,10 @@ class PeopleApiTest extends TestCase
         $person = Person::where('slug', $personSlug)->first();
         if ($person && ! $person->bios()->exists()) {
             $person->bios()->create([
-                'locale' => \App\Enums\Locale::EN_US,
+                'locale' => Locale::EN_US,
                 'text' => $text,
-                'context_tag' => \App\Enums\ContextTag::DEFAULT,
-                'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+                'context_tag' => ContextTag::DEFAULT,
+                'origin' => DescriptionOrigin::GENERATED,
             ]);
         }
     }

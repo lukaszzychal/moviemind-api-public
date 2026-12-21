@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Enums\ReportStatus;
+use App\Models\Movie;
 use App\Models\MovieReport;
 
 /**
@@ -32,7 +33,7 @@ class MovieReportService
         return (float) ($count * $report->type->weight());
     }
 
-    public function createReport(\App\Models\Movie $movie, array $validated): MovieReport
+    public function createReport(Movie $movie, array $validated): MovieReport
     {
         $report = MovieReport::create([
             'movie_id' => $movie->id,

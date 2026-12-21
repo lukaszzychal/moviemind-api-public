@@ -8,6 +8,7 @@ use App\Models\Movie;
 use App\Models\Person;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class MovieCastAutoCreationTest extends TestCase
@@ -131,7 +132,7 @@ class MovieCastAutoCreationTest extends TestCase
         // Create existing person
         $existingPerson = Person::create([
             'name' => $personName,
-            'slug' => \Illuminate\Support\Str::slug($personName).'-'.time(),
+            'slug' => Str::slug($personName).'-'.time(),
             'birth_date' => '1964-09-02',
         ]);
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Jobs;
 
 use App\Enums\ContextTag;
+use App\Enums\DescriptionOrigin;
 use App\Enums\Locale;
 use App\Enums\ReportStatus;
 use App\Jobs\RegenerateMovieDescriptionJob;
@@ -40,7 +41,7 @@ class RegenerateMovieDescriptionJobVersioningTest extends TestCase
             'locale' => Locale::EN_US,
             'context_tag' => ContextTag::DEFAULT,
             'text' => 'Old description text',
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'origin' => DescriptionOrigin::GENERATED,
             'ai_model' => 'gpt-4o-mini',
             'version_number' => 1,
             'archived_at' => null,
@@ -106,7 +107,7 @@ class RegenerateMovieDescriptionJobVersioningTest extends TestCase
             'locale' => Locale::EN_US,
             'context_tag' => ContextTag::DEFAULT,
             'text' => 'Version 1 text',
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'origin' => DescriptionOrigin::GENERATED,
             'ai_model' => 'gpt-4o-mini',
             'version_number' => 1,
             'archived_at' => now()->subDays(1),
@@ -116,7 +117,7 @@ class RegenerateMovieDescriptionJobVersioningTest extends TestCase
             'locale' => Locale::EN_US,
             'context_tag' => ContextTag::DEFAULT,
             'text' => 'Version 2 text',
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'origin' => DescriptionOrigin::GENERATED,
             'ai_model' => 'gpt-4o-mini',
             'version_number' => 2,
             'archived_at' => now()->subHours(1),
@@ -128,7 +129,7 @@ class RegenerateMovieDescriptionJobVersioningTest extends TestCase
             'locale' => Locale::EN_US,
             'context_tag' => ContextTag::DEFAULT,
             'text' => 'Version 3 text',
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'origin' => DescriptionOrigin::GENERATED,
             'ai_model' => 'gpt-4o-mini',
             'version_number' => 3,
             'archived_at' => null,
@@ -181,7 +182,7 @@ class RegenerateMovieDescriptionJobVersioningTest extends TestCase
             'locale' => Locale::EN_US,
             'context_tag' => ContextTag::DEFAULT,
             'text' => 'Test description',
-            'origin' => \App\Enums\DescriptionOrigin::GENERATED,
+            'origin' => DescriptionOrigin::GENERATED,
             'ai_model' => 'gpt-4o-mini',
             'version_number' => 1,
             'archived_at' => null,

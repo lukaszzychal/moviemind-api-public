@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\OutgoingWebhook;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -250,7 +251,7 @@ class OutgoingWebhookService
      * Get webhooks that are ready for retry.
      *
      * @param  int  $limit  Maximum number of webhooks to retrieve
-     * @return \Illuminate\Database\Eloquent\Collection
+     * @return Collection
      */
     public function getWebhooksReadyForRetry(int $limit = 100)
     {
@@ -266,7 +267,7 @@ class OutgoingWebhookService
      * Get permanently failed webhooks.
      *
      * @param  int  $limit  Maximum number of webhooks to retrieve
-     * @return \Illuminate\Database\Eloquent\Collection
+     * @return Collection
      */
     public function getPermanentlyFailedWebhooks(int $limit = 100)
     {

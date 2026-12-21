@@ -6,6 +6,9 @@ namespace Tests\Feature;
 
 use App\Events\MovieGenerationRequested;
 use App\Events\PersonGenerationRequested;
+use App\Models\SubscriptionPlan;
+use App\Services\ApiKeyService;
+use App\Services\EntityVerificationServiceInterface;
 use App\Services\TvShowRetrievalService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -35,9 +38,9 @@ class MissingEntityGenerationTest extends TestCase
         $this->artisan('migrate');
         $this->artisan('db:seed');
         config(['services.tmdb.api_key' => 'test-api-key']);
-        $plan = \App\Models\SubscriptionPlan::where('name', 'pro')->first();
+        $plan = SubscriptionPlan::where('name', 'pro')->first();
         if ($plan) {
-            $result = app(\App\Services\ApiKeyService::class)->createKey('MissingEntityGenTest', $plan->id);
+            $result = app(ApiKeyService::class)->createKey('MissingEntityGenTest', $plan->id);
             $this->apiKey = $result['key'];
         }
     }
@@ -464,7 +467,7 @@ class MissingEntityGenerationTest extends TestCase
         }
         $this->fake->setTvShow($slug, $data);
         $this->app->when(TvShowRetrievalService::class)
-            ->needs(\App\Services\EntityVerificationServiceInterface::class)
+            ->needs(EntityVerificationServiceInterface::class)
             ->give(fn () => $this->fake);
 
         return $this;
@@ -478,7 +481,7 @@ class MissingEntityGenerationTest extends TestCase
         $this->fake->setTvShow($slug, null);
         $this->fake->setTvShowSearchResults($slug, []);
         $this->app->when(TvShowRetrievalService::class)
-            ->needs(\App\Services\EntityVerificationServiceInterface::class)
+            ->needs(EntityVerificationServiceInterface::class)
             ->give(fn () => $this->fake);
 
         return $this;

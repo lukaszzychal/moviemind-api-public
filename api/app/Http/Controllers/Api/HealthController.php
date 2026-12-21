@@ -8,6 +8,7 @@ use App\Helpers\AiServiceSelector;
 use App\Http\Controllers\Controller;
 use App\Services\EntityVerificationServiceInterface;
 use App\Services\OpenAiClientInterface;
+use App\Services\TvmazeVerificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +19,7 @@ class HealthController extends Controller
     public function __construct(
         private readonly OpenAiClientInterface $openAiClient,
         private readonly EntityVerificationServiceInterface $tmdbVerificationService,
-        private readonly \App\Services\TvmazeVerificationService $tvmazeVerificationService
+        private readonly TvmazeVerificationService $tvmazeVerificationService
     ) {}
 
     /**
@@ -303,7 +304,7 @@ class HealthController extends Controller
             ],
             'services' => [
                 'openai_client_class' => get_class($this->openAiClient),
-                'openai_client_interface' => \App\Services\OpenAiClientInterface::class,
+                'openai_client_interface' => OpenAiClientInterface::class,
             ],
             'endpoints' => [
                 'movies' => [

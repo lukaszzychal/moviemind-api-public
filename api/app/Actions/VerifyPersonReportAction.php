@@ -8,6 +8,7 @@ use App\Enums\ReportStatus;
 use App\Jobs\RegeneratePersonBioJob;
 use App\Models\PersonReport;
 use App\Repositories\PersonReportRepository;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -25,14 +26,14 @@ class VerifyPersonReportAction
      * @param  string  $reportId  Report ID (UUID)
      * @return PersonReport Verified report
      *
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     * @throws ModelNotFoundException
      */
     public function handle(string $reportId): PersonReport
     {
         $report = $this->reportRepository->findById($reportId);
 
         if ($report === null) {
-            throw new \Illuminate\Database\Eloquent\ModelNotFoundException("Report not found: {$reportId}");
+            throw new ModelNotFoundException("Report not found: {$reportId}");
         }
 
         // Update report status

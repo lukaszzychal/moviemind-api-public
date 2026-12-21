@@ -11,6 +11,7 @@ use App\Services\HateoasService;
 use App\Services\MovieDisambiguationService;
 use App\Services\MovieLocaleService;
 use App\Support\MovieRetrievalResult;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -80,7 +81,7 @@ class MovieResponseFormatter extends BaseResponseFormatter
 
         // Add all descriptions to response
         if ($movie->relationLoaded('descriptions')) {
-            /** @var \Illuminate\Database\Eloquent\Collection<int, MovieDescription> $descriptions */
+            /** @var Collection<int, MovieDescription> $descriptions */
             $descriptions = $movie->descriptions;
             $data['descriptions'] = $descriptions->map(function (MovieDescription $description) {
                 return [
@@ -97,7 +98,7 @@ class MovieResponseFormatter extends BaseResponseFormatter
         } else {
             // If descriptions are not loaded, load them
             $movie->load('descriptions');
-            /** @var \Illuminate\Database\Eloquent\Collection<int, MovieDescription> $descriptions */
+            /** @var Collection<int, MovieDescription> $descriptions */
             $descriptions = $movie->descriptions;
             $data['descriptions'] = $descriptions->map(function (MovieDescription $description) {
                 return [

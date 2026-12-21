@@ -8,6 +8,7 @@ use App\Enums\ReportStatus;
 use App\Jobs\RegenerateTvSeriesDescriptionJob;
 use App\Models\TvSeriesReport;
 use App\Repositories\TvSeriesReportRepository;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -25,14 +26,14 @@ class VerifyTvSeriesReportAction
      * @param  string  $reportId  Report ID (UUID)
      * @return TvSeriesReport Verified report
      *
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     * @throws ModelNotFoundException
      */
     public function handle(string $reportId): TvSeriesReport
     {
         $report = $this->reportRepository->findById($reportId);
 
         if ($report === null) {
-            throw new \Illuminate\Database\Eloquent\ModelNotFoundException("Report not found: {$reportId}");
+            throw new ModelNotFoundException("Report not found: {$reportId}");
         }
 
         // Update report status

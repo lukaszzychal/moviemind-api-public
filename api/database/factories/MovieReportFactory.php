@@ -9,7 +9,7 @@ use App\Models\MovieReport;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\MovieReport>
+ * @extends Factory<MovieReport>
  */
 class MovieReportFactory extends Factory
 {
