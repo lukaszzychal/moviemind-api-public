@@ -1,0 +1,36 @@
+name: Dependency audit
+
+# Blocks on high and critical advisories in production npm dependencies, in every
+# directory with a package-lock.json. composer audit runs in ci.yml (api/).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    name: npm audit (${{ matrix.package-path }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package-path: ['.', 'frontend', 'mcp-server', 'scripts/portfolio-media']
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      # npm audit reads package-lock.json only, so no install is needed.
+      - name: Run npm audit
+        working-directory: ${{ matrix.package-path }}
+        run: npm audit --omit=dev --audit-level=high
