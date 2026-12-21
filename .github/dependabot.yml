@@ -1,8 +1,11 @@
 version: 2
 updates:
-  # Enable version updates for Docker
+  # Docker base images (API, frontend, MCP server)
   - package-ecosystem: "docker"
-    directory: "/"
+    directories:
+      - "/docker/php"
+      - "/frontend"
+      - "/mcp-server"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -12,10 +15,13 @@ updates:
       - "lukaszzychal"
     assignees:
       - "lukaszzychal"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
 
-  # Enable version updates for Composer (PHP dependencies)
+  # PHP dependencies of the Laravel API
   - package-ecosystem: "composer"
-    directory: "/"
+    directory: "/api"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -29,7 +35,7 @@ updates:
       prefix: "chore"
       include: "scope"
 
-  # Enable version updates for GitHub Actions
+  # GitHub Actions used in .github/workflows
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -45,9 +51,12 @@ updates:
       prefix: "chore"
       include: "scope"
 
-  # Enable version updates for npm (if any frontend dependencies)
+  # npm: root tooling, Vue frontend and MCP server
   - package-ecosystem: "npm"
-    directory: "/"
+    directories:
+      - "/"
+      - "/frontend"
+      - "/mcp-server"
     schedule:
       interval: "weekly"
       day: "monday"
