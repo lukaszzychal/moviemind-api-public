@@ -15,6 +15,9 @@
 # ----------------------------------------------------------------------------
 FROM php:8.3-fpm-alpine AS base
 
+# The PHP image lags behind Alpine security fixes (e.g. busybox CVE-2026-124747).
+RUN apk upgrade --no-cache
+
 # System dependencies
 # Added libzip-dev for zip extension (required by Filament/OpenSpout)
 RUN apk add --no-cache \
