@@ -1,3 +1,9 @@
+<script setup>
+import { usePageMeta } from '@/seo/pageMeta'
+
+usePageMeta(() => ({ noindex: true }))
+</script>
+
 <template>
   <div class="text-center max-w-2xl mx-auto py-12">
     <p class="text-sm font-semibold text-indigo-600">

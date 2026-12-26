@@ -14,6 +14,7 @@ import Button from '@/components/ui/Button.vue'
 import { useI18n } from 'vue-i18n'
 import LocaleNotice from '@/components/LocaleNotice.vue'
 import { pickLocalized } from '@/utils/localizedText'
+import { entityMeta, usePageMeta } from '@/seo/pageMeta'
 
 const { t: translate, locale } = useI18n()
 
@@ -93,6 +94,13 @@ const selectedDescriptionInfo = computed(() => {
   })
 })
 const selectedDescription = computed(() => selectedDescriptionInfo.value.item)
+
+usePageMeta(() => isLoading.value ? null : entityMeta({
+  name: movieData.value?.title,
+  year: movieData.value?.release_year,
+  text: selectedDescription.value?.text,
+  path: `/movies/${movieData.value?.slug}`,
+}))
 
 function selectDescription (id) {
   router.replace({ query: { ...route.query, description_id: id } })
