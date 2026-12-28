@@ -13,7 +13,7 @@
 # ----------------------------------------------------------------------------
 # Stage 1: Base - Common foundation
 # ----------------------------------------------------------------------------
-FROM php:8.3-fpm-alpine AS base
+FROM php:8.6-fpm-alpine AS base
 
 # The PHP image lags behind Alpine security fixes (e.g. busybox CVE-2026-124747).
 RUN apk upgrade --no-cache
